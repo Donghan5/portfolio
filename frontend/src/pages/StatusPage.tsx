@@ -91,7 +91,7 @@ function Components() {
       <h2 id="components-h" className={`mb-4 ${h2}`}>
         {s.components}
       </h2>
-      <div className="overflow-x-auto rounded-[10px] border border-line bg-surface">
+      <div className="hidden overflow-x-auto rounded-[10px] border border-line bg-surface md:block">
         <table className="w-full min-w-[620px] border-collapse text-sm">
           <thead>
             <tr className="border-b border-line">
@@ -128,6 +128,34 @@ function Components() {
           </tbody>
         </table>
       </div>
+      {/* Below 800px: one block per component, metrics stacked. */}
+      <ul className="m-0 list-none rounded-[10px] border border-line bg-surface p-0 md:hidden">
+        {rows.map((r) => (
+          <li
+            key={r.name}
+            className="border-b border-line px-5 py-4 last:border-0"
+          >
+            <p className="m-0 text-[15px] font-medium">{r.name}</p>
+            <p className="m-0 mt-0.5 font-mono text-xs text-muted">
+              {r.detail}
+            </p>
+            <dl className="m-0 mt-3 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 text-sm">
+              {[
+                [s.columns.status, r.status],
+                [s.columns.latency, r.latency],
+                [s.columns.uptime, r.uptime],
+              ].map(([label, value], i) => (
+                <div key={i} className="contents">
+                  <dt className="font-mono text-[11px] tracking-[0.04em] text-muted uppercase">
+                    {label}
+                  </dt>
+                  <dd className="m-0">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
