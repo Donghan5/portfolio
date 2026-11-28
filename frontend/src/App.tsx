@@ -21,7 +21,7 @@ export default function App() {
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0.08 },
     );
 
     targets.forEach((el) => observer.observe(el));
