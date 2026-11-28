@@ -14,16 +14,13 @@ const featuredProjects: Project[] = [
     featured: true,
   },
   {
-    slug: 'portfolio-chat',
-    // TODO(donghan): 최종 문구 확인 — description·evidence·tags는 새 채팅 구조 기준으로 새로 쓴 문구.
-    title: 'Portfolio Chat',
-    tracks: ['Machine Learning', 'Forward Deployment'],
-    label: 'LLM chat · Deployed product',
-    description:
-      'A portfolio site with an AI chat assistant that answers questions from the same content that renders the page.',
-    evidence:
-      'Serves chat from a single serverless function that places the full portfolio context in the prompt, generates answers with Groq, and protects the endpoint with rate limiting.',
-    tags: ['TypeScript', 'Serverless', 'Groq', 'Rate limiting'],
+    slug: 'portfolio',
+    title: 'Portfolio Website',
+    tracks: ['Software Engineering', 'Forward Deployment'],
+    label: 'Web development · Deployed site',
+    description: 'A personal website showcasing projects, experience, and contact details.',
+    evidence: 'Built a React and TypeScript site with track-based project filtering and a shared source for portfolio content.',
+    tags: ['React', 'TypeScript', 'Vite', 'Vercel'],
     repoUrl: 'https://github.com/Donghan5/portfolio',
     demoUrl: 'https://www.donghank.website/',
     featured: true,
