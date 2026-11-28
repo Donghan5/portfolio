@@ -9,7 +9,9 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "eval": "node --import tsx evals/chat.ts"
+    "eval": "node --import tsx evals/chat.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.2.0",
@@ -32,6 +34,7 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
+    "prettier": "^3.10.1",
     "tailwindcss": "^4.1.18",
     "tsx": "^4.23.15",
     "typescript": "~5.9.3",
