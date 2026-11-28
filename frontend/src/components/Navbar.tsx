@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { portfolio } from '../content';
 
 const navItems = [
   { label: 'About', id: 'about' },
@@ -40,7 +41,7 @@ export default function Navbar() {
       <div className="absolute bottom-0 left-0 h-[1.5px] bg-primary transition-[width] duration-100 ease-linear" style={{ width: `${progress}%` }} />
       <div className="max-w-[1180px] mx-auto px-6 sm:px-10 h-16 flex items-center justify-between">
         <button onClick={() => scrollTo('home')} className="font-serif font-medium text-[18px] tracking-tight text-text-main hover:text-primary transition-colors duration-200 bg-transparent border-none cursor-pointer p-0">
-          Donghan Kim
+          {portfolio.profile.name}
         </button>
         <ul className="hidden md:flex gap-8 list-none">
           {navItems.map((item) => (
