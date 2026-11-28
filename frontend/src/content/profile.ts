@@ -3,10 +3,8 @@ import type { Profile } from './types';
 export const profile: Profile = {
   name: 'Donghan Kim',
   headline: 'I build systems that turn difficult problems into useful software.',
-  // TODO(donghan): 확인 필요 — 42 Paris 트랙이 portfolio.json에서 'AI/Data branch'와
-  // 'System, Network, Cybersecurity & OS track' 두 가지로 서로 다르게 적혀 있어 summary에서 뺐다.
   summary:
-    'Donghan Kim is a software engineer, machine learning engineer, and forward deployment engineer focused on dependable systems and applied ML. He works across low-level C/C++ systems, Python and TypeScript services, model training and evaluation, Docker, Kubernetes, and cloud deployment. He is studying at 42 Paris in an RNCP Level 7 (Master\'s equivalent) program.',
+    'Donghan Kim is a software engineer, machine learning engineer, and forward deployment engineer focused on dependable systems and applied ML. He works across low-level C/C++ systems, Python and TypeScript services, model training and evaluation, Docker, Kubernetes, and cloud deployment. He is studying at 42 Paris in the System, Network, Cybersecurity & OS track of an RNCP Level 7 (Master\'s equivalent) program.',
   location: 'Paris, France',
   availability:
     'Open to Software Engineering, Machine Learning Engineering, and Forward Deployment Engineering opportunities in Paris, across Europe, or with remote-friendly teams.',
