@@ -5,11 +5,13 @@ Static portfolio site for Donghan Kim (42 Paris), aimed at backend / infrastruct
 ## Map
 
 - `frontend/` — the only app. Vite + React + TypeScript + Tailwind v4, deployed on Vercel from this directory.
-  - `src/content/` — all portfolio facts (profile, projects, experience, skills). Types in `types.ts`.
+  - `src/content/` — all portfolio facts (profile, availability, projects, notes, experience), localized `{ en, fr, ko }`. Types in `types.ts`.
+  - `src/i18n/` — UI strings per locale (`en.ts`, `fr.ts`, `ko.ts`) and locale path helpers.
   - `src/components/`, `src/pages/` — rendering and UI copy.
   - `src/index.css` — Tailwind entry and theme tokens.
 - `docs/design/` — design references (`home.dc.html`, `status.dc.html`).
 - `docs/CONTENT.md` — how to add projects, experience, and notes.
+- `docs/runbooks/` — site down, rollback, domain & TLS.
 - `index.html`, `colors_and_type.css`, `profile_image.JPG` at the repo root — legacy static mockup, not deployed.
 
 ## Commands (run in `frontend/`, Node 22)

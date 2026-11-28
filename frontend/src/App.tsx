@@ -1,53 +1,76 @@
-import { useEffect } from 'react';
-import Navbar from './components/Navbar';
-import Hero from './pages/HomePage';
-import About from './components/About';
-import Experience from './components/Experience';
-import Projects from './components/Projects';
-import Contact from './components/Contact';
+import { useEffect, useRef } from 'react';
+import {
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from 'react-router';
+import { locales } from './content';
+import { defaultLocale, localePath, readStoredLocale, splitPath } from './i18n';
+import Layout from './components/Layout';
+import HomePage from './pages/HomePage';
+import StatusPage from './pages/StatusPage';
+
+// On first load of an English URL, honour a locale the visitor picked before.
+function useStoredLocaleRedirect() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const done = useRef(false);
+
+  useEffect(() => {
+    if (done.current) return;
+    done.current = true;
+    const { locale, rest } = splitPath(location.pathname);
+    const stored = readStoredLocale();
+    if (locale === defaultLocale && stored && stored !== defaultLocale) {
+      navigate(localePath(stored, rest) + location.hash, { replace: true });
+    }
+  }, [location, navigate]);
+}
+
+// Scroll to the #fragment after a route change, or to the top without one.
+function useScrollOnNavigate() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      document
+        .getElementById(decodeURIComponent(hash.slice(1)))
+        ?.scrollIntoView();
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
+}
 
 export default function App() {
-  useEffect(() => {
-    const targets = ['about', 'projects', 'experience', 'contact']
-      .map((id) => document.getElementById(id))
-      .filter(Boolean) as HTMLElement[];
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08 },
-    );
-
-    targets.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+  useStoredLocaleRedirect();
+  useScrollOnNavigate();
 
   return (
-    <>
-      <Navbar />
-      <main className="w-full">
-        <div id="home" className="w-full">
-          <Hero />
-        </div>
-        <div id="about" className="w-full">
-          <About />
-        </div>
-        <div id="projects" className="w-full">
-          <Projects />
-        </div>
-        <div id="experience" className="w-full">
-          <Experience />
-        </div>
-        <div id="contact" className="w-full">
-          <Contact />
-        </div>
-      </main>
-    </>
+    <Routes>
+      {locales.flatMap((locale) => [
+        <Route
+          key={`${locale}-home`}
+          path={localePath(locale, '/')}
+          element={
+            <Layout locale={locale} page="/">
+              <HomePage />
+            </Layout>
+          }
+        />,
+        <Route
+          key={`${locale}-status`}
+          path={localePath(locale, '/status')}
+          element={
+            <Layout locale={locale} page="/status">
+              <StatusPage />
+            </Layout>
+          }
+        />,
+      ])}
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
