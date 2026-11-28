@@ -24,7 +24,7 @@ const featuredProjects: Project[] = [
     evidence:
       'Serves chat from a single serverless function that places the full portfolio context in the prompt, generates answers with Groq, and protects the endpoint with rate limiting.',
     tags: ['TypeScript', 'Serverless', 'Groq', 'Rate limiting'],
-    repoUrl: 'https://github.com/Donghan5/portfolio_RAG',
+    repoUrl: 'https://github.com/Donghan5/portfolio',
     demoUrl: 'https://www.donghank.website/',
     featured: true,
   },
