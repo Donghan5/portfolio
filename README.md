@@ -1,19 +1,14 @@
 # Portfolio
 
-Donghan Kim's personal site presents his projects, experience, skills, and contact details. [Live site](https://donghank.website)
+Donghan Kim's portfolio: a static site for backend, infrastructure, and DevOps internship applications. [donghank.website](https://www.donghank.website/)
 
-## Local development
+## Run locally
 
 Use Node.js 22.
 
-```sh
-cd frontend
-npm ci
-npm run dev
-```
+1. `cd frontend`
+2. `npm ci`
+3. `npm run dev` and open the printed URL.
+4. Before committing, run `npm run format:check && npm run lint && npm run build`.
 
-Run `npm run lint` and `npm run build` from `frontend/` to verify changes. GitHub Actions runs the same checks.
-
-## Content and deployment
-
-Update portfolio data in `frontend/src/content/`. The Vercel project uses `frontend/` as its root and serves the Vite build from `dist/`.
+Content lives in `frontend/src/content/`; see [docs/CONTENT.md](docs/CONTENT.md). Structure and design decisions are in [ARCHITECTURE.md](ARCHITECTURE.md).

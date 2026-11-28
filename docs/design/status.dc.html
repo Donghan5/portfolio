@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Status — donghank.website</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F7F4}
+a{color:#111311}a:hover{color:#127A4E}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111311; background: #F7F7F4; min-height: 100vh">
+<div style="max-width: 960px; margin: 0 auto; padding: 0 32px 80px">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0; border-bottom: 1px solid #DADCD6">
+<a href="Intern.dc.html" style="font-size: 14px; text-decoration: none; color: #4F5550">← donghank.website</a>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B615C">Example data · live wiring comes with metrics</p>
+</header>
+
+<section style="padding: 56px 0 32px">
+<h1 style="margin: 0; font-size: 40px; font-weight: 600; letter-spacing: -0.02em">System status</h1>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 28px; padding: 20px 24px; border-radius: 10px; background: #E4F1EA; border: 1px solid #B9DCC8">
+<p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; color: #0D5C3A"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #127A4E; display: inline-block"></span>All systems operational</p>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #2F4A3C">checked [time] UTC</p>
+</div>
+</section>
+
+<section aria-labelledby="comp-h" style="padding: 24px 0">
+<h2 id="comp-h" style="margin: 0 0 16px; font-size: 18px; font-weight: 600">Components</h2>
+<div style="border: 1px solid #DADCD6; border-radius: 10px; background: #FFFFFF; overflow-x: auto">
+<div style="display: grid; grid-template-columns: minmax(200px, 1.6fr) repeat(3, minmax(110px, 1fr)); gap: 16px; padding: 12px 20px; border-bottom: 1px solid #DADCD6; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5B615C; text-transform: uppercase; letter-spacing: 0.04em">
+<span>Component</span><span>Status</span><span>Latency p50</span><span>Uptime 30d</span>
+</div>
+<sc-for list="{{components}}" as="c" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: minmax(200px, 1.6fr) repeat(3, minmax(110px, 1fr)); gap: 16px; align-items: center; padding: 16px 20px; border-bottom: 1px solid #ECEDE8">
+<div><p style="margin: 0; font-size: 15px; font-weight: 500">{{c.name}}</p><p style="margin: 2px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B615C">{{c.detail}}</p></div>
+<p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 14px; color: #0D5C3A"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #127A4E; display: inline-block"></span>Operational</p>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5B615C">— ms</p>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5B615C">—</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="up-h" style="padding: 24px 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px">
+<h2 id="up-h" style="margin: 0; font-size: 18px; font-weight: 600">Website · last 60 days</h2>
+<p style="margin: 0; font-size: 13px; color: #5B615C">No data yet</p>
+</div>
+<div role="img" aria-label="Daily uptime bars, no data collected yet" style="display: flex; gap: 3px; height: 36px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="60">
+<div style="flex: 1; border-radius: 2px; background: #DADCD6"></div>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5B615C"><span>60 days ago</span><span>today</span></div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 24px 0">
+<div style="padding: 20px 24px; border: 1px solid #DADCD6; border-radius: 10px; background: #FFFFFF">
+<h2 style="margin: 0 0 14px; font-size: 16px; font-weight: 600">Last deploy</h2>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px"><a href="https://github.com/Donghan5/portfolio_RAG">6f08280</a> · main</p>
+<p style="margin: 6px 0 0; font-size: 14px; color: #4F5550">fix: center contact availability copy</p>
+<p style="margin: 14px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B615C">Vercel · [deployed at]</p>
+</div>
+<div style="padding: 20px 24px; border: 1px solid #DADCD6; border-radius: 10px; background: #FFFFFF">
+<h2 style="margin: 0 0 14px; font-size: 16px; font-weight: 600">CI on main</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<span style="padding: 6px 10px; border-radius: 6px; background: #E4F1EA; color: #0D5C3A">✓ lint</span>
+<span style="padding: 6px 10px; border-radius: 6px; background: #E4F1EA; color: #0D5C3A">✓ test</span>
+<span style="padding: 6px 10px; border-radius: 6px; background: #E4F1EA; color: #0D5C3A">✓ build</span>
+</div>
+<p style="margin: 14px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B615C">GitHub Actions</p>
+</div>
+</section>
+
+<section aria-labelledby="chk-h" style="padding: 24px 0">
+<h2 id="chk-h" style="margin: 0 0 16px; font-size: 18px; font-weight: 600">Checks</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div style="padding: 18px 20px; border-top: 2px solid #111311"><p style="margin: 0; font-size: 22px; font-weight: 600">[date]</p><p style="margin: 4px 0 0; font-size: 13px; color: #4F5550">TLS certificate expires</p></div>
+<div style="padding: 18px 20px; border-top: 2px solid #111311"><p style="margin: 0; font-size: 22px; font-weight: 600">[interval]</p><p style="margin: 4px 0 0; font-size: 13px; color: #4F5550">uptime probe frequency · planned</p></div>
+<div style="padding: 18px 20px; border-top: 2px solid #111311"><p style="margin: 0; font-size: 22px; font-weight: 600">Static</p><p style="margin: 4px 0 0; font-size: 13px; color: #4F5550">no server, no database, no secrets at runtime</p></div>
+</div>
+</section>
+
+<section aria-labelledby="rb-h" style="padding: 24px 0">
+<h2 id="rb-h" style="margin: 0 0 16px; font-size: 18px; font-weight: 600">How it runs</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px">
+<a href="#architecture" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #C9CCC5; border-radius: 8px; text-decoration: none">Architecture →</a>
+<a href="#runbook-down" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #C9CCC5; border-radius: 8px; text-decoration: none">Runbook: site is down</a>
+<a href="#runbook-rollback" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #C9CCC5; border-radius: 8px; text-decoration: none">Runbook: roll back a deploy</a>
+<a href="#runbook-domain" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #C9CCC5; border-radius: 8px; text-decoration: none">Runbook: domain &amp; TLS renewal</a>
+</div>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const days = [];
+    for (let i = 0; i < 60; i++) days.push({ i });
+    return {
+      days,
+      components: [
+        { name: 'Website', detail: 'vercel · static build' },
+        { name: 'Domain & TLS', detail: 'donghank.website · https' },
+        { name: 'CI pipeline', detail: 'github actions' },
+        { name: 'Uptime probe', detail: 'scheduled check · planned' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
