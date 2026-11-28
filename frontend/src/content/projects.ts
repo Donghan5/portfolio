@@ -14,6 +14,7 @@ const featuredProjects: Project[] = [
     featured: true,
   },
   {
+    // TODO(donghan): 챗봇 제거 후 메인에서 내림(featured: false). 다시 올릴지, 문구가 맞는지 확인.
     slug: 'portfolio',
     title: 'Portfolio Website',
     tracks: ['Software Engineering', 'Forward Deployment'],
@@ -23,7 +24,7 @@ const featuredProjects: Project[] = [
     tags: ['React', 'TypeScript', 'Vite', 'Vercel'],
     repoUrl: 'https://github.com/Donghan5/portfolio',
     demoUrl: 'https://www.donghank.website/',
-    featured: true,
+    featured: false,
   },
   {
     slug: 'webserv',
@@ -76,7 +77,7 @@ const featuredProjects: Project[] = [
   },
 ];
 
-// TODO(donghan): 확인 필요 — 아래 프로젝트는 예전(outdated) rag-service/data/portfolio.json 문구만 옮겼다.
+// TODO(donghan): 확인 필요 — 아래 프로젝트는 예전(outdated) portfolio.json(삭제됨) 문구만 옮겼다.
 // tracks와 label은 그 문구를 바탕으로 분류했고, 결과 수치는 원본에 없어 넣지 않았다. 최신 내용으로 보강할 것.
 const archivedProjects: Project[] = [
   {
