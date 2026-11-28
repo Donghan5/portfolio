@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import Navbar from './components/Navbar';
-import CommandPalette from './components/CommandPalette';
 import Hero from './pages/HomePage';
 import About from './components/About';
 import Experience from './components/Experience';
@@ -49,7 +48,6 @@ export default function App() {
           <Contact />
         </div>
       </main>
-      <CommandPalette />
     </>
   );
 }
