@@ -1,51 +1,66 @@
-export type Track =
-  'Software Engineering' | 'Machine Learning' | 'Forward Deployment';
+export const locales = ['en', 'fr', 'ko'] as const;
+export type Locale = (typeof locales)[number];
+
+// One value per locale. The type checker rejects an entry that misses a language.
+export type Localized<T = string> = Record<Locale, T>;
 
 export interface Link {
-  label: string;
+  label: string; // shown as-is in every locale (e.g. 'github')
   href: string;
 }
 
 export interface Profile {
   name: string;
-  headline: string; // 한 줄 소개
-  summary: string; // 2~4문장
-  location: string;
-  availability: string; // 구직 상태/희망 지역
-  focusAreas: string[];
-  interests: string[];
-  links: Link[]; // GitHub, LinkedIn, email 등
+  email: string;
+  siteUrl: string; // canonical origin, used for hreflang links
+  siteRepoUrl: string; // this site's repository: runbooks, CI, commits
+  seeking: Localized; // badge above the headline
+  headline: Localized<string[]>; // one entry per line
+  intro: Localized;
+  links: {
+    email: Link;
+    linkedin: Link;
+    github: Link;
+    medium: Link;
+  };
 }
+
+export type Layer = 'network' | 'systems' | 'services' | 'platform';
+export type ProjectStatus = 'done' | 'in-progress';
 
 export interface Project {
   slug: string;
   title: string;
-  tracks: Track[];
-  label: string; // 예: 'Applied ML · EEG classification'
-  description: string; // 무엇인지 1~2문장
-  evidence: string; // 무엇을 했고 어떤 결과였는지 (수치 포함)
-  tags: string[];
-  repoUrl?: string;
-  demoUrl?: string;
-  featured: boolean; // 메인 화면 노출 여부
+  layer: Layer;
+  status: ProjectStatus;
+  summary: Localized; // one sentence: what it is and how it works
+  stack: string[]; // lowercase technical terms, not translated
+  repoUrl: string;
+  featured: boolean; // shown in the home grid
+}
+
+// Projects mentioned only as GitHub links (no card, no layer).
+export interface MentionedProject {
+  title: string;
+  repoUrl: string;
 }
 
 export interface Experience {
-  org: string;
-  role: string;
-  period: string; // 예: '2024 — Present'
-  summary: string;
-  highlights: string[];
+  period: Localized; // e.g. '2024 — present'
+  line: Localized; // 'org · role · focus'
 }
 
-export interface SkillGroup {
-  group: string;
-  items: string[];
+export interface Note {
+  kind: string; // e.g. 'ADR', not translated
+  title: Localized;
+  url?: string;
+  status: 'planned' | 'published';
 }
 
-export interface Portfolio {
-  profile: Profile;
-  projects: Project[];
-  experience: Experience[];
-  skills: SkillGroup[];
+export interface Availability {
+  role: Localized;
+  start: Localized;
+  duration: Localized;
+  location: Localized;
+  languages: Localized;
 }

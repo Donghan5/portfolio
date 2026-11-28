@@ -2,37 +2,38 @@
 
 All portfolio facts live in `frontend/src/content/`. Components never hold facts, so editing these files is enough.
 
-| File            | Holds                                                  |
-| --------------- | ------------------------------------------------------ |
-| `profile.ts`    | name, headline, summary, location, availability, links |
-| `projects.ts`   | projects; `featured: true` shows on the home page      |
-| `experience.ts` | career entries, newest first                           |
-| `skills.ts`     | skill groups and About capabilities                    |
-| `types.ts`      | the schema every file must match                       |
+| File            | Holds                                                                                          |
+| --------------- | ---------------------------------------------------------------------------------------------- |
+| `profile.ts`    | name, hero text, links, site URL, and `availability`                                           |
+| `projects.ts`   | project cards (`featured: true` shows on the home page) and the ML projects mentioned as links |
+| `notes.ts`      | Medium write-ups                                                                               |
+| `experience.ts` | career entries for `$ git log --career`, newest first                                          |
+| `types.ts`      | the schema every file must match                                                               |
+
+Text that readers see is `Localized`: an object with `en`, `fr`, and `ko`. TypeScript fails the build if one is missing.
 
 ## Add a project
 
 1. Add an object to `projects.ts` that matches `Project` in `types.ts`.
-2. Fill `description` (what it is) and `evidence` (what you did, with results you actually measured). No measured result → leave numbers out.
-3. Set `featured: true` only for projects that belong on the home page.
-4. Add `repoUrl` and, if live, `demoUrl`.
+2. Pick a `layer`: `network` (L1), `systems` (L2), `services` (L3), or `platform` (L4). Set `status` to `done` or `in-progress`.
+3. Write `summary` in all three locales: one sentence on what it is and how it works. No measured result → no numbers.
+4. `stack` holds lowercase technical terms; they are not translated.
+5. Set `featured: true` only for projects that belong in the home grid.
 
 ## Add experience
 
-Add an entry to `experience.ts` with `org`, `role`, `period` (for example `2024 — present`), a one-line `summary`, and `highlights`.
+Add an entry to `experience.ts` with a localized `period` (for example `2024 — present`) and a localized `line` (`org · role · focus`).
 
 ## Add a note
 
-Notes link to Medium (https://medium.com/@donghan.kim02). Until a post is published, list it with `status: 'planned'` and no `url`. The `Note` type arrives with the redesign (`docs/tasks/04-redesign.md`).
+Notes link to Medium (https://medium.com/@donghan.kim02). Until a post is published, list it in `notes.ts` with `status: 'planned'` and no `url`. When it goes live, add `url` and set `status: 'published'`.
 
 ## Three languages
 
 The site supports English (default), French, and Korean. Every text you add or change must be updated in all three locales: content text in `src/content/`, UI strings in `src/i18n/{en,fr,ko}.ts`. Do not translate proper nouns, technical terms, or command labels such as `$ ls projects/`. If you cannot write a translation with confidence, write a draft and mark it `TODO(donghan): 번역 검토`.
 
-Until the redesign lands, content is English only.
-
 ## Check and ship
 
 1. In `frontend/`: `npm run format && npm run lint && npm run build`.
-2. `npm run preview` and look at the changed section.
+2. `npm run preview` and look at the changed section in `/`, `/fr`, and `/ko`.
 3. Push to `main` (or open a PR) and check the Vercel deployment.

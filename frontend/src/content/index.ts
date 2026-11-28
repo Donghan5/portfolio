@@ -1,18 +1,18 @@
-import type { Portfolio } from './types';
-import { profile } from './profile';
-import { projects } from './projects';
-import { experience } from './experience';
-import { skills } from './skills';
-
 export type {
-  Track,
+  Availability,
+  Experience,
+  Layer,
   Link,
+  Locale,
+  Localized,
+  MentionedProject,
+  Note,
   Profile,
   Project,
-  Experience,
-  SkillGroup,
-  Portfolio,
+  ProjectStatus,
 } from './types';
-export { capabilities } from './skills';
-
-export const portfolio: Portfolio = { profile, projects, experience, skills };
+export { locales } from './types';
+export { availability, profile } from './profile';
+export { mentionedProjects, projects } from './projects';
+export { experience } from './experience';
+export { notes } from './notes';
