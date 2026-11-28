@@ -276,7 +276,7 @@ function AvailabilityBlock() {
       >
         {t.availability.title}
       </h2>
-      <dl className="m-0 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="m-0 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
         {items.map((item) => (
           <div key={item.label}>
             <dt className="font-mono text-xs text-muted">{item.label}</dt>

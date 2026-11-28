@@ -31,6 +31,11 @@
 | 히어로 h1     | `<br>` 대신 줄마다 `block` span, 모바일 40px                                                           | 반응형                                                                |
 | 추가          | 본문 건너뛰기 링크, 그리드 아래 ML 프로젝트 링크 줄                                                    | 접근성 / 00-decisions의 "GitHub 링크로만 언급"                        |
 
+## 머지 전 조정
+
+- /status 구성 요소 표: 800px 미만에서는 구성 요소마다 상태·지연·가동률을 세로로 쌓은 목록으로 표시(가로 스크롤 없음). 800px 이상은 기존 표 유지.
+- 홈 Availability: 800px 미만 1열, 800–1023px 2열, 1024px 이상 4열.
+
 ## TODO(donghan)
 
 - [ ] **번역 검토**: `src/i18n/fr.ts`, `src/i18n/ko.ts`, `src/content/profile.ts`, `projects.ts`, `experience.ts`, `notes.ts` (각 파일 상단 표시). 특히 KO 히어로 제목은 직역이 아니라 새로 쓴 문장.
