@@ -19,18 +19,15 @@ export default function CommandPalette() {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
-  const apiUrl = import.meta.env.VITE_API_URL;
-
   // Check the configured deployment up front so unavailable service is visible before a query is sent.
   useEffect(() => {
-    if (!apiUrl) {
-      setServiceStatus('unavailable');
-      return;
-    }
-    fetch(`${apiUrl}/health`, { method: 'GET', signal: AbortSignal.timeout(10000) })
-      .then((response) => setServiceStatus(response.ok ? 'ready' : 'unavailable'))
+    fetch('/api/health', { method: 'GET', signal: AbortSignal.timeout(10000) })
+      .then(async (response) => {
+        const health = response.ok ? await response.json() : null;
+        setServiceStatus(health?.status === 'ok' ? 'ready' : 'unavailable');
+      })
       .catch(() => setServiceStatus('unavailable'));
-  }, [apiUrl]);
+  }, []);
 
   // Focus input when chat opens
   useEffect(() => {
@@ -54,23 +51,23 @@ export default function CommandPalette() {
     return () => window.removeEventListener('keydown', handler);
   }, [isOpen]);
 
-  const sendMessage = useCallback(async (text: string) => {
-    if (!apiUrl) {
-      setMessages((prev) => [...prev, { role: 'assistant', content: 'The AI service is not configured for this deployment yet.', error: true }]);
-      return;
-    }
+  const sendMessage = useCallback(async (text: string, previousMessages: Message[]) => {
     setIsLoading(true);
 
     try {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 60000);
 
+      const history = previousMessages
+        .filter((message) => !message.error)
+        .slice(-10)
+        .map(({ role, content }) => ({ role, content: content.slice(0, 2000) }));
       const response = await fetch(
-        `${apiUrl}/api/chat`,
+        '/api/chat',
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: text }),
+          body: JSON.stringify({ message: text, history }),
           signal: controller.signal,
         }
       );
@@ -105,7 +102,7 @@ export default function CommandPalette() {
     } finally {
       setIsLoading(false);
     }
-  }, [apiUrl]);
+  }, []);
 
   const handleSend = useCallback(async () => {
     const trimmed = input.trim();
@@ -113,22 +110,20 @@ export default function CommandPalette() {
 
     setMessages((prev) => [...prev, { role: 'user', content: trimmed }]);
     setInput('');
-    sendMessage(trimmed);
-  }, [input, isLoading, sendMessage]);
+    sendMessage(trimmed, messages);
+  }, [input, isLoading, messages, sendMessage]);
 
   const handleRetry = useCallback((messageIndex: number) => {
-    let userText = '';
+    if (isLoading) return;
+
     for (let i = messageIndex - 1; i >= 0; i--) {
       if (messages[i].role === 'user') {
-        userText = messages[i].content;
-        break;
+        setMessages((prev) => prev.filter((_, index) => index !== messageIndex));
+        sendMessage(messages[i].content, messages.slice(0, i));
+        return;
       }
     }
-    if (!userText) return;
-
-    setMessages((prev) => prev.filter((_, i) => i !== messageIndex));
-    sendMessage(userText);
-  }, [messages, sendMessage]);
+  }, [isLoading, messages, sendMessage]);
 
   return (
     <>
