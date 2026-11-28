@@ -14,7 +14,6 @@ export const faq: FAQ[] = [
     a: 'He is based in Paris and is open to opportunities in Paris, across Europe, or with remote-friendly teams.',
   },
   {
-    // TODO(donghan): 확인 필요 — Total Perspective Vortex 수치는 projects.ts의 TODO와 함께 재확인.
     q: 'What is his most representative machine learning project?',
     a: 'Total Perspective Vortex, an EEG motor-task classifier built on raw EDF recordings. He built an evaluation across 109 subjects, six experiments, and 1,962 held-out evaluations, and the CSP pipeline reached 68.02% mean accuracy. Multilayer Perceptron is a second example: a NumPy neural network written from scratch with forward and backward propagation, early stopping, and Adam and SGD optimizers.',
   },
@@ -24,7 +23,7 @@ export const faq: FAQ[] = [
   },
   {
     q: 'What is his educational background?',
-    a: "He has been studying at 42 Paris since 2024 in a project-based computer science program leading to an RNCP Level 7 (Master's equivalent) qualification, covering systems, infrastructure, web applications, data, and AI.",
+    a: "He has been studying at 42 Paris since 2024 in the System, Network, Cybersecurity & OS track of a project-based computer science program leading to an RNCP Level 7 (Master's equivalent) qualification. The program spans systems, infrastructure, web applications, data, and AI.",
   },
   {
     q: 'What did Donghan do before 42 Paris?',
@@ -45,7 +44,7 @@ export const faq: FAQ[] = [
   {
     // TODO(donghan): 최종 문구 확인 — 새 채팅 백엔드 구조가 확정되면 맞출 것.
     q: 'How does the chat on this portfolio work?',
-    a: 'A single serverless function places the full portfolio content in the prompt and answers questions from it; the endpoint is rate limited. It replaced an earlier retrieval (RAG) backend.',
+    a: 'A single serverless function places the full portfolio content in the prompt and generates answers with Groq; the endpoint is rate limited.',
   },
   {
     q: 'What is Donghan interested in outside of code?',

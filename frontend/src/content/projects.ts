@@ -7,8 +7,6 @@ const featuredProjects: Project[] = [
     tracks: ['Machine Learning'],
     label: 'Applied ML · EEG classification',
     description: 'An EEG motor-task classifier that turns raw EDF recordings into subject-specific predictions.',
-    // TODO(donghan): 확인 필요 — portfolio.json에는 "repository does not verify metrics"라고 되어 있다.
-    // 아래 수치(109명, 6개 실험, 1,962회 평가, 68.02%)를 레포 결과로 재확인할 것.
     evidence:
       'Built evaluation across 109 subjects, six experiments, and 1,962 held-out evaluations; the CSP pipeline reached 68.02% mean accuracy.',
     tags: ['Python', 'MNE', 'scikit-learn', 'Signal processing'],
@@ -16,16 +14,16 @@ const featuredProjects: Project[] = [
     featured: true,
   },
   {
-    slug: 'portfolio-rag',
-    // TODO(donghan): 최종 문구 확인 — RAG를 제거했으므로 제목·label·description·evidence·tags 모두 재검토.
-    title: 'Portfolio RAG',
+    slug: 'portfolio-chat',
+    // TODO(donghan): 최종 문구 확인 — description·evidence·tags는 새 채팅 구조 기준으로 새로 쓴 문구.
+    title: 'Portfolio Chat',
     tracks: ['Machine Learning', 'Forward Deployment'],
     label: 'LLM chat · Deployed product',
     description:
       'A portfolio site with an AI chat assistant that answers questions from the same content that renders the page.',
     evidence:
-      'Replaced a separate retrieval backend with a single serverless chat function that places the full portfolio context in the prompt, and protected the endpoint with rate limiting.',
-    tags: ['TypeScript', 'React', 'Serverless', 'Rate limiting'],
+      'Serves chat from a single serverless function that places the full portfolio context in the prompt, generates answers with Groq, and protects the endpoint with rate limiting.',
+    tags: ['TypeScript', 'Serverless', 'Groq', 'Rate limiting'],
     repoUrl: 'https://github.com/Donghan5/portfolio_RAG',
     demoUrl: 'https://www.donghank.website/',
     featured: true,
@@ -81,8 +79,8 @@ const featuredProjects: Project[] = [
   },
 ];
 
-// TODO(donghan): 확인 필요 — 아래 프로젝트는 rag-service/data/portfolio.json 문구만 옮겼다.
-// tracks와 label은 그 문구를 바탕으로 분류했고, 결과 수치는 원본에 없어 넣지 않았다.
+// TODO(donghan): 확인 필요 — 아래 프로젝트는 예전(outdated) rag-service/data/portfolio.json 문구만 옮겼다.
+// tracks와 label은 그 문구를 바탕으로 분류했고, 결과 수치는 원본에 없어 넣지 않았다. 최신 내용으로 보강할 것.
 const archivedProjects: Project[] = [
   {
     slug: 'cloud-1',
