@@ -12,8 +12,10 @@ flowchart LR
 
 ## Structure
 
-- `frontend/src/content/` is the single source of portfolio data: profile, projects, experience, and skills, typed in `types.ts`.
-- `frontend/src/components/` and `frontend/src/pages/` render those records. Components hold layout and UI copy, not facts.
+- `frontend/src/content/` is the single source of portfolio data: profile, availability, projects, notes, and experience, typed in `types.ts`. Reader-facing text has `en`, `fr`, and `ko` values.
+- `frontend/src/i18n/` holds UI strings per locale and the path helpers. English is served at `/`, French at `/fr`, Korean at `/ko`; each has a `/status` page.
+- `frontend/src/components/` and `frontend/src/pages/` render those records. Components hold layout, not facts or copy.
+- `/status` shows only values known at build time: the commit SHA, ref, and message Vercel exposes (`VERCEL_GIT_COMMIT_*`, injected through Vite `define`), the build time, and the GitHub Actions badge. Uptime, latency, and TLS checks are marked planned. Runbooks live in `docs/runbooks/`.
 - `frontend/vercel.json` rewrites every path to `index.html` so client-side routes resolve.
 
 ## Deployment
