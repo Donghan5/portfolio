@@ -36,12 +36,9 @@ export interface Experience {
 
 export interface SkillGroup { group: string; items: string[] }
 
-export interface FAQ { q: string; a: string }   // 챗봇이 자주 받을 질문의 정답
-
 export interface Portfolio {
   profile: Profile;
   projects: Project[];
   experience: Experience[];
   skills: SkillGroup[];
-  faq: FAQ[];
 }
