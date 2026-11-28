@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Donghan Kim — Internship</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1110}
+a{color:#E8EBE7}a:hover{color:#F2A541}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #E8EBE7; background: #0E1110; min-height: 100vh">
+
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 32px; margin: 0px; box-sizing: border-box; width: 1120px">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 0; border-bottom: 1px solid #2A302D; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<a href="#top" style="text-decoration: none; font-weight: 600">donghan.kim</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+<a href="#projects" style="text-decoration: none; color: #9BA39E">projects</a>
+<a href="#notes" style="text-decoration: none; color: #9BA39E">notes</a>
+<a href="#career" style="text-decoration: none; color: #9BA39E">career</a>
+<a href="Status.dc.html" style="text-decoration: none; color: #9BA39E">/status</a>
+<div role="group" aria-label="Language" style="display: flex; border: 1px solid #2A302D; border-radius: 4px; overflow: hidden">
+<button aria-pressed="true" style="min-height: 32px; padding: 0 10px; border: 0; background: #E8EBE7; color: #0E1110; font: 600 12px 'JetBrains Mono', monospace; cursor: pointer">EN</button>
+<button aria-pressed="false" style="min-height: 32px; padding: 0 10px; border: 0; border-left: 1px solid #2A302D; background: transparent; color: #9BA39E; font: 500 12px 'JetBrains Mono', monospace; cursor: pointer">FR</button>
+<button aria-pressed="false" style="min-height: 32px; padding: 0 10px; border: 0; border-left: 1px solid #2A302D; background: transparent; color: #9BA39E; font: 500 12px 'JetBrains Mono', monospace; cursor: pointer">KO</button>
+</div>
+</nav>
+</header>
+
+<section id="top" style="padding: 88px 0 64px">
+<p style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 28px; padding: 8px 14px; border: 1px solid #F2A541; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #F2A541"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #F2A541; display: inline-block"></span>Seeking an internship · Backend / Infrastructure / DevOps · from July 2027, 6+ months</p>
+<h1 style="margin: 0; max-width: 900px; font-size: 60px; line-height: 1.05; font-weight: 600; letter-spacing: -0.025em">Student engineer,<br>from packets to platforms.</h1>
+<p style="margin: 28px 0 0; max-width: 640px; font-size: 18px; line-height: 1.6; color: #9BA39E">I’m Donghan, a 42 Paris student (RNCP 7) looking for an internship of 6 months or longer, starting July 2027, in Paris. I learn by building each layer myself: routing, memory, servers, and the clusters they run on.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px">
+<a href="mailto:donghank@student.42.fr" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 8px; background: #F2A541; color: #0E1110; text-decoration: none; font-weight: 600; font-size: 15px">Get in touch</a>
+<a href="#availability" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border: 1px solid #3A423E; border-radius: 8px; text-decoration: none; font-size: 15px">Availability</a>
+<a href="https://github.com/Donghan5" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border: 1px solid #3A423E; border-radius: 8px; text-decoration: none; font-size: 15px">GitHub</a>
+</div>
+</section>
+
+
+
+<section id="projects" aria-labelledby="proj-h" style="padding: 24px 0 24px">
+<h2 id="proj-h" style="margin: 0 0 24px; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 500; color: #9BA39E">$ ls projects/</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{projects}}" as="p" hint-placeholder-count="6">
+<article style="display: flex; flex-direction: column; gap: 10px; padding: 22px 24px; border: 1px solid #2A302D; border-radius: 10px; background: #161A18">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px">
+<span style="color: #9BA39E">{{p.layer}}</span>
+<span style="padding: 3px 8px; border-radius: 4px; border: 1px solid {{p.stampColor}}; color: {{p.stampColor}}">{{p.status}}</span>
+</div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 600">{{p.title}}</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #9BA39E">{{p.line}}</p>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 4px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #C4CBC6">{{p.stack}}</span>
+<a href="{{p.repo}}" style="font-size: 14px; text-decoration: none; white-space: nowrap">Code →</a>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section id="notes" aria-labelledby="notes-h" style="padding: 80px 0 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 20px">
+<h2 id="notes-h" style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 500; color: #9BA39E">$ cat notes/  <span style="color: #E8EBE7">— write-ups on Medium</span></h2>
+<a href="https://medium.com/@donghan.kim02" style="font-size: 14px; text-decoration: none">All notes on Medium →</a>
+</div>
+<sc-for list="{{notes}}" as="n" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 8px 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid #2A302D">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9BA39E">{{n.kind}}</span>
+<p style="margin: 0; font-size: 16px">{{n.title}}</p>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9BA39E; border: 1px dashed #3A423E; border-radius: 4px; padding: 2px 8px">planned</span>
+</div>
+</sc-for>
+</section>
+
+<section id="career" aria-labelledby="career-h" style="padding: 80px 0 24px">
+<h2 id="career-h" style="margin: 0 0 20px; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 500; color: #9BA39E">$ git log --career</h2>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.5">
+<div style="display: grid; grid-template-columns: 24px 150px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid #2A302D"><span aria-hidden="true" style="color: #F2A541">●</span><span style="color: #F2A541">HEAD · now</span><span>Looking for a backend / infra / DevOps internship</span></div>
+<div style="display: grid; grid-template-columns: 24px 150px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid #2A302D"><span aria-hidden="true" style="color: #9BA39E">○</span><span style="color: #9BA39E">2024 — present</span><span>42 Paris · RNCP Level 7 · systems, networking, infrastructure</span></div>
+<div style="display: grid; grid-template-columns: 24px 150px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid #2A302D; border-bottom: 1px solid #2A302D"><span aria-hidden="true" style="color: #9BA39E">○</span><span style="color: #9BA39E">2020 — 2022</span><span>Republic of Korea Army · Sergeant</span></div>
+</div>
+</section>
+
+<section id="availability" aria-labelledby="av-h" style="margin: 80px 0 0; padding: 32px; border: 1px solid #F2A541; border-radius: 12px">
+<h2 id="av-h" style="margin: 0 0 24px; font-size: 28px; font-weight: 600; letter-spacing: -0.01em">Availability</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<div><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9BA39E">Looking for</p><p style="margin: 6px 0 0; font-size: 16px">Internship · backend, infra, DevOps</p></div>
+<div><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9BA39E">When</p><p style="margin: 6px 0 0; font-size: 16px">From July 2027 · 6 months or longer</p></div>
+<div><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9BA39E">Where</p><p style="margin: 6px 0 0; font-size: 16px">Paris, France</p></div>
+<div><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9BA39E">Languages</p><p style="margin: 6px 0 0; font-size: 16px">English · Français (B2) · 한국어</p></div>
+</div>
+</section>
+
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; padding: 56px 0 72px">
+<p style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.01em">Hiring an intern? Let’s talk.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<a href="mailto:donghank@student.42.fr">email</a>
+<a href="https://www.linkedin.com/in/donghan-kim01">linkedin</a>
+<a href="https://github.com/Donghan5">github</a>
+<a href="https://medium.com/@donghan.kim02">medium</a>
+</div>
+</footer>
+
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2450}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const done = '#4CC38A', wip = '#F2A541';
+    return {
+      projects: [
+        { layer: 'L3 · services', status: 'done', stampColor: done, title: 'webserv', line: 'HTTP/1.1 server in C++98: epoll loop, non-blocking CGI, virtual hosts, graceful shutdown.', stack: 'c++98 · epoll · cgi', repo: 'https://github.com/Donghan5/webserv' },
+        { layer: 'L4 · platform', status: 'done', stampColor: done, title: 'Inception of Things', line: 'K3s and k3d clusters provisioned with Vagrant, apps delivered through Argo CD.', stack: 'kubernetes · argo cd · vagrant', repo: 'https://github.com/Donghan5/inception-of-things' },
+        { layer: 'L4 · platform', status: 'done', stampColor: done, title: 'cloud-1', line: 'Ansible playbooks that provision a host and deploy the stack. [confirm]', stack: 'ansible · docker', repo: 'https://github.com/Donghan5' },
+        { layer: 'L3 · services', status: 'done', stampColor: done, title: 'chatapp', line: 'Real-time chat with PostgreSQL and Kafka, deployed on Kubernetes.', stack: 'typescript · kafka · postgres', repo: 'https://github.com/Donghan5/chatapp' },
+        { layer: 'L2 · systems', status: 'done', stampColor: done, title: 'malloc', line: 'A replacement for the libc allocator. [describe strategy]', stack: 'c · mmap', repo: 'https://github.com/Donghan5' },
+        { layer: 'L1 · network', status: 'in progress', stampColor: wip, title: 'BADASS', line: 'BGP EVPN over VXLAN in a simulated network.', stack: 'bgp · evpn · vxlan', repo: 'https://github.com/Donghan5' }
+      ],
+      notes: [
+        { kind: 'ADR', title: 'Retiring my portfolio’s RAG chatbot' },
+        { kind: '42 · notes', title: 'webserv: building an epoll event loop in C++98' },
+        { kind: '42 · notes', title: 'BADASS: what EVPN over VXLAN taught me about routing' },
+        { kind: 'debt log', title: 'Paying down a year of tech debt in a side project' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
