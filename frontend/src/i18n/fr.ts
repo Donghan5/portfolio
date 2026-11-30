@@ -6,7 +6,7 @@ export const fr: Dictionary = {
     homeTitle: 'Donghan Kim — Stagiaire Backend / Infrastructure / DevOps',
     statusTitle: 'Statut — donghank.website',
     description:
-      'Donghan Kim, étudiant à 42 Paris, recherche un stage backend, infrastructure ou DevOps à Paris à partir de juillet 2027, pour 6 mois ou plus.',
+      'Donghan Kim, étudiant à 42 Paris, recherche un stage backend, infrastructure ou DevOps à Paris ou à Séoul à partir de juillet 2027, pour 6 mois ou plus.',
   },
   skip: 'Aller au contenu',
   nav: {

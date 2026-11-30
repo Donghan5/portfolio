@@ -49,9 +49,9 @@ export const availability: Availability = {
     ko: '6개월 이상',
   },
   location: {
-    en: 'Paris, France',
-    fr: 'Paris, France',
-    ko: '프랑스 파리',
+    en: 'Paris, France · Seoul, South Korea',
+    fr: 'Paris, France · Séoul, Corée du Sud',
+    ko: '프랑스 파리 · 대한민국 서울',
   },
   languages: {
     en: 'English · Français (B2) · 한국어',

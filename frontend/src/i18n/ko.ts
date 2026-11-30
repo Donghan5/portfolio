@@ -6,7 +6,7 @@ export const ko: Dictionary = {
     homeTitle: '김동한 — Backend / Infrastructure / DevOps 인턴 지원',
     statusTitle: '상태 — donghank.website',
     description:
-      '42 Paris 학생 김동한. 2027년 7월부터 파리에서 6개월 이상 backend, infrastructure, DevOps 인턴십을 찾고 있습니다.',
+      '42 Paris 학생 김동한. 2027년 7월부터 파리 또는 서울에서 6개월 이상 backend, infrastructure, DevOps 인턴십을 찾고 있습니다.',
   },
   skip: '본문으로 건너뛰기',
   nav: {

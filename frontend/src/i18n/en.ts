@@ -5,7 +5,7 @@ export const en = {
     homeTitle: 'Donghan Kim — Backend / Infrastructure / DevOps intern',
     statusTitle: 'Status — donghank.website',
     description:
-      'Donghan Kim, 42 Paris student, seeking a backend, infrastructure, or DevOps internship in Paris from July 2027, 6 months or longer.',
+      'Donghan Kim, 42 Paris student, seeking a backend, infrastructure, or DevOps internship in Paris or Seoul from July 2027, 6 months or longer.',
   },
   skip: 'Skip to content',
   nav: {
