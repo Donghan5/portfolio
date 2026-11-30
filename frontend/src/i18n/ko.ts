@@ -6,7 +6,7 @@ export const ko: Dictionary = {
     homeTitle: '김동한 — Backend / Infrastructure / DevOps 인턴 지원',
     statusTitle: '상태 — donghank.website',
     description:
-      '42 Paris 학생 김동한. 2027년 7월부터 파리에서 6개월 이상 backend, infrastructure, DevOps 인턴십을 찾고 있습니다.',
+      '42 Paris 학생 김동한. 2027년 7월부터 파리 또는 서울에서 6개월 이상 backend, infrastructure, DevOps 인턴십을 찾고 있습니다.',
   },
   skip: '본문으로 건너뛰기',
   nav: {
@@ -14,13 +14,38 @@ export const ko: Dictionary = {
     language: '언어',
     languageNames: { en: 'English', fr: 'Français', ko: '한국어' },
   },
+  sections: {
+    rail: '섹션',
+    man: '소개',
+  },
+  man: {
+    header: '시스템 엔지니어링 레퍼런스',
+    name: '42 Paris 학생 엔지니어, 패킷에서 플랫폼까지',
+  },
+  toolchain: {
+    intro:
+      '스택 계층별로 묶었습니다. 각 도구는 그것을 쓴 프로젝트로 연결됩니다.',
+    evidence: '근거',
+    layers: {
+      network: {
+        title: '네트워크',
+        blurb: '패킷, 라우팅, 그리고 기계 사이의 프로토콜.',
+      },
+      systems: { title: '시스템', blurb: '메모리, 프로세스, 그 아래의 C.' },
+      services: { title: '서비스', blurb: '요청에 응답하는 서버와 API.' },
+      platform: { title: '플랫폼', blurb: '클러스터, 프로비저닝, 배포.' },
+    },
+  },
+  contact: {
+    open: '열기',
+  },
   hero: {
     contact: '연락하기',
     availability: '근무 조건',
     github: 'GitHub',
   },
   projects: {
-    code: 'Code',
+    code: 'repo',
     alsoMl: '머신러닝 프로젝트는 GitHub에서만:',
   },
   notes: {

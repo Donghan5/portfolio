@@ -6,7 +6,7 @@ export const fr: Dictionary = {
     homeTitle: 'Donghan Kim — Stagiaire Backend / Infrastructure / DevOps',
     statusTitle: 'Statut — donghank.website',
     description:
-      'Donghan Kim, étudiant à 42 Paris, recherche un stage backend, infrastructure ou DevOps à Paris à partir de juillet 2027, pour 6 mois ou plus.',
+      'Donghan Kim, étudiant à 42 Paris, recherche un stage backend, infrastructure ou DevOps à Paris ou à Séoul à partir de juillet 2027, pour 6 mois ou plus.',
   },
   skip: 'Aller au contenu',
   nav: {
@@ -14,13 +14,47 @@ export const fr: Dictionary = {
     language: 'Langue',
     languageNames: { en: 'English', fr: 'Français', ko: '한국어' },
   },
+  sections: {
+    rail: 'Sections',
+    man: 'Présentation',
+  },
+  man: {
+    header: 'Référence d’ingénierie système',
+    name: 'élève ingénieur à 42 Paris, des paquets aux plateformes',
+  },
+  toolchain: {
+    intro:
+      'Classés par couche. Chaque outil renvoie aux projets qui l’utilisent.',
+    evidence: 'preuves',
+    layers: {
+      network: {
+        title: 'Réseau',
+        blurb: 'Paquets, routage et protocoles entre machines.',
+      },
+      systems: {
+        title: 'Systèmes',
+        blurb: 'Mémoire, processus et le C en dessous.',
+      },
+      services: {
+        title: 'Services',
+        blurb: 'Serveurs et API qui répondent aux requêtes.',
+      },
+      platform: {
+        title: 'Plateforme',
+        blurb: 'Clusters, provisionnement et livraison.',
+      },
+    },
+  },
+  contact: {
+    open: 'Ouvrir',
+  },
   hero: {
     contact: 'Me contacter',
     availability: 'Disponibilité',
     github: 'GitHub',
   },
   projects: {
-    code: 'Code',
+    code: 'repo',
     alsoMl: 'Projets de machine learning, uniquement sur GitHub :',
   },
   notes: {

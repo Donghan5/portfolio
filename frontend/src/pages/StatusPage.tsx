@@ -1,9 +1,7 @@
-import { Link } from 'react-router';
 import { profile } from '../content';
-import { localePath } from '../i18n';
 import { useLocale } from '../i18n/context';
 import Container from '../components/Container';
-import LanguageToggle from '../components/LanguageToggle';
+import SiteHeader from '../components/SiteHeader';
 
 const build = __BUILD_INFO__;
 const repo = profile.siteRepoUrl;
@@ -312,28 +310,20 @@ function HowItRuns() {
 }
 
 export default function StatusPage() {
-  const { locale, t } = useLocale();
+  const { t } = useLocale();
   const s = t.status;
 
   return (
-    <Container narrow>
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line py-7">
-        <Link
-          to={localePath(locale, '/')}
-          className="text-sm text-muted no-underline"
-        >
-          {s.back}
-        </Link>
-        <div className="flex flex-wrap items-center gap-4">
-          <p className="m-0 font-mono text-xs text-muted">{s.liveMetrics}</p>
-          <LanguageToggle />
-        </div>
-      </header>
+    <Container>
+      <SiteHeader onHome={false} />
       <main id="main" className="pb-20">
         <section className="pt-14 pb-8">
           <h1 className="m-0 text-[40px] font-semibold tracking-[-0.02em]">
             {s.title}
           </h1>
+          <p className="m-0 mt-2 font-mono text-xs text-muted">
+            {s.liveMetrics}
+          </p>
           <div className="mt-7 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-ok/40 bg-ok/10 px-6 py-5">
             <p className="m-0 flex items-center gap-2.5 text-[17px] font-semibold text-ok">
               <Dot tone="ok" />

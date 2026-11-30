@@ -34,6 +34,7 @@ export interface Project {
   layer: Layer;
   status: ProjectStatus;
   summary: Localized; // one sentence: what it is and how it works
+  language: string; // main implementation language, e.g. 'C', 'C++', 'Shell'
   stack: string[]; // lowercase technical terms, not translated
   repoUrl: string;
   featured: boolean; // shown in the home grid
@@ -63,4 +64,16 @@ export interface Availability {
   duration: Localized;
   location: Localized;
   languages: Localized;
+}
+
+// One tool or technique in `~/toolchain`, backed by the projects that use it.
+export interface Tool {
+  name: string; // e.g. 'epoll', 'Kubernetes'; not translated
+  detail: string; // short lowercase hint, e.g. 'event loop · non-blocking i/o'; not translated
+  evidence: string[]; // Project slugs that show this tool in use. Every slug must exist in projects.ts.
+}
+
+export interface ToolGroup {
+  layer: Layer;
+  tools: Tool[];
 }
