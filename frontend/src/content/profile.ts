@@ -17,9 +17,9 @@ export const profile: Profile = {
     ko: ['패킷에서 플랫폼까지,', '직접 만들며 배우는 엔지니어.'],
   },
   intro: {
-    en: 'I’m Donghan, a 42 Paris student (RNCP 7) looking for an internship of 6 months or longer, starting July 2027, in Paris. I learn by building each layer myself: routing, memory, servers, and the clusters they run on.',
-    fr: 'Je suis Donghan, étudiant à 42 Paris (RNCP 7), à la recherche d’un stage de 6 mois ou plus à partir de juillet 2027, à Paris. J’apprends en construisant chaque couche moi-même : le routage, la mémoire, les serveurs et les clusters sur lesquels ils tournent.',
-    ko: '42 Paris(RNCP 7)에서 공부하는 김동한입니다. 2027년 7월부터 파리에서 6개월 이상 인턴십을 찾고 있습니다. 라우팅, 메모리, 서버, 그리고 그 서버가 돌아가는 클러스터까지 각 계층을 직접 만들며 배웁니다.',
+    en: 'I’m Donghan, a 42 Paris student (RNCP 7) looking for an internship of 6 months or longer, starting July 2027, in Paris or Seoul. I learn by building each layer myself: routing, memory, servers, and the clusters they run on.',
+    fr: 'Je suis Donghan, étudiant à 42 Paris (RNCP 7), à la recherche d’un stage de 6 mois ou plus à partir de juillet 2027, à Paris ou à Séoul. J’apprends en construisant chaque couche moi-même : le routage, la mémoire, les serveurs et les clusters sur lesquels ils tournent.',
+    ko: '42 Paris(RNCP 7)에서 공부하는 김동한입니다. 2027년 7월부터 파리 또는 서울에서 6개월 이상 인턴십을 찾고 있습니다. 라우팅, 메모리, 서버, 그리고 그 서버가 돌아가는 클러스터까지 각 계층을 직접 만들며 배웁니다.',
   },
   links: {
     email: { label: 'email', href: 'mailto:donghank@student.42.fr' },
