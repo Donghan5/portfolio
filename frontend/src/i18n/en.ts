@@ -13,13 +13,47 @@ export const en = {
     language: 'Language',
     languageNames: { en: 'English', fr: 'Français', ko: '한국어' },
   },
+  sections: {
+    rail: 'Sections',
+    man: 'Introduction',
+  },
+  man: {
+    header: 'Systems Engineering Reference',
+    name: 'student engineer at 42 Paris, from packets to platforms',
+  },
+  toolchain: {
+    intro:
+      'Grouped by stack layer. Each tool links to the projects that use it.',
+    evidence: 'evidence',
+    layers: {
+      network: {
+        title: 'Network',
+        blurb: 'Packets, routing, and the protocols between machines.',
+      },
+      systems: {
+        title: 'Systems',
+        blurb: 'Memory, processes, and the C underneath.',
+      },
+      services: {
+        title: 'Services',
+        blurb: 'Servers and APIs that answer requests.',
+      },
+      platform: {
+        title: 'Platform',
+        blurb: 'Clusters, provisioning, and delivery.',
+      },
+    },
+  },
+  contact: {
+    open: 'Open',
+  },
   hero: {
     contact: 'Get in touch',
     availability: 'Availability',
     github: 'GitHub',
   },
   projects: {
-    code: 'Code',
+    code: 'repo',
     alsoMl: 'Machine learning projects, on GitHub only:',
   },
   notes: {
