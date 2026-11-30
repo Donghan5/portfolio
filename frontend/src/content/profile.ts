@@ -5,7 +5,7 @@ export const profile: Profile = {
   name: 'Donghan Kim',
   email: 'donghank@student.42.fr',
   siteUrl: 'https://www.donghank.website',
-  siteRepoUrl: 'https://github.com/Donghan5/portfolio_RAG',
+  siteRepoUrl: 'https://github.com/Donghan5/portfolio',
   seeking: {
     en: 'Seeking an internship · Backend / Infrastructure / DevOps · from July 2027, 6+ months',
     fr: 'Recherche un stage · Backend / Infrastructure / DevOps · à partir de juillet 2027, 6 mois ou plus',
