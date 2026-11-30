@@ -2,20 +2,20 @@
 
 All portfolio facts live in `frontend/src/content/`. Components never hold facts, so editing these files is enough.
 
-| File            | Holds                                                                                          |
-| --------------- | ---------------------------------------------------------------------------------------------- |
-| `profile.ts`    | name, hero text, links, site URL, and `availability`                                           |
-| `projects.ts`   | project cards (`featured: true` shows on the home page) and the ML projects mentioned as links |
-| `notes.ts`      | Medium write-ups                                                                               |
-| `experience.ts` | career entries for `$ git log --career`, newest first                                          |
-| `types.ts`      | the schema every file must match                                                               |
+| File            | Holds                                                   |
+| --------------- | ------------------------------------------------------- |
+| `profile.ts`    | name, hero text, links, site URL, and `availability`    |
+| `projects.ts`   | project cards (`featured: true` shows on the home page) |
+| `notes.ts`      | Medium write-ups                                        |
+| `experience.ts` | career entries for `$ git log --career`, newest first   |
+| `types.ts`      | the schema every file must match                        |
 
 Text that readers see is `Localized`: an object with `en`, `fr`, and `ko`. TypeScript fails the build if one is missing.
 
 ## Add a project
 
 1. Add an object to `projects.ts` that matches `Project` in `types.ts`.
-2. Pick a `layer`: `network` (L1), `systems` (L2), `services` (L3), or `platform` (L4). Set `status` to `done` or `in-progress`.
+2. Pick a `layer`: `network` (L1), `systems` (L2), `services` (L3), `platform` (L4), or `machine learning` (ML). Set `status` to `done` or `in-progress`.
 3. Write `summary` in all three locales: one sentence on what it is and how it works. No measured result → no numbers.
 4. `stack` holds lowercase technical terms; they are not translated.
 5. Set `featured: true` only for projects that belong in the home grid.

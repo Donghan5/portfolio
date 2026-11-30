@@ -31,19 +31,13 @@ export type ProjectStatus = 'done' | 'in-progress';
 export interface Project {
   slug: string;
   title: string;
-  layer: Layer;
+  layer: Layer | 'machine learning';
   status: ProjectStatus;
   summary: Localized; // one sentence: what it is and how it works
   language: string; // main implementation language, e.g. 'C', 'C++', 'Shell'
   stack: string[]; // lowercase technical terms, not translated
   repoUrl: string;
   featured: boolean; // shown in the home grid
-}
-
-// Projects mentioned only as GitHub links (no card, no layer).
-export interface MentionedProject {
-  title: string;
-  repoUrl: string;
 }
 
 export interface Experience {

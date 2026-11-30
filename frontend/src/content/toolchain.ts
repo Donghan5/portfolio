@@ -16,7 +16,6 @@ export const toolchain: ToolGroup[] = [
         evidence: ['badass'],
       },
       { name: 'VXLAN', detail: 'layer 2 overlay', evidence: ['badass'] },
-      { name: 'ICMP', detail: 'ping protocol handling', evidence: ['ft_ping'] },
     ],
   },
   {
@@ -47,22 +46,6 @@ export const toolchain: ToolGroup[] = [
         name: 'CGI',
         detail: 'external scripts via non-blocking pipes',
         evidence: ['webserv'],
-      },
-      {
-        name: 'NestJS',
-        detail: 'e-commerce business logic',
-        evidence: ['ecommerce_api'],
-      },
-      { name: 'Go', detail: 'inventory service', evidence: ['ecommerce_api'] },
-      {
-        name: 'PostgreSQL',
-        detail: 'e-commerce database',
-        evidence: ['ecommerce_api'],
-      },
-      {
-        name: 'Redis',
-        detail: 'caching and sessions',
-        evidence: ['ecommerce_api'],
       },
     ],
   },

@@ -46,7 +46,6 @@ export const ko: Dictionary = {
   },
   projects: {
     code: 'repo',
-    alsoMl: '머신러닝 프로젝트는 GitHub에서만:',
   },
   notes: {
     tagline: '— Medium에 쓰는 글',

@@ -1,12 +1,12 @@
 import {
   availability,
   experience,
-  mentionedProjects,
   notes,
   profile,
   projects,
   toolchain,
   type Layer,
+  type Project,
   type ProjectStatus,
   type ToolGroup,
 } from '../content';
@@ -18,6 +18,10 @@ import SectionRail from '../components/SectionRail';
 import SiteHeader from '../components/SiteHeader';
 
 const layerOrder: Layer[] = ['network', 'systems', 'services', 'platform'];
+const projectLayerOrder: Project['layer'][] = [
+  ...layerOrder,
+  'machine learning',
+];
 const layerTag: Record<Layer, string> = {
   network: 'L1',
   systems: 'L2',
@@ -41,7 +45,6 @@ const languageColor: Record<string, string> = {
   Shell: '#89e051',
   Python: '#5a9fd4',
   TypeScript: '#4f8fd9',
-  Go: '#3ec5d8',
   Assembly: '#c9a26b',
 };
 
@@ -276,7 +279,10 @@ function Projects() {
   const { locale, t } = useLocale();
   const featured = projects
     .filter((p) => p.featured)
-    .sort((a, b) => layerOrder.indexOf(a.layer) - layerOrder.indexOf(b.layer));
+    .sort(
+      (a, b) =>
+        projectLayerOrder.indexOf(a.layer) - projectLayerOrder.indexOf(b.layer),
+    );
 
   return (
     <section
@@ -307,7 +313,9 @@ function Projects() {
                     />
                     {p.language}
                     <span aria-hidden="true">·</span>
-                    {layerTag[p.layer]} {p.layer}
+                    {p.layer === 'machine learning'
+                      ? 'ML'
+                      : `${layerTag[p.layer]} ${p.layer}`}
                   </span>
                   <span
                     className={`rounded border px-2 py-0.5 ${stamp.className}`}
@@ -343,17 +351,6 @@ function Projects() {
           );
         })}
       </ul>
-      {mentionedProjects.length > 0 && (
-        <p className="mt-5 text-sm text-muted">
-          {t.projects.alsoMl}{' '}
-          {mentionedProjects.map((p, i) => (
-            <span key={p.repoUrl}>
-              {i > 0 && ' · '}
-              <a href={p.repoUrl}>{p.title}</a>
-            </span>
-          ))}
-        </p>
-      )}
     </section>
   );
 }

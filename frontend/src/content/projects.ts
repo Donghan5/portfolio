@@ -1,7 +1,22 @@
 // TODO(donghan): 번역 검토 — fr / ko 문구는 초안이다.
-import type { MentionedProject, Project } from './types';
+import type { Project } from './types';
 
 export const projects: Project[] = [
+  {
+    slug: 'ft_transcendence',
+    title: 'ft_transcendence',
+    layer: 'services',
+    status: 'done',
+    language: 'TypeScript',
+    summary: {
+      en: 'A real-time multiplayer 3D Pong app with a Babylon.js client and a Fastify server that runs the game simulation and streams updates over WebSocket.',
+      fr: 'Une application de Pong 3D multijoueur en temps réel avec un client Babylon.js et un serveur Fastify qui simule les parties et transmet les mises à jour via WebSocket.',
+      ko: 'Babylon.js로 화면을 렌더링하고 Fastify 서버에서 게임을 시뮬레이션해 WebSocket으로 상태를 전송하는 실시간 멀티플레이어 3D Pong 앱입니다.',
+    },
+    stack: ['babylon.js', 'fastify', 'websocket', 'sqlite'],
+    repoUrl: 'https://github.com/Donghan5/ft_transcendence',
+    featured: true,
+  },
   {
     slug: 'webserv',
     title: 'webserv',
@@ -48,21 +63,6 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: 'ecommerce_api',
-    title: 'E-commerce API',
-    layer: 'services',
-    status: 'done',
-    language: 'TypeScript',
-    summary: {
-      en: 'This e-commerce backend handles orders in NestJS and manages inventory in a Go service.',
-      fr: 'Ce backend de commerce en ligne traite les commandes avec NestJS et gère les stocks dans un service Go.',
-      ko: 'NestJS로 주문을 처리하고 Go 서비스로 재고를 관리하는 전자상거래 백엔드입니다.',
-    },
-    stack: ['nestjs', 'go', 'postgresql', 'redis'],
-    repoUrl: 'https://github.com/Donghan5/ecommerce_api',
-    featured: true,
-  },
-  {
     slug: 'malloc',
     title: 'malloc',
     layer: 'systems',
@@ -93,19 +93,33 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    // TODO(donghan): README가 없으므로 지원 옵션과 소켓 동작을 확인한다.
-    slug: 'ft_ping',
-    title: 'ft_ping',
-    layer: 'network',
+    slug: 'total-perspective-vortex',
+    title: 'Total Perspective Vortex',
+    layer: 'machine learning',
     status: 'done',
-    language: 'C',
+    language: 'Python',
     summary: {
-      en: 'This ping utility in C has separate modules for ICMP and socket handling.',
-      fr: 'Cet utilitaire ping en C sépare le traitement ICMP et la gestion des sockets.',
-      ko: 'ICMP 처리와 소켓 처리를 별도 모듈로 나눈 C 기반 ping 도구입니다.',
+      en: 'An EEG classification pipeline that preprocesses EDF recordings, trains subject-specific CSP + LDA models, and evaluates them on held-out runs.',
+      fr: 'Un pipeline de classification EEG qui prétraite les enregistrements EDF, entraîne des modèles CSP + LDA par sujet et les évalue sur des sessions exclues de l’entraînement.',
+      ko: 'EDF 형식의 EEG 데이터를 전처리하고 참가자별 CSP + LDA 모델을 학습해, 학습에 사용하지 않은 실험 데이터로 평가하는 파이프라인입니다.',
     },
-    stack: ['c', 'icmp', 'sockets'],
-    repoUrl: 'https://github.com/Donghan5/ft_ping',
+    stack: ['mne', 'scikit-learn', 'csp', 'lda'],
+    repoUrl: 'https://github.com/Donghan5/total-perspective-vortex',
+    featured: true,
+  },
+  {
+    slug: 'multilayer_perceptron',
+    title: 'Multilayer Perceptron',
+    layer: 'machine learning',
+    status: 'done',
+    language: 'Python',
+    summary: {
+      en: 'A neural network built from scratch in NumPy for binary classification, with backpropagation, early stopping, and a comparison of SGD and Adam.',
+      fr: 'Un réseau neuronal de classification binaire implémenté à partir de zéro avec NumPy, avec rétropropagation, arrêt anticipé et comparaison de SGD et Adam.',
+      ko: 'NumPy로 이진 분류 신경망을 직접 구현하고, 역전파와 조기 종료를 적용해 SGD와 Adam의 학습 과정을 비교한 프로젝트입니다.',
+    },
+    stack: ['numpy', 'backpropagation', 'sgd', 'adam'],
+    repoUrl: 'https://github.com/Donghan5/multilayer_perceptron',
     featured: true,
   },
   {
@@ -122,17 +136,5 @@ export const projects: Project[] = [
     stack: ['typescript', 'vite'],
     repoUrl: 'https://github.com/Donghan5/portfolio',
     featured: false,
-  },
-];
-
-// ML projects: mentioned under the grid as GitHub links only.
-export const mentionedProjects: MentionedProject[] = [
-  {
-    title: 'Total Perspective Vortex',
-    repoUrl: 'https://github.com/Donghan5/total-perspective-vortex',
-  },
-  {
-    title: 'Multilayer Perceptron',
-    repoUrl: 'https://github.com/Donghan5/multilayer_perceptron',
   },
 ];
