@@ -55,7 +55,6 @@ export const fr: Dictionary = {
   },
   projects: {
     code: 'repo',
-    alsoMl: 'Projets de machine learning, uniquement sur GitHub :',
   },
   notes: {
     tagline: '— articles sur Medium',

@@ -54,7 +54,6 @@ export const en = {
   },
   projects: {
     code: 'repo',
-    alsoMl: 'Machine learning projects, on GitHub only:',
   },
   notes: {
     tagline: '— write-ups on Medium',
