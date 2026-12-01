@@ -19,7 +19,7 @@ export const en = {
   },
   man: {
     header: 'Systems Engineering Reference',
-    name: 'student engineer at 42 Paris, from packets to platforms',
+    name: 'student at 42 Paris, from packets to platforms',
   },
   toolchain: {
     intro:
@@ -54,6 +54,8 @@ export const en = {
   },
   projects: {
     code: 'repo',
+    spotlight: 'spotlight',
+    more: 'more projects',
   },
   notes: {
     tagline: '— write-ups on Medium',
@@ -70,6 +72,12 @@ export const en = {
     when: 'When',
     where: 'Where',
     languages: 'Languages',
+  },
+  notFound: {
+    title: 'Page not found',
+    body: 'There is nothing at this address. It may have moved, or the link has a typo.',
+    home: 'Go to the home page',
+    status: 'System status',
   },
   footer: {
     cta: 'Hiring an intern? Let’s talk.',
@@ -95,6 +103,8 @@ export const en = {
       domainDetail: 'donghank.website · https',
       ci: 'CI pipeline',
       ciDetail: 'github actions',
+      cd: 'CD pipeline',
+      cdDetail: 'github actions → vercel',
       probe: 'Uptime probe',
       probeDetail: 'scheduled check',
     },
@@ -108,8 +118,10 @@ export const en = {
     today: 'today',
     lastDeploy: 'Last deploy',
     localBuild: 'local build, not deployed',
-    ciTitle: 'CI on main',
+    ciTitle: 'CI / CD on main',
     ciBadgeAlt: 'GitHub Actions CI status for main',
+    cdBadgeAlt: 'GitHub Actions CD status for main',
+    pipeline: 'push → CI → vercel deploy → smoke test → rollback on failure',
     ciLink: 'GitHub Actions',
     checks: 'Checks',
     tls: 'TLS certificate expires',

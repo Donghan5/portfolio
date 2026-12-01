@@ -1,0 +1,128 @@
+name: Frontend CD
+
+# Deploys main to Vercel production only after "Frontend CI" passes for that commit,
+# checks that the new build is live, and rolls back to the previous deployment if not.
+# Vercel's own Git deploys are off for main (frontend/vercel.json), so this is the only path.
+#
+# Manual run (main only, CI must have passed for that commit): redeploys main. With
+# rollback_drill, the smoke test is told to expect a wrong SHA so it fails on purpose
+# and the rollback path runs; a later normal run must promote again.
+on:
+  workflow_run:
+    workflows: [Frontend CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      rollback_drill:
+        description: Fail the smoke test on purpose to exercise the rollback
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: >-
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push') ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://www.donghank.website
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      SITE_URL: https://www.donghank.website
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ env.HEAD_SHA }}
+          persist-credentials: false
+
+      - name: Require green CI for manual runs
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          result="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --commit "$HEAD_SHA" \
+            --event push --json conclusion --jq 'map(select(.conclusion == "success")) | length')"
+          [ "$result" -gt 0 ] || { echo "::error::Frontend CI has not passed for $HEAD_SHA"; exit 1; }
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install Vercel CLI
+        run: npm install --global vercel@65.16.0
+
+      # The Vercel project's root directory is frontend/, so the CLI runs from the repo root.
+      - name: Pull production settings
+        run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+
+      # Without this ID there is nothing to roll back to, so stop before deploying.
+      - name: Record current production deployment
+        id: previous
+        run: |
+          scope=""
+          [[ "$VERCEL_ORG_ID" == team_* ]] && scope="?teamId=$VERCEL_ORG_ID"
+          id="$(curl -fsS -H "Authorization: Bearer $VERCEL_TOKEN" \
+            "https://api.vercel.com/v13/deployments/${SITE_URL#https://}$scope" | jq -r '.id // empty')"
+          [ -n "$id" ] || { echo "::error::could not read the current production deployment"; exit 1; }
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          echo "previous production deployment: $id" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Build
+        env:
+          BUILD_COMMIT_REF: main
+        run: |
+          export BUILD_COMMIT_SHA="$HEAD_SHA"
+          export BUILD_COMMIT_MESSAGE="$(git log -1 --format=%B "$HEAD_SHA")"
+          vercel build --prod --token="$VERCEL_TOKEN"
+
+      # Upload without touching the domain, then promote explicitly. Promoting also works
+      # after an earlier rollback, which pauses automatic domain assignment.
+      - name: Deploy
+        id: deploy
+        run: |
+          url="$(vercel deploy --prebuilt --prod --skip-domain --token="$VERCEL_TOKEN")"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          vercel promote "$url" --yes --token="$VERCEL_TOKEN"
+          echo "Deployed and promoted \`${HEAD_SHA::7}\` → $url" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Smoke test production
+        env:
+          DRILL: ${{ inputs.rollback_drill == true }}
+        run: |
+          expected="$HEAD_SHA"
+          if [ "$DRILL" = true ]; then
+            echo "::warning::rollback drill: expecting a wrong SHA so the check fails"
+            expected="drill-$HEAD_SHA"
+            export SMOKE_ATTEMPTS=1
+          fi
+          bash .github/scripts/smoke.sh "$SITE_URL" "$expected"
+
+      - name: Roll back on failure
+        if: failure() && steps.deploy.outcome == 'success' && steps.previous.outputs.id != ''
+        env:
+          PREVIOUS_ID: ${{ steps.previous.outputs.id }}
+        run: |
+          vercel rollback "$PREVIOUS_ID" --yes --token="$VERCEL_TOKEN"
+          echo "Smoke test failed; rolled back to \`$PREVIOUS_ID\`. The next green push to main deploys and promotes again (docs/runbooks/rollback.md)." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Confirm the rollback is live
+        if: failure() && steps.deploy.outcome == 'success' && steps.previous.outputs.id != ''
+        run: |
+          live="$(curl -fsS "$SITE_URL/version.json?t=$(date +%s)" | jq -r '.sha // empty' 2>/dev/null || true)"
+          echo "after rollback, live sha: ${live:-unknown} (deployed $HEAD_SHA)" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -20,7 +20,7 @@ export const ko: Dictionary = {
   },
   man: {
     header: '시스템 엔지니어링 레퍼런스',
-    name: '42 Paris 학생 엔지니어, 패킷에서 플랫폼까지',
+    name: '42 Paris 재학생, 패킷에서 플랫폼까지',
   },
   toolchain: {
     intro:
@@ -46,6 +46,8 @@ export const ko: Dictionary = {
   },
   projects: {
     code: 'repo',
+    spotlight: '대표 사례',
+    more: '다른 프로젝트',
   },
   notes: {
     tagline: '— Medium에 쓰는 글',
@@ -62,6 +64,12 @@ export const ko: Dictionary = {
     when: '시기',
     where: '장소',
     languages: '언어',
+  },
+  notFound: {
+    title: '페이지를 찾을 수 없습니다',
+    body: '이 주소에는 페이지가 없습니다. 페이지가 옮겨졌거나 링크에 오타가 있을 수 있습니다.',
+    home: '홈으로 가기',
+    status: '시스템 상태',
   },
   footer: {
     cta: '인턴을 찾고 계신가요? 이야기해요.',
@@ -87,6 +95,8 @@ export const ko: Dictionary = {
       domainDetail: 'donghank.website · https',
       ci: 'CI 파이프라인',
       ciDetail: 'github actions',
+      cd: 'CD 파이프라인',
+      cdDetail: 'github actions → vercel',
       probe: '가동 확인',
       probeDetail: '주기적 확인',
     },
@@ -100,8 +110,10 @@ export const ko: Dictionary = {
     today: '오늘',
     lastDeploy: '마지막 배포',
     localBuild: '로컬 빌드, 배포 아님',
-    ciTitle: 'main CI',
+    ciTitle: 'main CI / CD',
     ciBadgeAlt: 'main 브랜치의 GitHub Actions CI 상태',
+    cdBadgeAlt: 'main 브랜치의 GitHub Actions CD 상태',
+    pipeline: 'push → CI → vercel 배포 → smoke test → 실패 시 롤백',
     ciLink: 'GitHub Actions',
     checks: '점검 항목',
     tls: 'TLS 인증서 만료일',

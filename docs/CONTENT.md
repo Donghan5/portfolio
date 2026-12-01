@@ -18,7 +18,8 @@ Text that readers see is `Localized`: an object with `en`, `fr`, and `ko`. TypeS
 2. Pick a `layer`: `network` (L1), `systems` (L2), `services` (L3), `platform` (L4), or `machine learning` (ML). Set `status` to `done` or `in-progress`.
 3. Write `summary` in all three locales: one sentence on what it is and how it works. No measured result → no numbers.
 4. `stack` holds lowercase technical terms; they are not translated.
-5. Set `featured: true` only for projects that belong in the home grid.
+5. Set `featured: true` only for projects that belong on the home page.
+6. `spotlight` (bottom of `projects.ts`) lists the slugs shown first as large cards, in order. The other featured projects follow as a compact list.
 
 ## Add experience
 
@@ -26,7 +27,7 @@ Add an entry to `experience.ts` with a localized `period` (for example `2024 —
 
 ## Add a note
 
-Notes link to Medium (https://medium.com/@donghan.kim02). Until a post is published, list it in `notes.ts` with `status: 'planned'` and no `url`. When it goes live, add `url` and set `status: 'published'`.
+Notes link to Medium (https://medium.com/@donghan.kim02). Until a post is published, list it in `notes.ts` with `status: 'planned'` and no `url`. When it goes live, add `url` and set `status: 'published'`. Planned notes are not shown: the Notes section and its menu entries appear only once at least one note is published.
 
 ## Three languages
 
@@ -35,5 +36,5 @@ The site supports English (default), French, and Korean. Every text you add or c
 ## Check and ship
 
 1. In `frontend/`: `npm run format && npm run lint && npm run build`.
-2. `npm run preview` and look at the changed section in `/`, `/fr`, and `/ko`.
-3. Push to `main` (or open a PR) and check the Vercel deployment.
+2. `npm run preview` and look at the changed section in `/`, `/fr`, and `/ko`. (`preview` falls back to `index.html` for unknown paths; production returns 404.)
+3. Open a PR to get a Vercel preview. After merge, the **Frontend CD** workflow deploys `main` once CI passes.
