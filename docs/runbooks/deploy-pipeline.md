@@ -10,7 +10,13 @@ How `main` reaches production, how to set it up once, how to prove it works, and
 4. Vercel project settings: Root Directory must be `frontend`; the workflow runs the CLI from the repo root and relies on it. Build, install, and output settings come from `frontend/vercel.json`; leave the dashboard overrides off so there is one source.
 5. Merge to `main`. Vercel no longer deploys `main` by itself (`git.deploymentEnabled` in `frontend/vercel.json`); the **Frontend CD** workflow does. Pull requests still get Vercel previews.
 
-TODO(donghan): Vercel 대시보드에서 Root Directory·빌드 설정 override를 확인한 결과를 여기에 적는다.
+Checked 2026-12-01 with `vercel project inspect portfolio-rag`:
+
+- Team `donghans-projects-edc6f220` (`team_vL9evltFlTkyebJgvSLnPM6T`), project `portfolio-rag` (`prj_ltyILuVY5dIfJXf82JD7usBLdOfq`). These are the values for `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`.
+- Root Directory is `frontend`.
+- The dashboard still has old overrides (build `cd frontend && npm install && npm run build`, output `frontend/dist`). `frontend/vercel.json` takes precedence, so they are inert; clear them in Project Settings → Build and Deployment so `vercel.json` is the only source.
+- Node.js was 24.x on Vercel and 22 in CI; `engines.node` in `frontend/package.json` pins 22.x for both.
+- A second project, `frontend` (last deployed 2026-05-26), is unrelated to the domain. TODO(donghan): 쓰지 않으면 삭제.
 
 ## Prove it works (once after setup)
 
