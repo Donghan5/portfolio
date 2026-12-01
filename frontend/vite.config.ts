@@ -11,7 +11,8 @@ const buildInfo = {
   sha: fullSha?.slice(0, 7) ?? null,
   message: env.BUILD_COMMIT_MESSAGE || env.VERCEL_GIT_COMMIT_MESSAGE || null,
   ref: env.BUILD_COMMIT_REF || env.VERCEL_GIT_COMMIT_REF || null,
-  builtAt: new Date().toISOString(),
+  // scripts/build.mjs sets BUILD_TIME once so the client and prerender builds agree.
+  builtAt: env.BUILD_TIME || new Date().toISOString(),
 };
 
 // Emits dist/version.json so the post-deploy check can confirm which commit is live.

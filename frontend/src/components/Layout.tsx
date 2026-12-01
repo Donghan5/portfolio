@@ -10,10 +10,16 @@ interface LayoutProps {
 }
 
 const hreflang: Record<Locale, string> = { en: 'en', fr: 'fr', ko: 'ko' };
+const ogLocale: Record<Locale, string> = {
+  en: 'en_US',
+  fr: 'fr_FR',
+  ko: 'ko_KR',
+};
 
 export default function Layout({ locale, page, children }: LayoutProps) {
   const t = dictionaries[locale];
   const title = page === '/' ? t.meta.homeTitle : t.meta.statusTitle;
+  const url = profile.siteUrl + localePath(locale, page);
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -24,7 +30,19 @@ export default function Layout({ locale, page, children }: LayoutProps) {
     <LocaleContext value={{ locale, t }}>
       <title>{title}</title>
       <meta name="description" content={t.meta.description} />
-      <link rel="canonical" href={profile.siteUrl + localePath(locale, page)} />
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="donghank.website" />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={t.meta.description} />
+      <meta property="og:url" content={url} />
+      <meta property="og:locale" content={ogLocale[locale]} />
+      {locales
+        .filter((l) => l !== locale)
+        .map((l) => (
+          <meta key={l} property="og:locale:alternate" content={ogLocale[l]} />
+        ))}
+      <meta name="twitter:card" content="summary" />
+      <link rel="canonical" href={url} />
       {locales.map((l) => (
         <link
           key={l}

@@ -1,7 +1,11 @@
 {
-  "buildCommand": "npm ci && npm run build",
-  "outputDirectory": "dist",
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
   "git": {
     "deploymentEnabled": {
       "main": false
@@ -12,6 +16,5 @@
       "source": "/version.json",
       "headers": [{ "key": "Cache-Control", "value": "no-store" }]
     }
-  ],
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  ]
 }

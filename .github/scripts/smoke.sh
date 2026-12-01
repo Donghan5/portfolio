@@ -1,46 +1,81 @@
 #!/usr/bin/env bash
-# Post-deploy check: is the expected commit live, and do the pages and the JS bundle load?
+# Post-deploy check against a live origin.
 # Usage: smoke.sh <base-url> <expected-full-sha>
-# Every path returns 200 because of the SPA rewrite, so a 200 alone proves nothing.
-# The commit comes from /version.json, and the bundle the HTML points to must exist.
+#
+# 1. /version.json is JSON and names the expected commit (waits for the domain to switch).
+# 2. Each prerendered route from version.json returns 200 with its own lang, title,
+#    and main content in the initial HTML (no JS needed).
+# 3. Unknown paths under /, /fr, /ko return a real 404 with the localized notice.
+# 4. The JS bundle the HTML references is served as JavaScript.
 set -euo pipefail
 
 base="${1:?base url}"
 expected="${2:?expected sha}"
 attempts="${SMOKE_ATTEMPTS:-12}"
 delay="${SMOKE_DELAY:-10}"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
 
 fail() {
   echo "FAIL: $*" >&2
   exit 1
 }
 
-# 1. Wait for the domain to serve the new build (alias switch can take a few seconds).
+# fetch <path> <outfile> → prints "<status> <content-type>"
+fetch() {
+  curl -sS --max-time 10 -o "$2" -w '%{http_code} %{content_type}\n' "$base$1"
+}
+
+# 1. Live commit
 live=""
 for i in $(seq 1 "$attempts"); do
-  live="$(curl -fsS --max-time 10 "$base/version.json?t=$(date +%s)" | jq -r '.sha // empty' || true)"
-  if [ "$live" = "$expected" ]; then
-    echo "ok: version.json sha $live (attempt $i)"
-    break
+  read -r code type < <(fetch "/version.json?t=$(date +%s)" "$tmp/version.json" || echo "000 none")
+  if [ "$code" = 200 ] && [[ "$type" == application/json* ]]; then
+    live="$(jq -r '.sha // empty' "$tmp/version.json")"
+    [ "$live" = "$expected" ] && {
+      echo "ok: /version.json sha $live (attempt $i)"
+      break
+    }
   fi
-  echo "waiting: live sha '${live:-none}', expected $expected (attempt $i/$attempts)"
+  echo "waiting: /version.json $code $type sha '${live:-none}', expected $expected ($i/$attempts)"
   sleep "$delay"
 done
 [ "$live" = "$expected" ] || fail "live sha '${live:-none}' never matched $expected"
 
-# 2. Every route returns the app shell.
-for path in / /fr /ko /status /fr/status /ko/status; do
-  body="$(curl -fsS --max-time 10 "$base$path")" || fail "$path did not return 2xx"
-  grep -q 'id="root"' <<<"$body" || fail "$path is missing the app root"
-  echo "ok: $path"
+# 2. Prerendered routes
+mapfile -t routes < <(jq -r '.routes | keys[]' "$tmp/version.json")
+[ "${#routes[@]}" -gt 0 ] || fail "version.json lists no routes"
+for route in "${routes[@]}"; do
+  lang="$(jq -r --arg r "$route" '.routes[$r].lang' "$tmp/version.json")"
+  title="$(jq -r --arg r "$route" '.routes[$r].title' "$tmp/version.json")"
+  read -r code _ < <(fetch "$route" "$tmp/page.html")
+  [ "$code" = 200 ] || fail "$route returned $code"
+  grep -q "<html lang=\"$lang\"" "$tmp/page.html" || fail "$route: html lang is not $lang"
+  grep -qF "<title>$title</title>" "$tmp/page.html" || fail "$route: title is not '$title'"
+  grep -q 'id="main"' "$tmp/page.html" || fail "$route: main content missing from initial HTML"
+  if [[ "$route" != */status ]]; then
+    grep -q 'href="mailto:' "$tmp/page.html" || fail "$route: contact link missing from initial HTML"
+  fi
+  echo "ok: $route ($lang) $title"
 done
 
-# 3. The JS bundle the HTML references exists and is JavaScript, not the HTML fallback.
-html="$(curl -fsS --max-time 10 "$base/")"
-script="$(grep -oE 'src="/assets/[^"]+\.js"' <<<"$html" | head -n1 | cut -d'"' -f2)"
-[ -n "$script" ] || fail "no /assets/*.js script in index.html"
-type="$(curl -fsS --max-time 10 -o /dev/null -w '%{content_type}' "$base$script")" || fail "$script did not return 2xx"
-[[ "$type" == *javascript* ]] || fail "$script served as '$type'"
+# 3. Real 404s
+probe="smoke-$(date +%s)"
+for prefix in "" /fr /ko; do
+  path="$prefix/$probe"
+  read -r code _ < <(fetch "$path" "$tmp/404.html")
+  [ "$code" = 404 ] || fail "$path returned $code, expected 404"
+  locale="${prefix#/}"
+  grep -q "data-locale=\"${locale:-en}\"" "$tmp/404.html" || fail "$path: no ${locale:-en} notice"
+  echo "ok: $path 404"
+done
+
+# 4. JS bundle
+fetch / "$tmp/index.html" >/dev/null
+script="$(grep -oE 'src="/assets/[^"]+\.js"' "$tmp/index.html" | head -n1 | cut -d'"' -f2)"
+[ -n "$script" ] || fail "no /assets/*.js script in /"
+read -r code type < <(fetch "$script" /dev/null)
+[ "$code" = 200 ] && [[ "$type" == *javascript* ]] || fail "$script returned $code '$type'"
 echo "ok: $script ($type)"
 
 echo "smoke test passed for $expected"

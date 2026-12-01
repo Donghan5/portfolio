@@ -1,27 +1,41 @@
 # Runbook: deploy pipeline (CD)
 
-How `main` reaches production, how to set it up once, and what to do when it fails. Flow: `ARCHITECTURE.md` → Deployment.
+How `main` reaches production, how to set it up once, how to prove it works, and what to do when it fails. Flow: `ARCHITECTURE.md` → Deployment.
 
 ## One-time setup
 
 1. Vercel → Account Settings → Tokens: create a token scoped to the team that owns the project.
 2. Get the IDs: run `npx vercel link` in the repo root, then read `orgId` and `projectId` from `.vercel/project.json`. Do not commit `.vercel/`.
 3. GitHub → repo Settings → Secrets and variables → Actions: add `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
-4. Vercel project settings: Root Directory must be `frontend`. The workflow runs the CLI from the repo root and relies on it.
-5. Merge to `main`. Vercel no longer deploys `main` by itself (`frontend/vercel.json`); the **Frontend CD** workflow does.
+4. Vercel project settings: Root Directory must be `frontend`; the workflow runs the CLI from the repo root and relies on it. Build, install, and output settings come from `frontend/vercel.json`; leave the dashboard overrides off so there is one source.
+5. Merge to `main`. Vercel no longer deploys `main` by itself (`git.deploymentEnabled` in `frontend/vercel.json`); the **Frontend CD** workflow does. Pull requests still get Vercel previews.
 
-TODO(donghan): 첫 배포 후 Actions 로그에서 "previous production deployment"가 `dpl_…` 형태로 찍히는지 확인. 비어 있으면 자동 롤백이 건너뛰어진다.
+TODO(donghan): Vercel 대시보드에서 Root Directory·빌드 설정 override를 확인한 결과를 여기에 적는다.
+
+## Prove it works (once after setup)
+
+| Check | How | Expect |
+| --- | --- | --- |
+| CI gate | Push a commit to a branch that fails `format:check`, open a PR | CI red, no **Frontend CD** run, production `/version.json` unchanged |
+| Normal deploy | Merge a green commit to `main` | CD green; `/version.json` is JSON with that commit's full SHA |
+| Rollback | Actions → Frontend CD → Run workflow on `main`, tick `rollback_drill` | Smoke step fails, **Roll back on failure** runs, summary shows the previous deployment ID and the live SHA after rollback |
+| Promote again | Run the workflow again without the drill (or push a green commit) | CD green; `/version.json` shows the new SHA again |
+| PR preview | Open a PR | Vercel posts a preview URL; `/fr` and an unknown path (404) behave as in production |
+
+Record the run links here when done.
 
 ## When the CD run fails
 
 | Failed step | Production state | Do |
 | --- | --- | --- |
+| Require green CI (manual run) | Unchanged | CI has not passed for that commit; fix it first. |
 | Pull / Build | Unchanged | Read the log. Build errors would also fail CI, so suspect Vercel settings or the token. |
+| Record current production deployment | Unchanged | The token cannot read the project, or the domain is not on it. Check the token scope and `VERCEL_ORG_ID`. |
 | Deploy (upload or promote) | Unchanged, unless promote finished | Check https://www.donghank.website/version.json. If it shows the new SHA, run the smoke test by hand. |
-| Smoke test | Rolled back automatically | Confirm `/version.json` shows the previous SHA, fix on `main`, push. The next green run promotes again. |
+| Smoke test | Rolled back automatically | Read which check failed. Confirm `/version.json` shows the previous SHA, fix on `main`, push. The next green run promotes again. |
 | Roll back | **Broken build may be live** | Roll back by hand: `docs/runbooks/rollback.md`. |
 
-Run the smoke test locally:
+Run the smoke test locally against any origin:
 
 ```sh
 bash .github/scripts/smoke.sh https://www.donghank.website <full-commit-sha>
@@ -29,4 +43,4 @@ bash .github/scripts/smoke.sh https://www.donghank.website <full-commit-sha>
 
 ## Rotating the token
 
-Create a new token, replace `VERCEL_TOKEN` in GitHub secrets, delete the old token in Vercel, then re-run the last **Frontend CD** run to confirm.
+Create a new token, replace `VERCEL_TOKEN` in GitHub secrets, delete the old token in Vercel, then run **Frontend CD** manually on `main` to confirm.

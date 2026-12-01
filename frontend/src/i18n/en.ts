@@ -19,7 +19,7 @@ export const en = {
   },
   man: {
     header: 'Systems Engineering Reference',
-    name: 'student engineer at 42 Paris, from packets to platforms',
+    name: 'student at 42 Paris, from packets to platforms',
   },
   toolchain: {
     intro:
@@ -54,6 +54,8 @@ export const en = {
   },
   projects: {
     code: 'repo',
+    spotlight: 'spotlight',
+    more: 'more projects',
   },
   notes: {
     tagline: '— write-ups on Medium',
@@ -70,6 +72,12 @@ export const en = {
     when: 'When',
     where: 'Where',
     languages: 'Languages',
+  },
+  notFound: {
+    title: 'Page not found',
+    body: 'There is nothing at this address. It may have moved, or the link has a typo.',
+    home: 'Go to the home page',
+    status: 'System status',
   },
   footer: {
     cta: 'Hiring an intern? Let’s talk.',

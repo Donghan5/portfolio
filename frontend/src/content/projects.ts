@@ -123,18 +123,22 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    // TODO(donghan): 자동 롤백은 운영에서 한 번 검증한 뒤에 이 문구를 확정한다 (docs/runbooks/deploy-pipeline.md).
     slug: 'portfolio',
     title: 'Portfolio Website',
-    layer: 'services',
+    layer: 'platform',
     status: 'done',
     language: 'TypeScript',
     summary: {
-      en: 'This static portfolio for backend, infrastructure, and DevOps internship applications keeps its content in TypeScript.',
-      fr: 'Ce portfolio statique pour des candidatures en backend, infrastructure et DevOps centralise son contenu dans des fichiers TypeScript.',
-      ko: '백엔드·인프라·DevOps 인턴십 지원용 정적 포트폴리오로, 콘텐츠를 TypeScript 파일에 모아 관리합니다.',
+      en: 'This site: prerendered in three languages, deployed by GitHub Actions only after CI passes, then checked live and rolled back if the check fails.',
+      fr: 'Ce site : prérendu en trois langues, déployé par GitHub Actions seulement après la CI, puis vérifié en production et restauré si la vérification échoue.',
+      ko: '이 사이트: 세 언어로 사전 렌더링하고, CI를 통과한 커밋만 GitHub Actions로 배포한 뒤 운영에서 확인하며, 실패하면 롤백합니다.',
     },
-    stack: ['typescript', 'vite'],
+    stack: ['react', 'prerender', 'github actions', 'vercel'],
     repoUrl: 'https://github.com/Donghan5/portfolio',
-    featured: false,
+    featured: true,
   },
 ];
+
+// Shown first on the home page, in this order. Every slug must be featured.
+export const spotlight = ['webserv', 'malloc', 'portfolio'];
