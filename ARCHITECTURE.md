@@ -15,13 +15,27 @@ flowchart LR
 - `frontend/src/content/` is the single source of portfolio data: profile, availability, projects, notes, and experience, typed in `types.ts`. Reader-facing text has `en`, `fr`, and `ko` values.
 - `frontend/src/i18n/` holds UI strings per locale and the path helpers. English is served at `/`, French at `/fr`, Korean at `/ko`; each has a `/status` page.
 - `frontend/src/components/` and `frontend/src/pages/` render those records. Components hold layout, not facts or copy.
-- `/status` shows only values known at build time: the commit SHA, ref, and message Vercel exposes (`VERCEL_GIT_COMMIT_*`, injected through Vite `define`), the build time, and the GitHub Actions badge. Uptime, latency, and TLS checks are marked planned. Runbooks live in `docs/runbooks/`.
+- `/status` shows only values known at build time: the commit SHA, ref, and message (`BUILD_COMMIT_*` from the CD workflow, or `VERCEL_GIT_COMMIT_*` on Vercel's own builds, injected through Vite `define`), the build time, and the GitHub Actions badge. Uptime, latency, and TLS checks are marked planned. Runbooks live in `docs/runbooks/`.
 - `frontend/vercel.json` rewrites every path to `index.html` so client-side routes resolve.
 
 ## Deployment
 
-1. A push to `main` triggers GitHub Actions (`.github/workflows/ci.yml`): `npm ci`, `format:check`, `lint`, `build`.
-2. Vercel builds the same commit from `frontend/` and serves `dist/`. Pull requests get preview deployments.
+```mermaid
+flowchart LR
+    Push["push to main"] --> CI["ci.yml<br/>format · lint · build"]
+    CI -- success --> Build["cd.yml<br/>vercel build"]
+    Build --> Deploy["vercel deploy --skip-domain<br/>→ vercel promote"]
+    Deploy --> Smoke["smoke.sh<br/>version.json sha · routes · bundle"]
+    Smoke -- fail --> Rollback["vercel rollback<br/>to previous deployment"]
+```
+
+1. Every push and pull request runs `.github/workflows/ci.yml`: `npm ci`, `format:check`, `lint`, `build`.
+2. When CI passes for a push to `main`, `.github/workflows/cd.yml` builds the same commit with the Vercel CLI, uploads it without moving the domain, then promotes it to production.
+3. `.github/scripts/smoke.sh` checks the live domain. Every path returns 200 because of the SPA rewrite, so the check reads `/version.json` (emitted at build time) and waits until its SHA matches the commit. It then loads each route and confirms the JS bundle the HTML references is served as JavaScript.
+4. If the smoke test fails, the workflow rolls back to the deployment that was live before.
+5. Vercel's Git deploys are off for `main` (`git.deploymentEnabled` in `frontend/vercel.json`), so a commit that fails CI never reaches production. Pull requests still get Vercel preview deployments.
+
+The Vercel token lives only in GitHub Actions secrets. The site itself still has no runtime secrets. Setup and failure handling: `docs/runbooks/deploy-pipeline.md`.
 
 ## Decisions
 
