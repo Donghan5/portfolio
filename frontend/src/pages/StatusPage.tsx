@@ -6,6 +6,7 @@ import SiteHeader from '../components/SiteHeader';
 const build = __BUILD_INFO__;
 const repo = profile.siteRepoUrl;
 const ciWorkflow = `${repo}/actions/workflows/ci.yml`;
+const cdWorkflow = `${repo}/actions/workflows/cd.yml`;
 const docUrl = (path: string) => `${repo}/blob/main/${path}`;
 
 const card = 'rounded-[10px] border border-line bg-surface px-6 py-5';
@@ -65,6 +66,17 @@ function Components() {
       detail: s.rows.ciDetail,
       status: (
         <a href={ciWorkflow}>
+          {s.ciLink} <span aria-hidden="true">→</span>
+        </a>
+      ),
+      latency: dash,
+      uptime: dash,
+    },
+    {
+      name: s.rows.cd,
+      detail: s.rows.cdDetail,
+      status: (
+        <a href={cdWorkflow}>
           {s.ciLink} <span aria-hidden="true">→</span>
         </a>
       ),
@@ -227,15 +239,25 @@ function Deploy() {
       </div>
       <div className={card}>
         <h2 className="m-0 mb-3.5 text-base font-semibold">{s.ciTitle}</h2>
-        <a href={ciWorkflow} className="inline-flex">
-          <img
-            src={`${ciWorkflow}/badge.svg?branch=main`}
-            alt={s.ciBadgeAlt}
-            height={20}
-            className="h-5"
-          />
-        </a>
-        <p className={`m-0 mt-3.5 ${mono} text-xs`}>
+        <ul className="m-0 flex list-none flex-col items-start gap-2 p-0">
+          {[
+            { href: ciWorkflow, alt: s.ciBadgeAlt },
+            { href: cdWorkflow, alt: s.cdBadgeAlt },
+          ].map((b) => (
+            <li key={b.href}>
+              <a href={b.href} className="inline-flex">
+                <img
+                  src={`${b.href}/badge.svg?branch=main`}
+                  alt={b.alt}
+                  height={20}
+                  className="h-5"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className={`m-0 mt-3.5 ${mono} text-xs text-muted`}>{s.pipeline}</p>
+        <p className={`m-0 mt-1.5 ${mono} text-xs`}>
           <a href={`${repo}/actions`} className="text-muted">
             {s.ciLink} <span aria-hidden="true">→</span>
           </a>
