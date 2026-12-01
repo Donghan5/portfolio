@@ -20,7 +20,7 @@ export const fr: Dictionary = {
   },
   man: {
     header: 'Référence d’ingénierie système',
-    name: 'élève ingénieur à 42 Paris, des paquets aux plateformes',
+    name: 'étudiant à 42 Paris, des paquets aux plateformes',
   },
   toolchain: {
     intro:
@@ -55,6 +55,8 @@ export const fr: Dictionary = {
   },
   projects: {
     code: 'repo',
+    spotlight: 'à la une',
+    more: 'autres projets',
   },
   notes: {
     tagline: '— articles sur Medium',
@@ -71,6 +73,12 @@ export const fr: Dictionary = {
     when: 'Quand',
     where: 'Où',
     languages: 'Langues',
+  },
+  notFound: {
+    title: 'Page introuvable',
+    body: 'Il n’y a rien à cette adresse. La page a peut-être été déplacée, ou le lien contient une faute.',
+    home: 'Aller à l’accueil',
+    status: 'État du système',
   },
   footer: {
     cta: 'Vous recrutez un stagiaire ? Parlons-en.',

@@ -200,13 +200,10 @@ function History() {
 }
 
 function Deploy() {
-  const { locale, t } = useLocale();
+  const { t } = useLocale();
   const s = t.status;
-  const builtAt = new Intl.DateTimeFormat(locale, {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-    timeZone: 'UTC',
-  }).format(new Date(build.builtAt));
+  // Fixed format, not Intl: the prerender (Node) and the browser must print the same text.
+  const builtAt = build.builtAt.slice(0, 16).replace('T', ' ');
 
   return (
     <section className="grid grid-cols-1 gap-4 py-6 md:grid-cols-2">

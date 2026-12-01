@@ -16,6 +16,7 @@ export interface Profile {
   siteRepoUrl: string; // this site's repository: runbooks, CI, commits
   seeking: Localized; // badge above the headline
   headline: Localized<string[]>; // one entry per line
+  pitch: Localized; // hero sentence: target role and the evidence behind it
   intro: Localized;
   links: {
     email: Link;

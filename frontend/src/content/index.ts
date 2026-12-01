@@ -14,7 +14,7 @@ export type {
 } from './types';
 export { locales } from './types';
 export { availability, profile } from './profile';
-export { projects } from './projects';
+export { projects, spotlight } from './projects';
 export { experience } from './experience';
 export { notes } from './notes';
 export { toolchain } from './toolchain';
