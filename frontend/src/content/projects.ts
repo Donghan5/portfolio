@@ -71,12 +71,14 @@ export const projects: Project[] = [
     status: 'done',
     language: 'C',
     summary: {
-      en: 'This C shared library implements malloc, free, and realloc with mmap and size classes.',
-      fr: 'Cette bibliothèque partagée en C implémente malloc, free et realloc avec mmap et des classes de taille.',
-      ko: 'mmap과 크기 등급을 사용해 malloc, free, realloc을 구현한 C 공유 라이브러리입니다.',
+      en: 'This C shared library replaces malloc, free, and realloc with mmap zones and size classes. Benchmarked against glibc: at most 2.5× slower for short-lived small blocks, 86–155× slower with 1,000 blocks live, because every free walks one list.',
+      fr: 'Cette bibliothèque partagée en C remplace malloc, free et realloc avec des zones mmap et des classes de taille. Comparée à glibc : au plus 2,5× plus lente pour des petits blocs de courte durée, 86 à 155× plus lente avec 1 000 blocs alloués, car chaque free parcourt une seule liste.',
+      ko: 'mmap 영역과 크기 등급으로 malloc, free, realloc을 대체하는 C 공유 라이브러리입니다. glibc와 비교하면 수명이 짧은 작은 블록에서는 최대 2.5배 느렸고, 블록 1,000개가 할당된 상태에서는 free가 리스트 하나를 끝까지 훑기 때문에 86~155배 느렸습니다.',
     },
     stack: ['c', 'mmap', 'pthread'],
     repoUrl: 'https://github.com/Donghan5/malloc',
+    evidenceUrl:
+      'https://github.com/Donghan5/portfolio/blob/main/docs/verification/malloc/README.md',
     featured: true,
   },
   {
