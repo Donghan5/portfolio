@@ -1,0 +1,1 @@
+{"path": "/cgi-bin/test.py", "concurrency": 1, "requests": 1361, "rps": 45.3, "p50_ms": 19.81, "p95_ms": 20.23, "p99_ms": 20.65, "max_ms": 3033.86, "over_1s": 1, "error_rate": 0.0, "outcomes": {"200": 1361}, "client_cpu_cores": 0.02, "server_cpu_cores": 0.04}

@@ -54,6 +54,7 @@ export const en = {
   },
   projects: {
     code: 'repo',
+    evidence: 'verification',
     spotlight: 'spotlight',
     more: 'more projects',
   },

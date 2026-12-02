@@ -38,6 +38,7 @@ export interface Project {
   language: string; // main implementation language, e.g. 'C', 'C++', 'Shell'
   stack: string[]; // lowercase technical terms, not translated
   repoUrl: string;
+  evidenceUrl?: string; // verification record: method, results, reproduction commands
   featured: boolean; // shown in the home grid
 }
 

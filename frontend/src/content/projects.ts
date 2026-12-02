@@ -24,12 +24,14 @@ export const projects: Project[] = [
     status: 'done',
     language: 'C++',
     summary: {
-      en: 'HTTP/1.1 server in C++98: epoll loop, non-blocking CGI, virtual hosts, graceful shutdown.',
-      fr: 'Serveur HTTP/1.1 en C++98 : boucle epoll, CGI non bloquant, virtual hosts, arrêt propre.',
-      ko: 'C++98로 만든 HTTP/1.1 서버: epoll 루프, non-blocking CGI, virtual host, graceful shutdown.',
+      en: 'HTTP/1.1 server in C++98 on a single epoll loop: static files, non-blocking CGI, virtual hosts. Load-tested at about 1.7k req/s on one core, with the failure modes it hit written down.',
+      fr: 'Serveur HTTP/1.1 en C++98 sur une seule boucle epoll : fichiers statiques, CGI non bloquant, virtual hosts. Testé en charge à environ 1,7k req/s sur un cœur, avec les défaillances observées.',
+      ko: 'C++98로 만든 단일 epoll 루프 HTTP/1.1 서버: 정적 파일, non-blocking CGI, virtual host. 한 코어에서 약 1.7k req/s까지 부하 테스트하고, 드러난 한계를 기록했습니다.',
     },
     stack: ['c++98', 'epoll', 'cgi'],
     repoUrl: 'https://github.com/Donghan5/webserv',
+    evidenceUrl:
+      'https://github.com/Donghan5/portfolio/blob/main/docs/verification/webserv/README.md',
     featured: true,
   },
   {

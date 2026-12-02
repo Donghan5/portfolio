@@ -46,6 +46,7 @@ export const ko: Dictionary = {
   },
   projects: {
     code: 'repo',
+    evidence: '검증 기록',
     spotlight: '대표 사례',
     more: '다른 프로젝트',
   },
