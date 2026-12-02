@@ -1,0 +1,6 @@
+{"scenario": "idle-SIGINT", "exit_code": 0, "exit_ms": 1.3, "port_free_after": true}
+{"scenario": "idle-SIGQUIT", "exit_code": 0, "exit_ms": 1.3, "port_free_after": true}
+{"scenario": "idle-SIGTERM", "exit_code": -15, "exit_ms": 1.3, "port_free_after": true}
+{"scenario": "sigint-under-load", "exit_code": 0, "exit_ms": 4.8, "client_outcomes": {"before": {"200": 3345, "error:ConnectionResetError": 18, "empty": 1}, "after": {"error:ConnectionRefusedError": 13610, "error:ConnectionResetError": 1}}}
+{"scenario": "cgi-orphan", "exit_code": 0, "exit_ms": 3.3, "cgi_children": 1, "cgi_alive_after_exit": 0}
+{"scenario": "client-abort", "aborted_requests": 20, "server_survived": true, "exit_code": null, "probe_after": "200"}

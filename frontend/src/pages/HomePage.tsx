@@ -306,14 +306,23 @@ function StatusStamp({ status }: { status: ProjectStatus }) {
   );
 }
 
-function RepoLink({ project }: { project: Project }) {
+function ProjectLinks({ project }: { project: Project }) {
   const { t } = useLocale();
   return (
-    <a href={project.repoUrl} className="no-underline">
-      {t.projects.code}
-      <span className="sr-only"> · {project.title}</span>{' '}
-      <span aria-hidden="true">↗</span>
-    </a>
+    <span className="flex gap-4">
+      {project.evidenceUrl && (
+        <a href={project.evidenceUrl} className="no-underline">
+          {t.projects.evidence}
+          <span className="sr-only"> · {project.title}</span>{' '}
+          <span aria-hidden="true">↗</span>
+        </a>
+      )}
+      <a href={project.repoUrl} className="no-underline">
+        {t.projects.code}
+        <span className="sr-only"> · {project.title}</span>{' '}
+        <span aria-hidden="true">↗</span>
+      </a>
+    </span>
   );
 }
 
@@ -342,7 +351,7 @@ function ProjectCard({ project }: { project: Project }) {
         ))}
       </ul>
       <div className="flex justify-end border-t border-line pt-3 font-mono text-[13px]">
-        <RepoLink project={project} />
+        <ProjectLinks project={project} />
       </div>
     </article>
   );
@@ -369,7 +378,7 @@ function ProjectRow({ project }: { project: Project }) {
       <div className="flex items-center gap-3 font-mono text-[11px] md:justify-end">
         <StatusStamp status={project.status} />
         <span className="text-[13px]">
-          <RepoLink project={project} />
+          <ProjectLinks project={project} />
         </span>
       </div>
     </li>

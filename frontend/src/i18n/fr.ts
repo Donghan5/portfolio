@@ -55,6 +55,7 @@ export const fr: Dictionary = {
   },
   projects: {
     code: 'repo',
+    evidence: 'vérification',
     spotlight: 'à la une',
     more: 'autres projets',
   },
