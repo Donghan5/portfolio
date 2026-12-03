@@ -41,8 +41,6 @@ export const ko: Dictionary = {
   },
   hero: {
     contact: '연락하기',
-    availability: '근무 조건',
-    github: 'GitHub',
   },
   projects: {
     code: 'repo',
@@ -51,16 +49,13 @@ export const ko: Dictionary = {
     more: '다른 프로젝트',
   },
   notes: {
-    tagline: '— Medium에 쓰는 글',
     all: 'Medium에서 모든 글 보기',
-    planned: '예정',
     published: '읽기',
   },
   career: {
     now: 'backend / infra / DevOps 인턴십을 찾는 중',
   },
   availability: {
-    title: '근무 조건',
     role: '찾는 자리',
     when: '시기',
     where: '장소',
@@ -74,10 +69,8 @@ export const ko: Dictionary = {
   },
   footer: {
     cta: '인턴을 찾고 계신가요? 이야기해요.',
-    contact: '연락처',
   },
   status: {
-    back: '← donghank.website',
     liveMetrics: '실시간 지표: 예정',
     title: '시스템 상태',
     banner: '웹사이트 정상',

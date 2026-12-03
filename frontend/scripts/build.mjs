@@ -24,7 +24,7 @@ await build({
   build: { ssr: 'src/entry-server.tsx', outDir: ssrOut, emptyOutDir: true },
 });
 
-const { render, renderNotFound, routes } = await import(
+const { render, renderNotFound, routes, locales, defaultLocale } = await import(
   pathToFileURL(join(ssrOut, 'entry-server.js')).href
 );
 const template = await readFile(join(dist, 'index.html'), 'utf8');
@@ -51,24 +51,23 @@ function fileFor(route) {
 }
 
 const manifest = {};
-for (const route of routes) {
-  const markup = render(route);
+for (const { path, locale: lang } of routes) {
+  const markup = render(path);
   const head = markup.match(hoisted)?.[0] ?? '';
   const body = markup.slice(head.length);
-  const lang = route.split('/')[1]?.match(/^(fr|ko)$/)?.[1] ?? 'en';
   const title = head.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
   if (!title || !body.includes('id="main"')) {
-    throw new Error(`prerender ${route}: missing title or main content`);
+    throw new Error(`prerender ${path}: missing title or main content`);
   }
 
-  const file = join(dist, fileFor(route));
+  const file = join(dist, fileFor(path));
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, page({ lang, head, body }));
-  manifest[route] = { lang, title };
+  manifest[path] = { lang, title };
 }
 
 // 404: every locale in one static page; the inline script shows the one the path asks for.
-const pickLocale = `<script>(function(){var l=location.pathname.split('/')[1];if(l!=='fr'&&l!=='ko')l='en';document.documentElement.lang=l;document.querySelectorAll('[data-locale]').forEach(function(s){s.hidden=s.getAttribute('data-locale')!==l;});})();</script>`;
+const pickLocale = `<script>(function(){var l=location.pathname.split('/')[1];if(${JSON.stringify(locales)}.indexOf(l)<0)l=${JSON.stringify(defaultLocale)};document.documentElement.lang=l;document.querySelectorAll('[data-locale]').forEach(function(s){s.hidden=s.getAttribute('data-locale')!==l;});})();</script>`;
 await writeFile(
   join(dist, '404.html'),
   page({

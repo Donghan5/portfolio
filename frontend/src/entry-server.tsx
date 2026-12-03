@@ -4,15 +4,13 @@ import { StaticRouter } from 'react-router';
 import App from './App';
 import Container from './components/Container';
 import { locales } from './content';
-import { localePath } from './i18n';
 import NotFoundPage from './pages/NotFoundPage';
 
 // Build-time only (scripts/build.mjs). Not part of the client bundle.
 
-export const routes = locales.flatMap((l) => [
-  localePath(l, '/'),
-  localePath(l, '/status'),
-]);
+export { locales };
+export { routes } from './routes';
+export { defaultLocale } from './i18n';
 
 export function render(url: string): string {
   return renderToString(

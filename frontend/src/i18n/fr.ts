@@ -50,8 +50,6 @@ export const fr: Dictionary = {
   },
   hero: {
     contact: 'Me contacter',
-    availability: 'Disponibilité',
-    github: 'GitHub',
   },
   projects: {
     code: 'repo',
@@ -60,16 +58,13 @@ export const fr: Dictionary = {
     more: 'autres projets',
   },
   notes: {
-    tagline: '— articles sur Medium',
     all: 'Tous les articles sur Medium',
-    planned: 'prévu',
     published: 'lire',
   },
   career: {
     now: 'À la recherche d’un stage backend / infra / DevOps',
   },
   availability: {
-    title: 'Disponibilité',
     role: 'Je cherche',
     when: 'Quand',
     where: 'Où',
@@ -83,10 +78,8 @@ export const fr: Dictionary = {
   },
   footer: {
     cta: 'Vous recrutez un stagiaire ? Parlons-en.',
-    contact: 'Contact',
   },
   status: {
-    back: '← donghank.website',
     liveMetrics: 'Métriques en direct : prévues',
     title: 'État du système',
     banner: 'Site opérationnel',

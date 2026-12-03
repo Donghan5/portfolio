@@ -2,14 +2,14 @@ import { useEffect, type ReactNode } from 'react';
 import { locales, profile, type Locale } from '../content';
 import { dictionaries, localePath } from '../i18n';
 import { LocaleContext } from '../i18n/context';
+import type { Page } from '../routes';
 
 interface LayoutProps {
   locale: Locale;
-  page: '/' | '/status';
+  page: Page;
   children: ReactNode;
 }
 
-const hreflang: Record<Locale, string> = { en: 'en', fr: 'fr', ko: 'ko' };
 const ogLocale: Record<Locale, string> = {
   en: 'en_US',
   fr: 'fr_FR',
@@ -47,7 +47,7 @@ export default function Layout({ locale, page, children }: LayoutProps) {
         <link
           key={l}
           rel="alternate"
-          hrefLang={hreflang[l]}
+          hrefLang={l}
           href={profile.siteUrl + localePath(l, page)}
         />
       ))}

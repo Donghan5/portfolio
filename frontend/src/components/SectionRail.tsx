@@ -47,7 +47,7 @@ export default function SectionRail() {
                   className={`inline-block h-px ${current ? 'w-3 bg-accent' : 'w-1.5 bg-line-strong'}`}
                 />
                 {String(i).padStart(2, '0')}
-                <span className="sr-only"> {id === 'top' ? 'top' : id}</span>
+                <span className="sr-only"> {id}</span>
               </a>
             </li>
           );
