@@ -32,11 +32,13 @@ const template = await readFile(join(dist, 'index.html'), 'utf8');
 // renderToString emits <title>, <meta> and <link> first; they belong in <head>.
 const hoisted = /^(?:<title>[^<]*<\/title>|<(?:meta|link)\b[^>]*\/?>)+/;
 
+// Replacement functions, not strings: a string replacement expands `$$`, `$&`, `$'`
+// and `$\`` patterns, so content such as a commit message could corrupt the page.
 function page({ lang, head, body, keepScripts = true }) {
   let html = template
-    .replace('<html lang="en">', `<html lang="${lang}">`)
-    .replace('</head>', `${head}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+    .replace('<html lang="en">', () => `<html lang="${lang}">`)
+    .replace('</head>', () => `${head}\n  </head>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
   if (!keepScripts) {
     html = html.replace(/\s*<script type="module"[^>]*><\/script>/g, '');
     html = html.replace(/\s*<link rel="modulepreload"[^>]*>/g, '');
