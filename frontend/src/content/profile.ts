@@ -1,9 +1,10 @@
 // TODO(donghan): 번역 검토 — fr / ko 문구는 초안이다.
 import type { Availability, Profile } from './types';
 
+const email = 'donghank@student.42.fr';
+
 export const profile: Profile = {
   name: 'Donghan Kim',
-  email: 'donghank@student.42.fr',
   siteUrl: 'https://www.donghank.website',
   siteRepoUrl: 'https://github.com/Donghan5/portfolio',
   seeking: {
@@ -27,13 +28,22 @@ export const profile: Profile = {
     ko: '42 Paris(RNCP 7)에서 공부하는 김동한입니다. 2027년 7월부터 파리 또는 서울에서 6개월 이상 인턴십을 찾고 있습니다. 라우팅, 메모리, 서버, 그리고 그 서버가 돌아가는 클러스터까지 각 계층을 직접 만들며 배웁니다.',
   },
   links: {
-    email: { label: 'email', href: 'mailto:donghank@student.42.fr' },
+    email: { label: 'email', handle: email, href: `mailto:${email}` },
     linkedin: {
       label: 'linkedin',
+      handle: 'in/donghan-kim01',
       href: 'https://www.linkedin.com/in/donghan-kim01',
     },
-    github: { label: 'github', href: 'https://github.com/Donghan5' },
-    medium: { label: 'medium', href: 'https://medium.com/@donghan.kim02' },
+    github: {
+      label: 'github',
+      handle: 'Donghan5',
+      href: 'https://github.com/Donghan5',
+    },
+    medium: {
+      label: 'medium',
+      handle: '@donghan.kim02',
+      href: 'https://medium.com/@donghan.kim02',
+    },
   },
 };
 

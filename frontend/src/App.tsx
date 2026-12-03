@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import {
   Navigate,
   Route,
@@ -6,11 +6,17 @@ import {
   useLocation,
   useNavigate,
 } from 'react-router';
-import { locales } from './content';
 import { defaultLocale, localePath, readStoredLocale, splitPath } from './i18n';
+import { routes, type Page } from './routes';
 import Layout from './components/Layout';
 import HomePage from './pages/HomePage';
 import StatusPage from './pages/StatusPage';
+
+// Record<Page, …>: adding a page to routes.ts fails the type check until it has a component.
+const pageComponents: Record<Page, () => ReactNode> = {
+  '/': HomePage,
+  '/status': StatusPage,
+};
 
 // On first load of an English URL, honour a locale the visitor picked before.
 function useStoredLocaleRedirect() {
@@ -63,26 +69,20 @@ export default function App() {
 
   return (
     <Routes>
-      {locales.flatMap((locale) => [
-        <Route
-          key={`${locale}-home`}
-          path={localePath(locale, '/')}
-          element={
-            <Layout locale={locale} page="/">
-              <HomePage />
-            </Layout>
-          }
-        />,
-        <Route
-          key={`${locale}-status`}
-          path={localePath(locale, '/status')}
-          element={
-            <Layout locale={locale} page="/status">
-              <StatusPage />
-            </Layout>
-          }
-        />,
-      ])}
+      {routes.map(({ locale, page, path }) => {
+        const PageComponent = pageComponents[page];
+        return (
+          <Route
+            key={path}
+            path={path}
+            element={
+              <Layout locale={locale} page={page}>
+                <PageComponent />
+              </Layout>
+            }
+          />
+        );
+      })}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

@@ -9,9 +9,15 @@ const ciWorkflow = `${repo}/actions/workflows/ci.yml`;
 const cdWorkflow = `${repo}/actions/workflows/cd.yml`;
 const docUrl = (path: string) => `${repo}/blob/main/${path}`;
 
+// Fixed format, not Intl: the prerender (Node) and the browser must print the same text.
+const builtAt = build.builtAt.slice(0, 16).replace('T', ' ');
+
 const card = 'rounded-[10px] border border-line bg-surface px-6 py-5';
 const h2 = 'm-0 text-lg font-semibold';
-const mono = 'font-mono';
+const th =
+  'px-5 py-3 text-left font-mono text-[11px] font-normal tracking-[0.04em] text-muted uppercase';
+const td = 'px-5 py-4 align-middle';
+const dash = <span className="text-muted">—</span>;
 
 function Dot({ tone }: { tone: 'ok' | 'muted' }) {
   return (
@@ -32,9 +38,7 @@ function Planned() {
 }
 
 function Components() {
-  const { t } = useLocale();
-  const s = t.status;
-  const dash = <span className="text-muted">—</span>;
+  const s = useLocale().t.status;
 
   const rows = [
     {
@@ -91,10 +95,6 @@ function Components() {
       uptime: dash,
     },
   ];
-
-  const th =
-    'px-5 py-3 text-left font-mono text-[11px] font-normal tracking-[0.04em] text-muted uppercase';
-  const td = 'px-5 py-4 align-middle';
 
   return (
     <section aria-labelledby="components-h" className="py-6">
@@ -202,8 +202,6 @@ function History() {
 function Deploy() {
   const { t } = useLocale();
   const s = t.status;
-  // Fixed format, not Intl: the prerender (Node) and the browser must print the same text.
-  const builtAt = build.builtAt.slice(0, 16).replace('T', ' ');
 
   return (
     <section className="grid grid-cols-1 gap-4 py-6 md:grid-cols-2">
@@ -211,7 +209,7 @@ function Deploy() {
         <h2 className="m-0 mb-3.5 text-base font-semibold">{s.lastDeploy}</h2>
         {build.sha ? (
           <>
-            <p className={`m-0 ${mono} text-[13px]`}>
+            <p className="m-0 font-mono text-[13px]">
               <a href={`${repo}/commit/${build.sha}`}>{build.sha}</a>
               {build.ref && ` · ${build.ref}`}
             </p>
@@ -222,14 +220,14 @@ function Deploy() {
             )}
           </>
         ) : (
-          <p className={`m-0 ${mono} text-[13px]`}>
+          <p className="m-0 font-mono text-[13px]">
             local
             <span className="ml-2 font-sans text-sm text-muted">
               {s.localBuild}
             </span>
           </p>
         )}
-        <p className={`m-0 mt-3.5 ${mono} text-xs text-muted`}>
+        <p className="m-0 mt-3.5 font-mono text-xs text-muted">
           {build.sha ? 'Vercel · ' : ''}
           {s.builtAt} <time dateTime={build.builtAt}>{builtAt} UTC</time>
         </p>
@@ -253,8 +251,8 @@ function Deploy() {
             </li>
           ))}
         </ul>
-        <p className={`m-0 mt-3.5 ${mono} text-xs text-muted`}>{s.pipeline}</p>
-        <p className={`m-0 mt-1.5 ${mono} text-xs`}>
+        <p className="m-0 mt-3.5 font-mono text-xs text-muted">{s.pipeline}</p>
+        <p className="m-0 mt-1.5 font-mono text-xs">
           <a href={`${repo}/actions`} className="text-muted">
             {s.ciLink} <span aria-hidden="true">→</span>
           </a>
@@ -349,10 +347,7 @@ export default function StatusPage() {
               {s.banner}
             </p>
             <p className="m-0 font-mono text-xs text-soft">
-              {s.builtAt}{' '}
-              <time dateTime={build.builtAt}>
-                {build.builtAt.slice(0, 16).replace('T', ' ')} UTC
-              </time>
+              {s.builtAt} <time dateTime={build.builtAt}>{builtAt} UTC</time>
             </p>
           </div>
         </section>

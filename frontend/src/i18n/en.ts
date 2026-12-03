@@ -49,8 +49,6 @@ export const en = {
   },
   hero: {
     contact: 'Get in touch',
-    availability: 'Availability',
-    github: 'GitHub',
   },
   projects: {
     code: 'repo',
@@ -59,16 +57,13 @@ export const en = {
     more: 'more projects',
   },
   notes: {
-    tagline: '— write-ups on Medium',
     all: 'All notes on Medium',
-    planned: 'planned',
     published: 'read',
   },
   career: {
     now: 'Looking for a backend / infra / DevOps internship',
   },
   availability: {
-    title: 'Availability',
     role: 'Looking for',
     when: 'When',
     where: 'Where',
@@ -82,10 +77,8 @@ export const en = {
   },
   footer: {
     cta: 'Hiring an intern? Let’s talk.',
-    contact: 'Contact',
   },
   status: {
-    back: '← donghank.website',
     liveMetrics: 'Live metrics: planned',
     title: 'System status',
     banner: 'Website operational',

@@ -12,7 +12,6 @@ Static portfolio site for Donghan Kim (42 Paris), aimed at backend / infrastruct
 - `docs/design/` — design references (`home.dc.html`, `status.dc.html`).
 - `docs/CONTENT.md` — how to add projects, experience, and notes.
 - `docs/runbooks/` — site down, rollback, domain & TLS.
-- `index.html`, `colors_and_type.css`, `profile_image.JPG` at the repo root — legacy static mockup, not deployed.
 
 ## Commands (run in `frontend/`, Node 22)
 
@@ -22,7 +21,7 @@ npm run dev           # local server
 npm run format        # Prettier write
 npm run format:check  # CI check
 npm run lint
-npm run build         # tsc -b && vite build
+npm run build         # tsc -b, client build, then prerender (scripts/build.mjs)
 ```
 
 Run `npm run format:check && npm run lint && npm run build` before committing.

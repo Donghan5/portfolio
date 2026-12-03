@@ -47,8 +47,16 @@ const languageColor: Record<string, string> = {
   Shell: '#89e051',
   Python: '#5a9fd4',
   TypeScript: '#4f8fd9',
-  Assembly: '#c9a26b',
 };
+
+const { links } = profile;
+const seeAlso = [links.github, links.linkedin, links.medium, links.email];
+const contactCards = [
+  { title: 'Email', link: links.email },
+  { title: 'LinkedIn', link: links.linkedin },
+  { title: 'GitHub', link: links.github },
+  { title: 'Medium', link: links.medium },
+];
 
 const panel = 'rounded-[10px] border border-line bg-surface';
 const chip =
@@ -87,16 +95,16 @@ function Hero() {
           ls ./projects
         </a>
         <a
-          href={profile.links.email.href}
+          href={links.email.href}
           className="inline-flex min-h-11 items-center rounded-md border border-line-strong px-4 no-underline"
         >
           {t.hero.contact}
         </a>
         <a
-          href={profile.links.github.href}
+          href={links.github.href}
           className="inline-flex min-h-11 items-center rounded-md border border-line-strong px-4 no-underline"
         >
-          github.com/Donghan5
+          {links.github.href.replace('https://', '')}
         </a>
       </div>
       <p className="mt-6 inline-flex items-baseline gap-2.5 rounded-full border border-accent/60 px-3.5 py-1.5 font-mono text-xs text-accent">
@@ -123,7 +131,6 @@ function ManSection({ name, children }: { name: string; children: ReactNode }) {
 
 function Man() {
   const { locale, t } = useLocale();
-  const { email, linkedin, github, medium } = profile.links;
   const rows = [
     { label: t.availability.role, value: availability.role[locale] },
     {
@@ -188,7 +195,7 @@ function Man() {
           </ManSection>
           <ManSection name="SEE ALSO">
             <p className="m-0 font-mono text-sm">
-              {[github, linkedin, medium, email].map((l, i) => (
+              {seeAlso.map((l, i) => (
                 <span key={l.href}>
                   {i > 0 && <span className="text-muted">, </span>}
                   <a href={l.href}>
@@ -472,7 +479,7 @@ function Notes() {
         ))}
       </ul>
       <p className="mt-4 font-mono text-[13px]">
-        <a href={profile.links.medium.href} className="no-underline">
+        <a href={links.medium.href} className="no-underline">
           <span aria-hidden="true" className="text-muted">
             &gt;_{' '}
           </span>
@@ -527,13 +534,6 @@ function Career() {
 
 function Contact() {
   const { t } = useLocale();
-  const { email, linkedin, github, medium } = profile.links;
-  const cards = [
-    { title: 'Email', handle: profile.email, link: email },
-    { title: 'LinkedIn', handle: 'in/donghan-kim01', link: linkedin },
-    { title: 'GitHub', handle: 'Donghan5', link: github },
-    { title: 'Medium', handle: '@donghan.kim02', link: medium },
-  ];
 
   return (
     <section
@@ -551,7 +551,7 @@ function Contact() {
         {t.footer.cta}
       </p>
       <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
-        {cards.map((c) => (
+        {contactCards.map((c) => (
           <li key={c.title}>
             <a
               href={c.link.href}
@@ -561,7 +561,7 @@ function Contact() {
                 {c.title}
               </span>
               <span className="mt-1 block text-sm break-all text-fg">
-                {c.handle}
+                {c.link.handle}
               </span>
               <span className="mt-3 block font-mono text-xs text-muted group-hover:text-accent">
                 ↗ {t.contact.open}
