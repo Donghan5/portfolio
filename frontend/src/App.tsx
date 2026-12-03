@@ -29,15 +29,28 @@ function useStoredLocaleRedirect() {
   }, [location, navigate]);
 }
 
+// '#%' or another malformed escape must not throw inside an effect and blank the page.
+function fragmentId(hash: string): string {
+  try {
+    return decodeURIComponent(hash.slice(1));
+  } catch {
+    return hash.slice(1);
+  }
+}
+
 // Scroll to the #fragment after a route change, or to the top without one.
+// Not on first load: the browser has already scrolled to the fragment or restored
+// the position on reload, and the prerendered page is in place.
 function useScrollOnNavigate() {
   const { pathname, hash } = useLocation();
+  const last = useRef(pathname + hash);
 
   useEffect(() => {
+    const current = pathname + hash;
+    if (current === last.current) return;
+    last.current = current;
     if (hash) {
-      document
-        .getElementById(decodeURIComponent(hash.slice(1)))
-        ?.scrollIntoView();
+      document.getElementById(fragmentId(hash))?.scrollIntoView();
     } else {
       window.scrollTo(0, 0);
     }
