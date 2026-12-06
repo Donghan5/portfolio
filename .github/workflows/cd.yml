@@ -139,13 +139,16 @@ jobs:
           echo "url=$url" >> "$GITHUB_OUTPUT"
           id="$(bash "$CI_SCRIPTS"/deployment-id.sh "${url#https://}")"
           echo "id=$id" >> "$GITHUB_OUTPUT"
+          echo "this deployment: $id ($url)" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Promote
         id: promote
         env:
           DEPLOY_URL: ${{ steps.deploy.outputs.url }}
+          DEPLOY_ID: ${{ steps.deploy.outputs.id }}
         run: |
-          vercel promote "$DEPLOY_URL" --yes --token="$VERCEL_TOKEN"
+          bash "$CI_SCRIPTS"/set-production.sh promote "$DEPLOY_ID"
+          bash "$CI_SCRIPTS"/wait-until-live.sh "${SITE_URL#https://}" "$DEPLOY_ID"
           echo "Deployed and promoted \`${HEAD_SHA::7}\` → $DEPLOY_URL" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Smoke test production
@@ -174,8 +177,8 @@ jobs:
             echo "A step failed before this deployment went live; production still serves \`$PREVIOUS_ID\`." | tee -a "$GITHUB_STEP_SUMMARY"
           elif [ "$live" = "$DEPLOY_ID" ]; then
             echo "attempted=true" >> "$GITHUB_OUTPUT"
-            vercel rollback "$PREVIOUS_ID" --yes --token="$VERCEL_TOKEN"
-            echo "A step failed after \`$DEPLOY_ID\` went live; rolled back to \`$PREVIOUS_ID\`. The next green push to main deploys and promotes again (docs/runbooks/rollback.md)." >> "$GITHUB_STEP_SUMMARY"
+            bash "$CI_SCRIPTS"/set-production.sh rollback "$PREVIOUS_ID"
+            echo "A step failed after \`$DEPLOY_ID\` went live; requested rollback to \`$PREVIOUS_ID\` (the next step confirms it). The next green push to main deploys and promotes again (docs/runbooks/rollback.md)." >> "$GITHUB_STEP_SUMMARY"
           else
             echo "::error::production serves $live, neither the previous ($PREVIOUS_ID) nor this deployment ($DEPLOY_ID). Not rolling back; check by hand (docs/runbooks/rollback.md)." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 1
@@ -186,10 +189,5 @@ jobs:
         env:
           PREVIOUS_ID: ${{ steps.previous.outputs.id }}
         run: |
-          for i in $(seq 1 12); do
-            live="$(bash "$CI_SCRIPTS"/deployment-id.sh "${SITE_URL#https://}" || true)"
-            [ "$live" = "$PREVIOUS_ID" ] && { echo "rollback live: $live" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; }
-            sleep 10
-          done
-          echo "::error::after rollback production serves ${live:-unknown}, expected $PREVIOUS_ID" | tee -a "$GITHUB_STEP_SUMMARY"
-          exit 1
+          set -o pipefail
+          bash "$CI_SCRIPTS"/wait-until-live.sh "${SITE_URL#https://}" "$PREVIOUS_ID" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
