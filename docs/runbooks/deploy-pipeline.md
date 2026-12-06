@@ -24,7 +24,7 @@ Checked 2026-12-01 with `vercel project inspect portfolio-rag`:
 | --- | --- | --- |
 | CI gate | Push a commit to a branch that fails `format:check`, open a PR | CI red, no **Frontend CD** run, production `/version.json` unchanged |
 | Normal deploy | Merge a green commit to `main` | CD green; `/version.json` is JSON with that commit's full SHA |
-| Rollback | Actions → Frontend CD → Run workflow on `main`, tick `rollback_drill` | Smoke step fails, **Roll back on failure** runs, summary shows the previous deployment ID and the live SHA after rollback |
+| Rollback | Actions → Frontend CD → Run workflow on `main`, tick `rollback_drill` | Smoke step fails, **Roll back on failure** runs, **Confirm the rollback is live** passes once the domain serves the previous deployment ID |
 | Promote again | Run the workflow again without the drill (or push a green commit) | CD green; `/version.json` shows the new SHA again |
 | PR preview | Open a PR | Vercel posts a preview URL; `/fr` and an unknown path (404) behave as in production |
 
@@ -37,9 +37,10 @@ Record the run links here when done.
 | Require green CI (manual run) | Unchanged | CI has not passed for that commit; fix it first. |
 | Pull / Build | Unchanged | Read the log. Build errors would also fail CI, so suspect Vercel settings or the token. |
 | Record current production deployment | Unchanged | The token cannot read the project, or the domain is not on it. Check the token scope and `VERCEL_ORG_ID`. |
-| Deploy (upload or promote) | Unchanged, unless promote finished | Check https://www.donghank.website/version.json. If it shows the new SHA, run the smoke test by hand. |
-| Smoke test | Rolled back automatically | Read which check failed. Confirm `/version.json` shows the previous SHA, fix on `main`, push. The next green run promotes again. |
-| Roll back | **Broken build may be live** | Roll back by hand: `docs/runbooks/rollback.md`. |
+| Deploy (upload) | Unchanged | Read the log; suspect the token or Vercel limits. |
+| Promote | Rolled back automatically if the domain had moved | **Roll back on failure** reads which deployment the domain serves and rolls back only when it is this run's deployment. A third deployment means someone promoted by hand: decide which one should be live. The read and the rollback are not atomic, so do not promote by hand while a CD run is in progress. If the promote timed out, Vercel may still finish it after the run: check `/version.json` and roll back by hand if it shows this run's SHA. |
+| Smoke test | Rolled back automatically | Read which check failed, fix on `main`, push. The next green run promotes again. |
+| Roll back / Confirm the rollback | **Broken build may be live** | Roll back by hand: `docs/runbooks/rollback.md`. |
 
 Run the smoke test locally against any origin:
 

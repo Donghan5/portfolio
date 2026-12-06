@@ -77,10 +77,19 @@ jobs:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       SITE_URL: https://www.donghank.website
       HEAD_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+      CI_SCRIPTS: .ci/.github/scripts
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           ref: ${{ env.HEAD_SHA }}
+          persist-credentials: false
+
+      # The scripts come from this workflow's revision: an older HEAD_SHA may predate them.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: .ci
+          sparse-checkout: .github/scripts
           persist-credentials: false
 
       - name: Require green CI for manual runs
@@ -108,11 +117,8 @@ jobs:
       - name: Record current production deployment
         id: previous
         run: |
-          scope=""
-          [[ "$VERCEL_ORG_ID" == team_* ]] && scope="?teamId=$VERCEL_ORG_ID"
-          id="$(curl -fsS -H "Authorization: Bearer $VERCEL_TOKEN" \
-            "https://api.vercel.com/v13/deployments/${SITE_URL#https://}$scope" | jq -r '.id // empty')"
-          [ -n "$id" ] || { echo "::error::could not read the current production deployment"; exit 1; }
+          id="$(bash "$CI_SCRIPTS"/deployment-id.sh "${SITE_URL#https://}")" ||
+            { echo "::error::could not read the current production deployment"; exit 1; }
           echo "id=$id" >> "$GITHUB_OUTPUT"
           echo "previous production deployment: $id" | tee -a "$GITHUB_STEP_SUMMARY"
 
@@ -131,8 +137,16 @@ jobs:
         run: |
           url="$(vercel deploy --prebuilt --prod --skip-domain --token="$VERCEL_TOKEN")"
           echo "url=$url" >> "$GITHUB_OUTPUT"
-          vercel promote "$url" --yes --token="$VERCEL_TOKEN"
-          echo "Deployed and promoted \`${HEAD_SHA::7}\` → $url" >> "$GITHUB_STEP_SUMMARY"
+          id="$(bash "$CI_SCRIPTS"/deployment-id.sh "${url#https://}")"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+      - name: Promote
+        id: promote
+        env:
+          DEPLOY_URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          vercel promote "$DEPLOY_URL" --yes --token="$VERCEL_TOKEN"
+          echo "Deployed and promoted \`${HEAD_SHA::7}\` → $DEPLOY_URL" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Smoke test production
         env:
@@ -144,18 +158,38 @@ jobs:
             expected="drill-$HEAD_SHA"
             export SMOKE_ATTEMPTS=1
           fi
-          bash .github/scripts/smoke.sh "$SITE_URL" "$expected"
+          bash "$CI_SCRIPTS"/smoke.sh "$SITE_URL" "$expected"
 
+      # Act on what production serves, not on which step failed: a failed promote may or
+      # may not have moved the domain, and someone may have promoted another deployment.
       - name: Roll back on failure
-        if: failure() && steps.deploy.outcome == 'success' && steps.previous.outputs.id != ''
+        id: rollback
+        if: failure() && steps.deploy.outcome == 'success'
+        env:
+          PREVIOUS_ID: ${{ steps.previous.outputs.id }}
+          DEPLOY_ID: ${{ steps.deploy.outputs.id }}
+        run: |
+          live="$(bash "$CI_SCRIPTS"/deployment-id.sh "${SITE_URL#https://}")"
+          if [ "$live" = "$PREVIOUS_ID" ]; then
+            echo "A step failed before this deployment went live; production still serves \`$PREVIOUS_ID\`." | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [ "$live" = "$DEPLOY_ID" ]; then
+            echo "attempted=true" >> "$GITHUB_OUTPUT"
+            vercel rollback "$PREVIOUS_ID" --yes --token="$VERCEL_TOKEN"
+            echo "A step failed after \`$DEPLOY_ID\` went live; rolled back to \`$PREVIOUS_ID\`. The next green push to main deploys and promotes again (docs/runbooks/rollback.md)." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::error::production serves $live, neither the previous ($PREVIOUS_ID) nor this deployment ($DEPLOY_ID). Not rolling back; check by hand (docs/runbooks/rollback.md)." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      - name: Confirm the rollback is live
+        if: failure() && steps.rollback.outputs.attempted == 'true'
         env:
           PREVIOUS_ID: ${{ steps.previous.outputs.id }}
         run: |
-          vercel rollback "$PREVIOUS_ID" --yes --token="$VERCEL_TOKEN"
-          echo "Smoke test failed; rolled back to \`$PREVIOUS_ID\`. The next green push to main deploys and promotes again (docs/runbooks/rollback.md)." >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Confirm the rollback is live
-        if: failure() && steps.deploy.outcome == 'success' && steps.previous.outputs.id != ''
-        run: |
-          live="$(curl -fsS "$SITE_URL/version.json?t=$(date +%s)" | jq -r '.sha // empty' 2>/dev/null || true)"
-          echo "after rollback, live sha: ${live:-unknown} (deployed $HEAD_SHA)" | tee -a "$GITHUB_STEP_SUMMARY"
+          for i in $(seq 1 12); do
+            live="$(bash "$CI_SCRIPTS"/deployment-id.sh "${SITE_URL#https://}" || true)"
+            [ "$live" = "$PREVIOUS_ID" ] && { echo "rollback live: $live" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; }
+            sleep 10
+          done
+          echo "::error::after rollback production serves ${live:-unknown}, expected $PREVIOUS_ID" | tee -a "$GITHUB_STEP_SUMMARY"
+          exit 1
