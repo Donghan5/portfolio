@@ -17,9 +17,8 @@ A가 끝나면 Claude가 `refactor/github-content`를 `refactor/manpage`에 머�
 1. **`projects.ts`**
    - `chatapp`은 완전히 뺀다.
    - 백엔드 / 인프라 / 데브옵스 / 시스템 / 네트워크 지원자에게 근거가 되는 저장소에서 `featured: true` 카드 6~9개를 고른다. 프런트엔드 연습(quiz_app, weather_app, component_catalog_page), 취미 앱(CoDarling, App_ios_project_planit), 포크, 프로필 저장소는 제외.
-   - ML(total-perspective-vortex, multilayer_perceptron)은 지금처럼 `mentionedProjects`에만 둔다.
-   - `portfolio` 항목은 `featured: false`로 두고 `repoUrl`을 `https://github.com/Donghan5/portfolio`로.
-   - 각 항목: `layer`(network / systems / services / platform), `status`(README에 진행 중이라고 쓰여 있거나 BADASS면 `in-progress`, 아니면 `done`), `language`(languages.json과 파일 목록으로 판단한 실제 구현 언어. GitHub 집계가 틀린 경우가 있다: webserv는 HTML로 잡히지만 C++), `stack`(소문자 기술 용어 2~4개), `summary`(en/fr/ko 한 문장), `repoUrl`.
+   - ML(total-perspective-vortex, multilayer_perceptron)과 `portfolio` 항목을 어디에 보일지는 `00-decisions.md`(내용 규칙)를 따른다. `portfolio`의 `repoUrl`은 `https://github.com/Donghan5/portfolio`.
+   - 각 항목: `layer`(network / systems / services / platform, ML 프로젝트는 `machine learning`. `types.ts`의 `Project['layer']`를 따른다), `status`(README에 진행 중이라고 쓰여 있거나 BADASS면 `in-progress`, 아니면 `done`), `language`(languages.json과 파일 목록으로 판단한 실제 구현 언어. GitHub 집계가 틀린 경우가 있다: webserv는 HTML로 잡히지만 C++), `stack`(소문자 기술 용어 2~4개), `summary`(en/fr/ko 한 문장), `repoUrl`.
    - **README나 파일 목록에 근거가 없는 내용은 쓰지 않는다.** 숫자는 README에 있는 것만. README가 없는 저장소는 파일 목록으로 확인되는 것만 쓰고 `TODO(donghan)` 주석을 단다.
 2. **`toolchain.ts`**: 네 레이어 각각 3~6개 도구. `name`(고유명사 그대로), `detail`(소문자 짧은 설명), `evidence`(그 도구를 실제로 쓰는 project slug. 반드시 `projects`에 있는 slug). 숙련도 라벨은 넣지 않는다.
 3. **`profile.ts`**: `siteRepoUrl`을 `https://github.com/Donghan5/portfolio`로 (저장소 이름이 바뀌었다).
