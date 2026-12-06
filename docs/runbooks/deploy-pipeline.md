@@ -30,6 +30,14 @@ Checked 2026-12-01 with `vercel project inspect portfolio-rag`:
 
 Record the run links here when done.
 
+| Check | Date | Run | Result |
+| --- | --- | --- | --- |
+| Normal deploy | 2026-12-06 | [47693877666](https://github.com/Donghan5/portfolio/actions/runs/47693877666) | Promoted `dpl_EJPLDC6hDrpV3SyCqaJcc881ui4r`; `/version.json` showed `5ff59ef` |
+| Rollback | 2026-12-06 | [47694106166](https://github.com/Donghan5/portfolio/actions/runs/47694106166) | Smoke failed as intended; rolled back from `dpl_Fp1Uz57fAryFk7YAj1RyVkmWACrc` to `dpl_EJPLDC6hDrpV3SyCqaJcc881ui4r`, confirmed live |
+| Promote again | — | — | Not yet: the next green merge to `main` |
+| CI gate | — | — | Not yet |
+| PR preview | — | — | Not yet |
+
 ## When the CD run fails
 
 | Failed step | Production state | Do |
