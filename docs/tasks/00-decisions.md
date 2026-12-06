@@ -29,7 +29,7 @@
 ## 내용 규칙
 
 - **숫자와 사실을 지어내지 않는다.** 측정한 적 없는 수치는 넣지 않는다. 확실하지 않은 내용은 `TODO(donghan)`로 표시한다.
-- 대표 프로젝트: GitHub(Donghan5) 저장소에서 고른다(05 문서). **chatapp은 제외.** ML 프로젝트(TPV, MLP)는 메인에서 내리고 GitHub 링크로만 언급한다. `Portfolio RAG` 항목은 `featured: false`.
+- 대표 프로젝트: GitHub(Donghan5) 저장소에서 고른다(05 문서). **chatapp은 제외.** **2026-11-30 변경:** ML 프로젝트(TPV, MLP)도 메인에 둔다. `featured: true`, 레이어 `machine learning`이며 spotlight에는 넣지 않고 'more projects' 목록에만 보인다. **2026-12-01 변경:** 이 사이트 자체는 `portfolio`(Portfolio Website) 항목으로 `featured: true`, spotlight에 둔다.
 - 경력: 42 Paris(2024 — present), 대한민국 육군 병장(2020 — 2022).
 - 연락처: donghank@student.42.fr, linkedin.com/in/donghan-kim01, github.com/Donghan5, Medium.
 
