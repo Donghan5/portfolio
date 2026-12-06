@@ -7,7 +7,7 @@ const build = __BUILD_INFO__;
 const repo = profile.siteRepoUrl;
 const ciWorkflow = `${repo}/actions/workflows/ci.yml`;
 const cdWorkflow = `${repo}/actions/workflows/cd.yml`;
-const docUrl = (path: string) => `${repo}/blob/main/${path}`;
+const buildDocUrl = (path: string) => `${repo}/blob/main/${path}`;
 
 // Fixed format, not Intl: the prerender (Node) and the browser must print the same text.
 const builtAt = build.builtAt.slice(0, 16).replace('T', ' ');
@@ -138,7 +138,6 @@ function Components() {
           </tbody>
         </table>
       </div>
-      {/* Below 800px: one block per component, metrics stacked. */}
       <ul className="m-0 list-none rounded-[10px] border border-line bg-surface p-0 md:hidden">
         {rows.map((r) => (
           <li
@@ -299,10 +298,16 @@ function HowItRuns() {
   const { t } = useLocale();
   const s = t.status;
   const links = [
-    { label: s.architecture, href: docUrl('ARCHITECTURE.md') },
-    { label: s.runbookDown, href: docUrl('docs/runbooks/site-down.md') },
-    { label: s.runbookRollback, href: docUrl('docs/runbooks/rollback.md') },
-    { label: s.runbookDomain, href: docUrl('docs/runbooks/domain-tls.md') },
+    { label: s.architecture, href: buildDocUrl('ARCHITECTURE.md') },
+    { label: s.runbookDown, href: buildDocUrl('docs/runbooks/site-down.md') },
+    {
+      label: s.runbookRollback,
+      href: buildDocUrl('docs/runbooks/rollback.md'),
+    },
+    {
+      label: s.runbookDomain,
+      href: buildDocUrl('docs/runbooks/domain-tls.md'),
+    },
   ];
 
   return (

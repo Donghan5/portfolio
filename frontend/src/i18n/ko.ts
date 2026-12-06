@@ -16,7 +16,15 @@ export const ko: Dictionary = {
   },
   sections: {
     rail: '섹션',
-    man: '소개',
+    names: {
+      top: '맨 위',
+      man: '소개',
+      toolchain: '도구',
+      projects: '프로젝트',
+      notes: '노트',
+      career: '경력',
+      contact: '연락처',
+    },
   },
   man: {
     header: '시스템 엔지니어링 레퍼런스',

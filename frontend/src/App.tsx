@@ -6,7 +6,12 @@ import {
   useLocation,
   useNavigate,
 } from 'react-router';
-import { defaultLocale, localePath, readStoredLocale, splitPath } from './i18n';
+import {
+  defaultLocale,
+  toLocalePath,
+  readStoredLocale,
+  splitPath,
+} from './i18n';
 import { routes, type Page } from './routes';
 import Layout from './components/Layout';
 import HomePage from './pages/HomePage';
@@ -30,13 +35,13 @@ function useStoredLocaleRedirect() {
     const { locale, rest } = splitPath(location.pathname);
     const stored = readStoredLocale();
     if (locale === defaultLocale && stored && stored !== defaultLocale) {
-      navigate(localePath(stored, rest) + location.hash, { replace: true });
+      navigate(toLocalePath(stored, rest) + location.hash, { replace: true });
     }
   }, [location, navigate]);
 }
 
 // '#%' or another malformed escape must not throw inside an effect and blank the page.
-function fragmentId(hash: string): string {
+function decodeFragment(hash: string): string {
   try {
     return decodeURIComponent(hash.slice(1));
   } catch {
@@ -56,7 +61,7 @@ function useScrollOnNavigate() {
     if (current === last.current) return;
     last.current = current;
     if (hash) {
-      document.getElementById(fragmentId(hash))?.scrollIntoView();
+      document.getElementById(decodeFragment(hash))?.scrollIntoView();
     } else {
       window.scrollTo(0, 0);
     }

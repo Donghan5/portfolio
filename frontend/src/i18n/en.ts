@@ -15,7 +15,15 @@ export const en = {
   },
   sections: {
     rail: 'Sections',
-    man: 'Introduction',
+    names: {
+      top: 'Top',
+      man: 'Introduction',
+      toolchain: 'Toolchain',
+      projects: 'Projects',
+      notes: 'Notes',
+      career: 'Career',
+      contact: 'Contact',
+    },
   },
   man: {
     header: 'Systems Engineering Reference',

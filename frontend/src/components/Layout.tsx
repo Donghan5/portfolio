@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { locales, profile, type Locale } from '../content';
-import { dictionaries, localePath } from '../i18n';
+import { dictionaries, toLocalePath } from '../i18n';
 import { LocaleContext } from '../i18n/context';
 import type { Page } from '../routes';
 
@@ -19,7 +19,7 @@ const ogLocale: Record<Locale, string> = {
 export default function Layout({ locale, page, children }: LayoutProps) {
   const t = dictionaries[locale];
   const title = page === '/' ? t.meta.homeTitle : t.meta.statusTitle;
-  const url = profile.siteUrl + localePath(locale, page);
+  const url = profile.siteUrl + toLocalePath(locale, page);
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -48,13 +48,13 @@ export default function Layout({ locale, page, children }: LayoutProps) {
           key={l}
           rel="alternate"
           hrefLang={l}
-          href={profile.siteUrl + localePath(l, page)}
+          href={profile.siteUrl + toLocalePath(l, page)}
         />
       ))}
       <link
         rel="alternate"
         hrefLang="x-default"
-        href={profile.siteUrl + localePath('en', page)}
+        href={profile.siteUrl + toLocalePath('en', page)}
       />
       <a
         href="#main"
