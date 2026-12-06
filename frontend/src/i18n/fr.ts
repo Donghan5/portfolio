@@ -16,11 +16,19 @@ export const fr: Dictionary = {
   },
   sections: {
     rail: 'Sections',
-    man: 'Présentation',
+    names: {
+      top: 'Haut de page',
+      man: 'Présentation',
+      toolchain: 'Outils',
+      projects: 'Projets',
+      notes: 'Notes',
+      career: 'Parcours',
+      contact: 'Contact',
+    },
   },
   man: {
     header: 'Référence d’ingénierie système',
-    name: 'élève ingénieur à 42 Paris, des paquets aux plateformes',
+    name: 'étudiant à 42 Paris, des paquets aux plateformes',
   },
   toolchain: {
     intro:
@@ -50,34 +58,36 @@ export const fr: Dictionary = {
   },
   hero: {
     contact: 'Me contacter',
-    availability: 'Disponibilité',
-    github: 'GitHub',
   },
   projects: {
     code: 'repo',
+    evidence: 'vérification',
+    spotlight: 'à la une',
+    more: 'autres projets',
   },
   notes: {
-    tagline: '— articles sur Medium',
     all: 'Tous les articles sur Medium',
-    planned: 'prévu',
     published: 'lire',
   },
   career: {
     now: 'À la recherche d’un stage backend / infra / DevOps',
   },
   availability: {
-    title: 'Disponibilité',
     role: 'Je cherche',
     when: 'Quand',
     where: 'Où',
     languages: 'Langues',
   },
+  notFound: {
+    title: 'Page introuvable',
+    body: 'Il n’y a rien à cette adresse. La page a peut-être été déplacée, ou le lien contient une faute.',
+    home: 'Aller à l’accueil',
+    status: 'État du système',
+  },
   footer: {
     cta: 'Vous recrutez un stagiaire ? Parlons-en.',
-    contact: 'Contact',
   },
   status: {
-    back: '← donghank.website',
     liveMetrics: 'Métriques en direct : prévues',
     title: 'État du système',
     banner: 'Site opérationnel',
@@ -96,6 +106,8 @@ export const fr: Dictionary = {
       domainDetail: 'donghank.website · https',
       ci: 'Pipeline CI',
       ciDetail: 'github actions',
+      cd: 'Pipeline CD',
+      cdDetail: 'github actions → vercel',
       probe: 'Sonde de disponibilité',
       probeDetail: 'vérification planifiée',
     },
@@ -110,8 +122,11 @@ export const fr: Dictionary = {
     today: 'aujourd’hui',
     lastDeploy: 'Dernier déploiement',
     localBuild: 'build local, non déployé',
-    ciTitle: 'CI sur main',
+    ciTitle: 'CI / CD sur main',
     ciBadgeAlt: 'État de la CI GitHub Actions sur main',
+    cdBadgeAlt: 'État du déploiement GitHub Actions sur main',
+    pipeline:
+      'push → CI → déploiement vercel → smoke test → rollback en cas d’échec',
     ciLink: 'GitHub Actions',
     checks: 'Vérifications',
     tls: 'Expiration du certificat TLS',

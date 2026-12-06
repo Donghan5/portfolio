@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useLocale } from '../i18n/context';
-import { homeSections } from './sections';
+import { homeSections, type SectionId } from './sections';
 
-const ids = ['top', ...homeSections.map((s) => s.id)];
+const ids: SectionId[] = ['top', ...homeSections.map((s) => s.id)];
 
 // Fixed index of home sections (00–06). Only on wide screens, where it fits beside the content.
 export default function SectionRail() {
@@ -47,7 +47,7 @@ export default function SectionRail() {
                   className={`inline-block h-px ${current ? 'w-3 bg-accent' : 'w-1.5 bg-line-strong'}`}
                 />
                 {String(i).padStart(2, '0')}
-                <span className="sr-only"> {id === 'top' ? 'top' : id}</span>
+                <span className="sr-only"> {t.sections.names[id]}</span>
               </a>
             </li>
           );

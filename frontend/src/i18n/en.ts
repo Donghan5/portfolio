@@ -15,11 +15,19 @@ export const en = {
   },
   sections: {
     rail: 'Sections',
-    man: 'Introduction',
+    names: {
+      top: 'Top',
+      man: 'Introduction',
+      toolchain: 'Toolchain',
+      projects: 'Projects',
+      notes: 'Notes',
+      career: 'Career',
+      contact: 'Contact',
+    },
   },
   man: {
     header: 'Systems Engineering Reference',
-    name: 'student engineer at 42 Paris, from packets to platforms',
+    name: 'student at 42 Paris, from packets to platforms',
   },
   toolchain: {
     intro:
@@ -49,34 +57,36 @@ export const en = {
   },
   hero: {
     contact: 'Get in touch',
-    availability: 'Availability',
-    github: 'GitHub',
   },
   projects: {
     code: 'repo',
+    evidence: 'verification',
+    spotlight: 'spotlight',
+    more: 'more projects',
   },
   notes: {
-    tagline: '— write-ups on Medium',
     all: 'All notes on Medium',
-    planned: 'planned',
     published: 'read',
   },
   career: {
     now: 'Looking for a backend / infra / DevOps internship',
   },
   availability: {
-    title: 'Availability',
     role: 'Looking for',
     when: 'When',
     where: 'Where',
     languages: 'Languages',
   },
+  notFound: {
+    title: 'Page not found',
+    body: 'There is nothing at this address. It may have moved, or the link has a typo.',
+    home: 'Go to the home page',
+    status: 'System status',
+  },
   footer: {
     cta: 'Hiring an intern? Let’s talk.',
-    contact: 'Contact',
   },
   status: {
-    back: '← donghank.website',
     liveMetrics: 'Live metrics: planned',
     title: 'System status',
     banner: 'Website operational',
@@ -95,6 +105,8 @@ export const en = {
       domainDetail: 'donghank.website · https',
       ci: 'CI pipeline',
       ciDetail: 'github actions',
+      cd: 'CD pipeline',
+      cdDetail: 'github actions → vercel',
       probe: 'Uptime probe',
       probeDetail: 'scheduled check',
     },
@@ -108,8 +120,10 @@ export const en = {
     today: 'today',
     lastDeploy: 'Last deploy',
     localBuild: 'local build, not deployed',
-    ciTitle: 'CI on main',
+    ciTitle: 'CI / CD on main',
     ciBadgeAlt: 'GitHub Actions CI status for main',
+    cdBadgeAlt: 'GitHub Actions CD status for main',
+    pipeline: 'push → CI → vercel deploy → smoke test → rollback on failure',
     ciLink: 'GitHub Actions',
     checks: 'Checks',
     tls: 'TLS certificate expires',

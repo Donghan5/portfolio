@@ -1,0 +1,1 @@
+{"slow_requested": 200, "slow_connected": 200, "slow_connect_failed": 0, "hold_s": 30.0, "trickle_s": 10.0, "slow_closed_by_server": 0, "probes": 30, "probe_ok": 30, "probe_p50_ms": 0.83, "probe_max_ms": 1.01, "probe_outcomes": ["200"]}
