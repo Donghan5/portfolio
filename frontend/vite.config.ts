@@ -16,7 +16,7 @@ const buildInfo = {
 };
 
 // Emits dist/version.json so the post-deploy check can confirm which commit is live.
-function versionFile(): Plugin {
+function emitVersionFile(): Plugin {
   return {
     name: 'version-file',
     apply: 'build',
@@ -31,7 +31,7 @@ function versionFile(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), versionFile()],
+  plugins: [react(), tailwindcss(), emitVersionFile()],
   define: {
     __BUILD_INFO__: JSON.stringify(buildInfo),
   },

@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router';
 import { locales } from '../content';
-import { localePath, splitPath, storeLocale } from '../i18n';
+import { toLocalePath, splitPath, storeLocale } from '../i18n';
 import { useLocale } from '../i18n/context';
 
 // Links, not buttons: switching language changes the URL.
@@ -20,7 +20,7 @@ export default function LanguageToggle() {
         return (
           <Link
             key={l}
-            to={localePath(l, rest) + hash}
+            to={toLocalePath(l, rest) + hash}
             hrefLang={l}
             aria-current={current ? 'true' : undefined}
             onClick={() => storeLocale(l)}

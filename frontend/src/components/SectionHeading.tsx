@@ -1,7 +1,7 @@
 interface SectionHeadingProps {
   id: string; // heading id, referenced by the section's aria-labelledby
   index: number;
-  title: string; // e.g. '~/PROJECTS'
+  title: string;
   path: string; // decorative path label on the right
   label?: string; // readable name for screen readers when the title is a path
 }

@@ -16,7 +16,15 @@ export const fr: Dictionary = {
   },
   sections: {
     rail: 'Sections',
-    man: 'Présentation',
+    names: {
+      top: 'Haut de page',
+      man: 'Présentation',
+      toolchain: 'Outils',
+      projects: 'Projets',
+      notes: 'Notes',
+      career: 'Parcours',
+      contact: 'Contact',
+    },
   },
   man: {
     header: 'Référence d’ingénierie système',

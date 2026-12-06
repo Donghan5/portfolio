@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { profile } from '../content';
-import { localePath } from '../i18n';
+import { toLocalePath } from '../i18n';
 import { useLocale } from '../i18n/context';
 import LanguageToggle from './LanguageToggle';
 import { homeSections } from './sections';
@@ -9,7 +9,7 @@ const build = __BUILD_INFO__;
 
 export default function SiteHeader({ onHome }: { onHome: boolean }) {
   const { locale, t } = useLocale();
-  const home = localePath(locale, '/');
+  const home = toLocalePath(locale, '/');
   const navLink = 'text-muted no-underline whitespace-nowrap';
 
   return (
@@ -52,7 +52,7 @@ export default function SiteHeader({ onHome }: { onHome: boolean }) {
           ),
         )}
         <Link
-          to={localePath(locale, '/status')}
+          to={toLocalePath(locale, '/status')}
           aria-current={onHome ? undefined : 'page'}
           className={`${navLink} aria-[current=page]:text-accent`}
         >

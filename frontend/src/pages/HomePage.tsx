@@ -17,7 +17,7 @@ import Container from '../components/Container';
 import SectionHeading from '../components/SectionHeading';
 import SectionRail from '../components/SectionRail';
 import SiteHeader from '../components/SiteHeader';
-import { sectionIndex } from '../components/sections';
+import { findSectionIndex } from '../components/sections';
 
 const layerOrder: Layer[] = ['network', 'systems', 'services', 'platform'];
 const projectLayerOrder: Project['layer'][] = [
@@ -145,9 +145,9 @@ function Man() {
     <section id="man" aria-labelledby="man-h" className="scroll-mt-6 py-10">
       <SectionHeading
         id="man-h"
-        index={sectionIndex('man')}
+        index={findSectionIndex('man')}
         title="~/MAN DONGHAN"
-        label={t.sections.man}
+        label={t.sections.names.man}
         path="~/.local/share/man/man1/donghan.1"
       />
       <article className={`${panel} overflow-hidden`}>
@@ -229,7 +229,7 @@ function Toolchain() {
     >
       <SectionHeading
         id="toolchain-h"
-        index={sectionIndex('toolchain')}
+        index={findSectionIndex('toolchain')}
         title="~/TOOLCHAIN"
         path="~/.config/donghan/toolchain"
       />
@@ -414,7 +414,7 @@ function Projects() {
     >
       <SectionHeading
         id="projects-h"
-        index={sectionIndex('projects')}
+        index={findSectionIndex('projects')}
         title="~/PROJECTS"
         path="~/projects/*"
       />
@@ -453,7 +453,7 @@ function Notes() {
     <section id="notes" aria-labelledby="notes-h" className="scroll-mt-6 py-10">
       <SectionHeading
         id="notes-h"
-        index={sectionIndex('notes')}
+        index={findSectionIndex('notes')}
         title="~/NOTES"
         path="~/notes/*.md"
       />
@@ -504,7 +504,7 @@ function Career() {
     >
       <SectionHeading
         id="career-h"
-        index={sectionIndex('career')}
+        index={findSectionIndex('career')}
         title="~/CAREER"
         path="git log --career"
       />
@@ -543,7 +543,7 @@ function Contact() {
     >
       <SectionHeading
         id="contact-h"
-        index={sectionIndex('contact')}
+        index={findSectionIndex('contact')}
         title="~/CONTACT"
         path="~/.local/share/donghan/contact"
       />
