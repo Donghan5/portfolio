@@ -6,7 +6,12 @@ set -euo pipefail
 host="${1:?host}"
 scope=""
 [[ "${VERCEL_ORG_ID:?}" == team_* ]] && scope="?teamId=$VERCEL_ORG_ID"
-id="$(curl -fsS --max-time 15 -H "Authorization: Bearer ${VERCEL_TOKEN:?}" \
-  "https://api.vercel.com/v13/deployments/$host$scope" | jq -r '.id // empty')"
+id=""
+for attempt in 1 2 3; do
+  body="$(curl -fsS --max-time 15 -H "Authorization: Bearer ${VERCEL_TOKEN:?}" \
+    "https://api.vercel.com/v13/deployments/$host$scope")" &&
+    id="$(jq -r '.id // empty' <<<"$body")" && [ -n "$id" ] && break
+  [ "$attempt" -lt 3 ] && sleep 5
+done
 [ -n "$id" ] || { echo "no deployment found for $host" >&2; exit 1; }
 echo "$id"
