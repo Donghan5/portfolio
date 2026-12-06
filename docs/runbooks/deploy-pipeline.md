@@ -28,15 +28,7 @@ Checked 2026-12-01 with `vercel project inspect portfolio-rag`:
 | Promote again | Run the workflow again without the drill (or push a green commit) | CD green; `/version.json` shows the new SHA again |
 | PR preview | Open a PR | Vercel posts a preview URL; `/fr` and an unknown path (404) behave as in production |
 
-Record the run links here when done.
-
-| Check | Date | Run | Result |
-| --- | --- | --- | --- |
-| Normal deploy | 2026-12-06 | [47693877666](https://github.com/Donghan5/portfolio/actions/runs/47693877666) | Promoted `dpl_EJPLDC6hDrpV3SyCqaJcc881ui4r`; `/version.json` showed `5ff59ef` |
-| Rollback | 2026-12-06 | [47694106166](https://github.com/Donghan5/portfolio/actions/runs/47694106166) | Smoke failed as intended; rolled back from `dpl_Fp1Uz57fAryFk7YAj1RyVkmWACrc` to `dpl_EJPLDC6hDrpV3SyCqaJcc881ui4r`, confirmed live |
-| Promote again | — | — | Not yet: the next green merge to `main` |
-| CI gate | — | — | Not yet |
-| PR preview | — | — | Not yet |
+Record the runs in [cd-status.md](cd-status.md).
 
 ## When the CD run fails
 
