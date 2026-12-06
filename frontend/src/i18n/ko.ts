@@ -16,11 +16,19 @@ export const ko: Dictionary = {
   },
   sections: {
     rail: '섹션',
-    man: '소개',
+    names: {
+      top: '맨 위',
+      man: '소개',
+      toolchain: '도구',
+      projects: '프로젝트',
+      notes: '노트',
+      career: '경력',
+      contact: '연락처',
+    },
   },
   man: {
     header: '시스템 엔지니어링 레퍼런스',
-    name: '42 Paris 학생 엔지니어, 패킷에서 플랫폼까지',
+    name: '42 Paris 재학생, 패킷에서 플랫폼까지',
   },
   toolchain: {
     intro:
@@ -41,34 +49,36 @@ export const ko: Dictionary = {
   },
   hero: {
     contact: '연락하기',
-    availability: '근무 조건',
-    github: 'GitHub',
   },
   projects: {
     code: 'repo',
+    evidence: '검증 기록',
+    spotlight: '대표 사례',
+    more: '다른 프로젝트',
   },
   notes: {
-    tagline: '— Medium에 쓰는 글',
     all: 'Medium에서 모든 글 보기',
-    planned: '예정',
     published: '읽기',
   },
   career: {
     now: 'backend / infra / DevOps 인턴십을 찾는 중',
   },
   availability: {
-    title: '근무 조건',
     role: '찾는 자리',
     when: '시기',
     where: '장소',
     languages: '언어',
   },
+  notFound: {
+    title: '페이지를 찾을 수 없습니다',
+    body: '이 주소에는 페이지가 없습니다. 페이지가 옮겨졌거나 링크에 오타가 있을 수 있습니다.',
+    home: '홈으로 가기',
+    status: '시스템 상태',
+  },
   footer: {
     cta: '인턴을 찾고 계신가요? 이야기해요.',
-    contact: '연락처',
   },
   status: {
-    back: '← donghank.website',
     liveMetrics: '실시간 지표: 예정',
     title: '시스템 상태',
     banner: '웹사이트 정상',
@@ -87,6 +97,8 @@ export const ko: Dictionary = {
       domainDetail: 'donghank.website · https',
       ci: 'CI 파이프라인',
       ciDetail: 'github actions',
+      cd: 'CD 파이프라인',
+      cdDetail: 'github actions → vercel',
       probe: '가동 확인',
       probeDetail: '주기적 확인',
     },
@@ -100,8 +112,10 @@ export const ko: Dictionary = {
     today: '오늘',
     lastDeploy: '마지막 배포',
     localBuild: '로컬 빌드, 배포 아님',
-    ciTitle: 'main CI',
+    ciTitle: 'main CI / CD',
     ciBadgeAlt: 'main 브랜치의 GitHub Actions CI 상태',
+    cdBadgeAlt: 'main 브랜치의 GitHub Actions CD 상태',
+    pipeline: 'push → CI → vercel 배포 → smoke test → 실패 시 롤백',
     ciLink: 'GitHub Actions',
     checks: '점검 항목',
     tls: 'TLS 인증서 만료일',

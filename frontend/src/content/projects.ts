@@ -24,12 +24,14 @@ export const projects: Project[] = [
     status: 'done',
     language: 'C++',
     summary: {
-      en: 'HTTP/1.1 server in C++98: epoll loop, non-blocking CGI, virtual hosts, graceful shutdown.',
-      fr: 'Serveur HTTP/1.1 en C++98 : boucle epoll, CGI non bloquant, virtual hosts, arrêt propre.',
-      ko: 'C++98로 만든 HTTP/1.1 서버: epoll 루프, non-blocking CGI, virtual host, graceful shutdown.',
+      en: 'HTTP/1.1 server in C++98 on a single epoll loop: static files, non-blocking CGI, virtual hosts. Load-tested at about 1.7k req/s on one core, with the failure modes it hit written down.',
+      fr: 'Serveur HTTP/1.1 en C++98 sur une seule boucle epoll : fichiers statiques, CGI non bloquant, virtual hosts. Testé en charge à environ 1,7k req/s sur un cœur, avec les défaillances observées.',
+      ko: 'C++98로 만든 단일 epoll 루프 HTTP/1.1 서버: 정적 파일, non-blocking CGI, virtual host. 한 코어에서 약 1.7k req/s까지 부하 테스트하고, 드러난 한계를 기록했습니다.',
     },
     stack: ['c++98', 'epoll', 'cgi'],
     repoUrl: 'https://github.com/Donghan5/webserv',
+    evidenceUrl:
+      'https://github.com/Donghan5/portfolio/blob/main/docs/verification/webserv/README.md',
     featured: true,
   },
   {
@@ -69,12 +71,14 @@ export const projects: Project[] = [
     status: 'done',
     language: 'C',
     summary: {
-      en: 'This C shared library implements malloc, free, and realloc with mmap and size classes.',
-      fr: 'Cette bibliothèque partagée en C implémente malloc, free et realloc avec mmap et des classes de taille.',
-      ko: 'mmap과 크기 등급을 사용해 malloc, free, realloc을 구현한 C 공유 라이브러리입니다.',
+      en: 'This C shared library replaces malloc, free, and realloc with mmap zones and size classes. Benchmarked against glibc: at most 2.5× slower for short-lived small blocks, 86–155× slower with 1,000 blocks live, because every free walks one list.',
+      fr: 'Cette bibliothèque partagée en C remplace malloc, free et realloc avec des zones mmap et des classes de taille. Comparée à glibc : au plus 2,5× plus lente pour des petits blocs de courte durée, 86 à 155× plus lente avec 1 000 blocs alloués, car chaque free parcourt une seule liste.',
+      ko: 'mmap 영역과 크기 등급으로 malloc, free, realloc을 대체하는 C 공유 라이브러리입니다. glibc와 비교하면 수명이 짧은 작은 블록에서는 최대 2.5배 느렸고, 블록 1,000개가 할당된 상태에서는 free가 리스트 하나를 끝까지 훑기 때문에 86~155배 느렸습니다.',
     },
     stack: ['c', 'mmap', 'pthread'],
     repoUrl: 'https://github.com/Donghan5/malloc',
+    evidenceUrl:
+      'https://github.com/Donghan5/portfolio/blob/main/docs/verification/malloc/README.md',
     featured: true,
   },
   {
@@ -123,18 +127,22 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    // TODO(donghan): 자동 롤백은 운영에서 한 번 검증한 뒤에 이 문구를 확정한다 (docs/runbooks/deploy-pipeline.md).
     slug: 'portfolio',
     title: 'Portfolio Website',
-    layer: 'services',
+    layer: 'platform',
     status: 'done',
     language: 'TypeScript',
     summary: {
-      en: 'This static portfolio for backend, infrastructure, and DevOps internship applications keeps its content in TypeScript.',
-      fr: 'Ce portfolio statique pour des candidatures en backend, infrastructure et DevOps centralise son contenu dans des fichiers TypeScript.',
-      ko: '백엔드·인프라·DevOps 인턴십 지원용 정적 포트폴리오로, 콘텐츠를 TypeScript 파일에 모아 관리합니다.',
+      en: 'This site: prerendered in three languages, deployed by GitHub Actions only after CI passes, then checked live and rolled back if the check fails.',
+      fr: 'Ce site : prérendu en trois langues, déployé par GitHub Actions seulement après la CI, puis vérifié en production et restauré si la vérification échoue.',
+      ko: '이 사이트: 세 언어로 사전 렌더링하고, CI를 통과한 커밋만 GitHub Actions로 배포한 뒤 운영에서 확인하며, 실패하면 롤백합니다.',
     },
-    stack: ['typescript', 'vite'],
+    stack: ['react', 'prerender', 'github actions', 'vercel'],
     repoUrl: 'https://github.com/Donghan5/portfolio',
-    featured: false,
+    featured: true,
   },
 ];
+
+// Shown first on the home page, in this order. Every slug must be featured.
+export const spotlight = ['webserv', 'malloc', 'portfolio'];

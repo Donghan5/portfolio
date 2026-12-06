@@ -6,11 +6,18 @@ import SiteHeader from '../components/SiteHeader';
 const build = __BUILD_INFO__;
 const repo = profile.siteRepoUrl;
 const ciWorkflow = `${repo}/actions/workflows/ci.yml`;
-const docUrl = (path: string) => `${repo}/blob/main/${path}`;
+const cdWorkflow = `${repo}/actions/workflows/cd.yml`;
+const buildDocUrl = (path: string) => `${repo}/blob/main/${path}`;
+
+// Fixed format, not Intl: the prerender (Node) and the browser must print the same text.
+const builtAt = build.builtAt.slice(0, 16).replace('T', ' ');
 
 const card = 'rounded-[10px] border border-line bg-surface px-6 py-5';
 const h2 = 'm-0 text-lg font-semibold';
-const mono = 'font-mono';
+const th =
+  'px-5 py-3 text-left font-mono text-[11px] font-normal tracking-[0.04em] text-muted uppercase';
+const td = 'px-5 py-4 align-middle';
+const dash = <span className="text-muted">—</span>;
 
 function Dot({ tone }: { tone: 'ok' | 'muted' }) {
   return (
@@ -31,9 +38,7 @@ function Planned() {
 }
 
 function Components() {
-  const { t } = useLocale();
-  const s = t.status;
-  const dash = <span className="text-muted">—</span>;
+  const s = useLocale().t.status;
 
   const rows = [
     {
@@ -72,6 +77,17 @@ function Components() {
       uptime: dash,
     },
     {
+      name: s.rows.cd,
+      detail: s.rows.cdDetail,
+      status: (
+        <a href={cdWorkflow}>
+          {s.ciLink} <span aria-hidden="true">→</span>
+        </a>
+      ),
+      latency: dash,
+      uptime: dash,
+    },
+    {
       name: s.rows.probe,
       detail: s.rows.probeDetail,
       status: <Planned />,
@@ -79,10 +95,6 @@ function Components() {
       uptime: dash,
     },
   ];
-
-  const th =
-    'px-5 py-3 text-left font-mono text-[11px] font-normal tracking-[0.04em] text-muted uppercase';
-  const td = 'px-5 py-4 align-middle';
 
   return (
     <section aria-labelledby="components-h" className="py-6">
@@ -126,7 +138,6 @@ function Components() {
           </tbody>
         </table>
       </div>
-      {/* Below 800px: one block per component, metrics stacked. */}
       <ul className="m-0 list-none rounded-[10px] border border-line bg-surface p-0 md:hidden">
         {rows.map((r) => (
           <li
@@ -188,13 +199,8 @@ function History() {
 }
 
 function Deploy() {
-  const { locale, t } = useLocale();
+  const { t } = useLocale();
   const s = t.status;
-  const builtAt = new Intl.DateTimeFormat(locale, {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-    timeZone: 'UTC',
-  }).format(new Date(build.builtAt));
 
   return (
     <section className="grid grid-cols-1 gap-4 py-6 md:grid-cols-2">
@@ -202,7 +208,7 @@ function Deploy() {
         <h2 className="m-0 mb-3.5 text-base font-semibold">{s.lastDeploy}</h2>
         {build.sha ? (
           <>
-            <p className={`m-0 ${mono} text-[13px]`}>
+            <p className="m-0 font-mono text-[13px]">
               <a href={`${repo}/commit/${build.sha}`}>{build.sha}</a>
               {build.ref && ` · ${build.ref}`}
             </p>
@@ -213,29 +219,39 @@ function Deploy() {
             )}
           </>
         ) : (
-          <p className={`m-0 ${mono} text-[13px]`}>
+          <p className="m-0 font-mono text-[13px]">
             local
             <span className="ml-2 font-sans text-sm text-muted">
               {s.localBuild}
             </span>
           </p>
         )}
-        <p className={`m-0 mt-3.5 ${mono} text-xs text-muted`}>
+        <p className="m-0 mt-3.5 font-mono text-xs text-muted">
           {build.sha ? 'Vercel · ' : ''}
           {s.builtAt} <time dateTime={build.builtAt}>{builtAt} UTC</time>
         </p>
       </div>
       <div className={card}>
         <h2 className="m-0 mb-3.5 text-base font-semibold">{s.ciTitle}</h2>
-        <a href={ciWorkflow} className="inline-flex">
-          <img
-            src={`${ciWorkflow}/badge.svg?branch=main`}
-            alt={s.ciBadgeAlt}
-            height={20}
-            className="h-5"
-          />
-        </a>
-        <p className={`m-0 mt-3.5 ${mono} text-xs`}>
+        <ul className="m-0 flex list-none flex-col items-start gap-2 p-0">
+          {[
+            { href: ciWorkflow, alt: s.ciBadgeAlt },
+            { href: cdWorkflow, alt: s.cdBadgeAlt },
+          ].map((b) => (
+            <li key={b.href}>
+              <a href={b.href} className="inline-flex">
+                <img
+                  src={`${b.href}/badge.svg?branch=main`}
+                  alt={b.alt}
+                  height={20}
+                  className="h-5"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="m-0 mt-3.5 font-mono text-xs text-muted">{s.pipeline}</p>
+        <p className="m-0 mt-1.5 font-mono text-xs">
           <a href={`${repo}/actions`} className="text-muted">
             {s.ciLink} <span aria-hidden="true">→</span>
           </a>
@@ -282,10 +298,16 @@ function HowItRuns() {
   const { t } = useLocale();
   const s = t.status;
   const links = [
-    { label: s.architecture, href: docUrl('ARCHITECTURE.md') },
-    { label: s.runbookDown, href: docUrl('docs/runbooks/site-down.md') },
-    { label: s.runbookRollback, href: docUrl('docs/runbooks/rollback.md') },
-    { label: s.runbookDomain, href: docUrl('docs/runbooks/domain-tls.md') },
+    { label: s.architecture, href: buildDocUrl('ARCHITECTURE.md') },
+    { label: s.runbookDown, href: buildDocUrl('docs/runbooks/site-down.md') },
+    {
+      label: s.runbookRollback,
+      href: buildDocUrl('docs/runbooks/rollback.md'),
+    },
+    {
+      label: s.runbookDomain,
+      href: buildDocUrl('docs/runbooks/domain-tls.md'),
+    },
   ];
 
   return (
@@ -330,10 +352,7 @@ export default function StatusPage() {
               {s.banner}
             </p>
             <p className="m-0 font-mono text-xs text-soft">
-              {s.builtAt}{' '}
-              <time dateTime={build.builtAt}>
-                {build.builtAt.slice(0, 16).replace('T', ' ')} UTC
-              </time>
+              {s.builtAt} <time dateTime={build.builtAt}>{builtAt} UTC</time>
             </p>
           </div>
         </section>

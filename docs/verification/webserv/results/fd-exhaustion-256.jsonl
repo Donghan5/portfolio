@@ -1,0 +1,1 @@
+{"slow_requested": 300, "slow_connected": 300, "slow_connect_failed": 0, "hold_s": 20.0, "trickle_s": 0.0, "slow_closed_by_server": 0, "probes": 4, "probe_ok": 0, "probe_p50_ms": 5024.97, "probe_max_ms": 5025.18, "probe_outcomes": ["error:TimeoutError"]}

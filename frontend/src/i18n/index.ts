@@ -24,7 +24,7 @@ export function splitPath(pathname: string): { locale: Locale; rest: string } {
 }
 
 // ('fr', '/status') -> '/fr/status'; ('en', '/') -> '/'
-export function localePath(locale: Locale, rest: string): string {
+export function toLocalePath(locale: Locale, rest: string): string {
   const clean = rest === '/' ? '' : rest.replace(/\/$/, '');
   if (locale === defaultLocale) return clean || '/';
   return `/${locale}${clean}`;

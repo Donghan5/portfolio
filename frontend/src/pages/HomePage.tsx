@@ -4,6 +4,7 @@ import {
   notes,
   profile,
   projects,
+  spotlight,
   toolchain,
   type Layer,
   type Project,
@@ -16,6 +17,7 @@ import Container from '../components/Container';
 import SectionHeading from '../components/SectionHeading';
 import SectionRail from '../components/SectionRail';
 import SiteHeader from '../components/SiteHeader';
+import { findSectionIndex } from '../components/sections';
 
 const layerOrder: Layer[] = ['network', 'systems', 'services', 'platform'];
 const projectLayerOrder: Project['layer'][] = [
@@ -45,8 +47,16 @@ const languageColor: Record<string, string> = {
   Shell: '#89e051',
   Python: '#5a9fd4',
   TypeScript: '#4f8fd9',
-  Assembly: '#c9a26b',
 };
+
+const { links } = profile;
+const seeAlso = [links.github, links.linkedin, links.medium, links.email];
+const contactCards = [
+  { title: 'Email', link: links.email },
+  { title: 'LinkedIn', link: links.linkedin },
+  { title: 'GitHub', link: links.github },
+  { title: 'Medium', link: links.medium },
+];
 
 const panel = 'rounded-[10px] border border-line bg-surface';
 const chip =
@@ -71,8 +81,11 @@ function Hero() {
         <span className="font-semibold">Backend / Infrastructure / DevOps</span>
         <span className="text-muted">
           {' '}
-          · 42 Paris (RNCP 7) · {profile.headline[locale].join(' ')}
+          · {profile.headline[locale].join(' ')}
         </span>
+      </p>
+      <p className="m-0 mt-4 max-w-[68ch] text-[15px] leading-relaxed break-keep text-soft">
+        {profile.pitch[locale]}
       </p>
       <div className="mt-8 flex flex-wrap gap-3 font-mono text-sm">
         <a
@@ -82,16 +95,16 @@ function Hero() {
           ls ./projects
         </a>
         <a
-          href={profile.links.email.href}
+          href={links.email.href}
           className="inline-flex min-h-11 items-center rounded-md border border-line-strong px-4 no-underline"
         >
           {t.hero.contact}
         </a>
         <a
-          href={profile.links.github.href}
+          href={links.github.href}
           className="inline-flex min-h-11 items-center rounded-md border border-line-strong px-4 no-underline"
         >
-          github.com/Donghan5
+          {links.github.href.replace('https://', '')}
         </a>
       </div>
       <p className="mt-6 inline-flex items-baseline gap-2.5 rounded-full border border-accent/60 px-3.5 py-1.5 font-mono text-xs text-accent">
@@ -118,7 +131,6 @@ function ManSection({ name, children }: { name: string; children: ReactNode }) {
 
 function Man() {
   const { locale, t } = useLocale();
-  const { email, linkedin, github, medium } = profile.links;
   const rows = [
     { label: t.availability.role, value: availability.role[locale] },
     {
@@ -133,9 +145,9 @@ function Man() {
     <section id="man" aria-labelledby="man-h" className="scroll-mt-6 py-10">
       <SectionHeading
         id="man-h"
-        index={1}
+        index={findSectionIndex('man')}
         title="~/MAN DONGHAN"
-        label={t.sections.man}
+        label={t.sections.names.man}
         path="~/.local/share/man/man1/donghan.1"
       />
       <article className={`${panel} overflow-hidden`}>
@@ -183,7 +195,7 @@ function Man() {
           </ManSection>
           <ManSection name="SEE ALSO">
             <p className="m-0 font-mono text-sm">
-              {[github, linkedin, medium, email].map((l, i) => (
+              {seeAlso.map((l, i) => (
                 <span key={l.href}>
                   {i > 0 && <span className="text-muted">, </span>}
                   <a href={l.href}>
@@ -217,7 +229,7 @@ function Toolchain() {
     >
       <SectionHeading
         id="toolchain-h"
-        index={2}
+        index={findSectionIndex('toolchain')}
         title="~/TOOLCHAIN"
         path="~/.config/donghan/toolchain"
       />
@@ -275,14 +287,124 @@ function Toolchain() {
   );
 }
 
+function ProjectMeta({ project }: { project: Project }) {
+  return (
+    <span className="flex items-center gap-1.5 text-muted">
+      <span
+        aria-hidden="true"
+        className="inline-block size-2 rounded-full"
+        style={{ background: languageColor[project.language] ?? '#9ba39e' }}
+      />
+      {project.language}
+      <span aria-hidden="true">·</span>
+      {project.layer === 'machine learning'
+        ? 'ML'
+        : `${layerTag[project.layer]} ${project.layer}`}
+    </span>
+  );
+}
+
+function StatusStamp({ status }: { status: ProjectStatus }) {
+  const stamp = statusStamp[status];
+  return (
+    <span className={`rounded border px-2 py-0.5 ${stamp.className}`}>
+      {stamp.label}
+    </span>
+  );
+}
+
+function ProjectLinks({ project }: { project: Project }) {
+  const { t } = useLocale();
+  return (
+    <span className="flex gap-4">
+      {project.evidenceUrl && (
+        <a href={project.evidenceUrl} className="no-underline">
+          {t.projects.evidence}
+          <span className="sr-only"> · {project.title}</span>{' '}
+          <span aria-hidden="true">↗</span>
+        </a>
+      )}
+      <a href={project.repoUrl} className="no-underline">
+        {t.projects.code}
+        <span className="sr-only"> · {project.title}</span>{' '}
+        <span aria-hidden="true">↗</span>
+      </a>
+    </span>
+  );
+}
+
+function ProjectCard({ project }: { project: Project }) {
+  const { locale } = useLocale();
+  return (
+    <article className={`${panel} flex h-full flex-col gap-3 p-5`}>
+      <div className="flex items-center justify-between gap-3 font-mono text-[11px]">
+        <ProjectMeta project={project} />
+        <StatusStamp status={project.status} />
+      </div>
+      <h4 className="m-0 font-mono text-lg font-semibold">
+        <span aria-hidden="true" className="text-accent">
+          &gt;_{' '}
+        </span>
+        {project.title}
+      </h4>
+      <p className="m-0 flex-1 text-sm leading-relaxed text-muted">
+        {project.summary[locale]}
+      </p>
+      <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
+        {project.stack.map((s) => (
+          <li key={s} className={chip}>
+            {s}
+          </li>
+        ))}
+      </ul>
+      <div className="flex justify-end border-t border-line pt-3 font-mono text-[13px]">
+        <ProjectLinks project={project} />
+      </div>
+    </article>
+  );
+}
+
+function ProjectRow({ project }: { project: Project }) {
+  const { locale } = useLocale();
+  return (
+    <li className="grid gap-x-6 gap-y-1.5 border-b border-line px-5 py-4 last:border-0 md:grid-cols-[220px_minmax(0,1fr)_auto] md:items-baseline">
+      <div>
+        <h4 className="m-0 font-mono text-[15px] font-semibold">
+          <span aria-hidden="true" className="text-accent">
+            &gt;_{' '}
+          </span>
+          {project.title}
+        </h4>
+        <span className="mt-1 block font-mono text-[11px]">
+          <ProjectMeta project={project} />
+        </span>
+      </div>
+      <p className="m-0 text-sm leading-relaxed text-muted">
+        {project.summary[locale]}
+      </p>
+      <div className="flex items-center gap-3 font-mono text-[11px] md:justify-end">
+        <StatusStamp status={project.status} />
+        <span className="text-[13px]">
+          <ProjectLinks project={project} />
+        </span>
+      </div>
+    </li>
+  );
+}
+
 function Projects() {
-  const { locale, t } = useLocale();
-  const featured = projects
-    .filter((p) => p.featured)
+  const { t } = useLocale();
+  const featured = projects.filter((p) => p.featured);
+  const picked = spotlight
+    .map((slug) => featured.find((p) => p.slug === slug))
+    .filter((p) => p !== undefined);
+  const rest = featured
+    .filter((p) => !spotlight.includes(p.slug))
     .sort(
       (a, b) =>
         projectLayerOrder.indexOf(a.layer) - projectLayerOrder.indexOf(b.layer),
     );
+  const subhead = 'm-0 mb-3 font-mono text-xs font-normal text-muted';
 
   return (
     <section
@@ -292,82 +414,51 @@ function Projects() {
     >
       <SectionHeading
         id="projects-h"
-        index={3}
+        index={findSectionIndex('projects')}
         title="~/PROJECTS"
         path="~/projects/*"
       />
-      <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2 lg:grid-cols-3">
-        {featured.map((p) => {
-          const stamp = statusStamp[p.status];
-          return (
-            <li key={p.slug}>
-              <article className={`${panel} flex h-full flex-col gap-3 p-5`}>
-                <div className="flex items-center justify-between gap-3 font-mono text-[11px]">
-                  <span className="flex items-center gap-1.5 text-muted">
-                    <span
-                      aria-hidden="true"
-                      className="inline-block size-2 rounded-full"
-                      style={{
-                        background: languageColor[p.language] ?? '#9ba39e',
-                      }}
-                    />
-                    {p.language}
-                    <span aria-hidden="true">·</span>
-                    {p.layer === 'machine learning'
-                      ? 'ML'
-                      : `${layerTag[p.layer]} ${p.layer}`}
-                  </span>
-                  <span
-                    className={`rounded border px-2 py-0.5 ${stamp.className}`}
-                  >
-                    {stamp.label}
-                  </span>
-                </div>
-                <h3 className="m-0 font-mono text-lg font-semibold">
-                  <span aria-hidden="true" className="text-accent">
-                    &gt;_{' '}
-                  </span>
-                  {p.title}
-                </h3>
-                <p className="m-0 flex-1 text-sm leading-relaxed text-muted">
-                  {p.summary[locale]}
-                </p>
-                <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
-                  {p.stack.map((s) => (
-                    <li key={s} className={chip}>
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex justify-end border-t border-line pt-3 font-mono text-[13px]">
-                  <a href={p.repoUrl} className="no-underline">
-                    {t.projects.code}
-                    <span className="sr-only"> · {p.title}</span>{' '}
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </article>
-            </li>
-          );
-        })}
-      </ul>
+      {picked.length > 0 && (
+        <>
+          <h3 className={subhead}># {t.projects.spotlight}</h3>
+          <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2 lg:grid-cols-3">
+            {picked.map((p) => (
+              <li key={p.slug}>
+                <ProjectCard project={p} />
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {rest.length > 0 && (
+        <>
+          <h3 className={`${subhead} mt-8`}># {t.projects.more}</h3>
+          <ul className={`${panel} m-0 list-none p-0`}>
+            {rest.map((p) => (
+              <ProjectRow key={p.slug} project={p} />
+            ))}
+          </ul>
+        </>
+      )}
     </section>
   );
 }
 
 function Notes() {
   const { locale, t } = useLocale();
+  const published = notes.filter((n) => n.status === 'published');
+  if (published.length === 0) return null;
 
   return (
     <section id="notes" aria-labelledby="notes-h" className="scroll-mt-6 py-10">
       <SectionHeading
         id="notes-h"
-        index={4}
+        index={findSectionIndex('notes')}
         title="~/NOTES"
         path="~/notes/*.md"
       />
       <ul className={`${panel} m-0 list-none p-0`}>
-        {notes.map((n) => (
+        {published.map((n) => (
           <li
             key={n.title.en}
             className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-5 gap-y-1.5 border-b border-line px-5 py-4 last:border-0 md:grid-cols-[110px_minmax(0,1fr)_auto]"
@@ -381,20 +472,14 @@ function Notes() {
               </span>
               {n.url ? <a href={n.url}>{n.title[locale]}</a> : n.title[locale]}
             </p>
-            <span
-              className={`rounded px-2 py-0.5 font-mono text-[11px] ${
-                n.status === 'planned'
-                  ? 'border border-dashed border-line-strong text-muted'
-                  : 'border border-ok/50 text-ok'
-              }`}
-            >
-              {n.status === 'planned' ? t.notes.planned : t.notes.published}
+            <span className="rounded border border-ok/50 px-2 py-0.5 font-mono text-[11px] text-ok">
+              {t.notes.published}
             </span>
           </li>
         ))}
       </ul>
       <p className="mt-4 font-mono text-[13px]">
-        <a href={profile.links.medium.href} className="no-underline">
+        <a href={links.medium.href} className="no-underline">
           <span aria-hidden="true" className="text-muted">
             &gt;_{' '}
           </span>
@@ -419,7 +504,7 @@ function Career() {
     >
       <SectionHeading
         id="career-h"
-        index={5}
+        index={findSectionIndex('career')}
         title="~/CAREER"
         path="git log --career"
       />
@@ -449,13 +534,6 @@ function Career() {
 
 function Contact() {
   const { t } = useLocale();
-  const { email, linkedin, github, medium } = profile.links;
-  const cards = [
-    { title: 'Email', handle: profile.email, link: email },
-    { title: 'LinkedIn', handle: 'in/donghan-kim01', link: linkedin },
-    { title: 'GitHub', handle: 'Donghan5', link: github },
-    { title: 'Medium', handle: '@donghan.kim02', link: medium },
-  ];
 
   return (
     <section
@@ -465,7 +543,7 @@ function Contact() {
     >
       <SectionHeading
         id="contact-h"
-        index={6}
+        index={findSectionIndex('contact')}
         title="~/CONTACT"
         path="~/.local/share/donghan/contact"
       />
@@ -473,7 +551,7 @@ function Contact() {
         {t.footer.cta}
       </p>
       <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
-        {cards.map((c) => (
+        {contactCards.map((c) => (
           <li key={c.title}>
             <a
               href={c.link.href}
@@ -483,7 +561,7 @@ function Contact() {
                 {c.title}
               </span>
               <span className="mt-1 block text-sm break-all text-fg">
-                {c.handle}
+                {c.link.handle}
               </span>
               <span className="mt-3 block font-mono text-xs text-muted group-hover:text-accent">
                 ↗ {t.contact.open}
