@@ -1,60 +1,93 @@
 @import 'tailwindcss';
 
+/* index.html sets data-theme before first paint: the stored choice, else the system setting. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Design tokens: DESIGN.md §8.2–8.3. Components use these names, not colour literals. */
 @theme {
-  --breakpoint-md: 50rem; /* 800px: two-column grids collapse below this */
+  --breakpoint-md: 50rem; /* 800px: two-column rows collapse below this */
 
-  --color-bg: #0e1110;
-  --color-surface: #161a18;
-  --color-line: #2a302d;
-  --color-line-strong: #3a423e;
-  --color-fg: #e8ebe7;
-  --color-muted: #9ba39e;
-  --color-soft: #c4cbc6;
-  --color-accent: #f2a541;
-  --color-ok: #4cc38a;
+  --color-*: initial;
+  --color-background: #f7f7f2;
+  --color-text: #202020;
+  --color-text-muted: #626262;
+  --color-border: #d8d8d2;
+  --color-accent: #243b53;
+  --color-on-accent: #fff; /* text on an accent background */
 
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  /* Hangul has no IBM Plex glyphs and falls through to Pretendard. */
+  --font-sans:
+    'IBM Plex Sans', 'Pretendard Variable', Pretendard, -apple-system,
+    BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR',
+    'Malgun Gothic', sans-serif;
+  --font-mono:
+    'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 @layer base {
   html {
+    color-scheme: light;
+    background: var(--color-background);
+  }
+
+  /* Same semantic roles, dark palette; every text pair keeps WCAG AA contrast. */
+  html[data-theme='dark'] {
     color-scheme: dark;
-    background: var(--color-bg);
+    --color-background: #161816;
+    --color-text: #e8e8e2;
+    --color-text-muted: #a3a39c;
+    --color-border: #393b37;
+    --color-accent: #9db8d9;
+    --color-on-accent: #161816;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
-    background: var(--color-bg);
-    color: var(--color-fg);
+    background: var(--color-background);
+    color: var(--color-text);
     font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
 
+  :lang(ko) {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
   a {
-    color: var(--color-fg);
+    color: var(--color-accent);
+    text-decoration-thickness: 1px;
     text-underline-offset: 3px;
   }
 
   a:hover {
-    color: var(--color-accent);
+    text-decoration-thickness: 2px;
   }
 
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 2px;
   }
 
   ::selection {
     background: var(--color-accent);
-    color: var(--color-bg);
+    color: var(--color-on-accent);
   }
 
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
+    }
+
+    a {
+      transition:
+        color 150ms ease,
+        background-color 150ms ease,
+        text-decoration-thickness 150ms ease;
     }
   }
 }

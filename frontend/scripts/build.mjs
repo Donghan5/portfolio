@@ -31,8 +31,8 @@ const {
   locales,
   defaultLocale,
   projects,
-  spotlight,
-  toolchain,
+  selected,
+  skills,
 } = await import(pathToFileURL(join(ssrOut, 'entry-server.js')).href);
 const slugs = new Set(projects.map((p) => p.slug));
 const featured = new Set(projects.filter((p) => p.featured).map((p) => p.slug));
@@ -44,31 +44,36 @@ const contentErrors = [
     (slug) =>
       `projects.ts defines slug "${slug}" more than once: give each project a unique slug.`,
   ),
-  ...findDuplicates(spotlight).map(
+  ...findDuplicates(selected).map(
     (slug) =>
-      `spotlight lists "${slug}" more than once: list each project once.`,
+      `selected lists "${slug}" more than once: list each project once.`,
   ),
-  ...toolchain.flatMap((group) =>
-    group.tools.flatMap((tool) =>
-      tool.evidence
+  ...(selected.length < 4 || selected.length > 6
+    ? [
+        `selected lists ${selected.length} projects: DESIGN.md §5.1 asks for 4 to 6.`,
+      ]
+    : []),
+  ...skills.flatMap((group) =>
+    group.skills.flatMap((skill) =>
+      skill.evidence
         .filter((slug) => !slugs.has(slug))
         .map(
           (slug) =>
-            `toolchain "${tool.name}" cites unknown project "${slug}": use a slug defined in projects.ts.`,
+            `skill "${skill.name}" cites unknown project "${slug}": use a slug defined in projects.ts.`,
         ),
     ),
   ),
-  ...spotlight
+  ...selected
     .filter((slug) => !featured.has(slug))
     .map(
       (slug) =>
-        `spotlight lists "${slug}", which is not a featured project: set featured: true in projects.ts or remove it from spotlight.`,
+        `selected lists "${slug}", which is not a featured project: set featured: true in projects.ts or remove it from selected.`,
     ),
   ...projects
-    .filter((p) => p.layer === 'machine learning' && spotlight.includes(p.slug))
+    .filter((p) => p.layer === 'machine learning' && selected.includes(p.slug))
     .map(
       (p) =>
-        `spotlight lists ML project "${p.slug}": docs/tasks/00-decisions.md keeps ML projects in 'more projects'. Remove it from spotlight.`,
+        `selected lists ML project "${p.slug}": docs/tasks/00-decisions.md keeps ML projects out of the main list. Remove it from selected.`,
     ),
 ];
 if (contentErrors.length > 0) {

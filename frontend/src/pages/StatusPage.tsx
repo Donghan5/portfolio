@@ -1,6 +1,8 @@
+import type { ReactNode } from 'react';
 import { profile } from '../content';
 import { useLocale } from '../i18n/context';
 import Container from '../components/Container';
+import SiteFooter from '../components/SiteFooter';
 import SiteHeader from '../components/SiteHeader';
 
 const build = __BUILD_INFO__;
@@ -12,356 +14,158 @@ const buildDocUrl = (path: string) => `${repo}/blob/main/${path}`;
 // Fixed format, not Intl: the prerender (Node) and the browser must print the same text.
 const builtAt = build.builtAt.slice(0, 16).replace('T', ' ');
 
-const card = 'rounded-[10px] border border-line bg-surface px-6 py-5';
-const h2 = 'm-0 text-lg font-semibold';
-const th =
-  'px-5 py-3 text-left font-mono text-[11px] font-normal tracking-[0.04em] text-muted uppercase';
-const td = 'px-5 py-4 align-middle';
-const dash = <span className="text-muted">—</span>;
+const h2 = 'm-0 mb-4 text-[clamp(1.25rem,1.1rem+0.5vw,1.5rem)] font-semibold';
+const section = 'border-t border-border py-10';
 
-function Dot({ tone }: { tone: 'ok' | 'muted' }) {
+interface StatusSectionProps {
+  id: string;
+  title: string;
+  children: ReactNode;
+}
+
+function StatusSection({ id, title, children }: StatusSectionProps) {
   return (
-    <span
-      aria-hidden="true"
-      className={`inline-block size-2 shrink-0 rounded-full ${tone === 'ok' ? 'bg-ok' : 'bg-line-strong'}`}
-    />
+    <section aria-labelledby={id} className={section}>
+      <h2 id={id} className={h2}>
+        {title}
+      </h2>
+      {children}
+    </section>
   );
 }
 
-function Planned() {
-  const { t } = useLocale();
-  return (
-    <span className="rounded border border-dashed border-line-strong px-2 py-0.5 font-mono text-[11px] text-muted">
-      {t.status.planned}
-    </span>
-  );
-}
-
-function Components() {
+function Deployment() {
   const s = useLocale().t.status;
-
+  const commit = build.sha ? (
+    <>
+      <a href={`${repo}/commit/${build.sha}`} className="font-mono">
+        {build.sha}
+      </a>
+      {build.message && (
+        <span className="mt-1 block text-text-muted">
+          {build.message.split('\n')[0]}
+        </span>
+      )}
+    </>
+  ) : (
+    s.localBuild
+  );
   const rows = [
+    ...(build.sha ? [{ label: s.platform, value: s.platformValue }] : []),
+    { label: s.commit, value: commit },
+    ...(build.ref
+      ? [
+          {
+            label: s.branch,
+            value: <span className="font-mono">{build.ref}</span>,
+          },
+        ]
+      : []),
     {
-      name: s.rows.website,
-      detail: s.rows.websiteDetail,
-      status: (
-        <span className="flex items-center gap-2 text-ok">
-          <Dot tone="ok" />
-          {s.operational}
-        </span>
+      label: s.builtAt,
+      value: (
+        <time dateTime={build.builtAt} className="font-mono">
+          {builtAt} UTC
+        </time>
       ),
-      latency: <Planned />,
-      uptime: <Planned />,
-    },
-    {
-      name: s.rows.domain,
-      detail: s.rows.domainDetail,
-      status: (
-        <span className="flex items-center gap-2 text-muted">
-          <Dot tone="muted" />
-          {s.notMonitored}
-        </span>
-      ),
-      latency: dash,
-      uptime: <Planned />,
-    },
-    {
-      name: s.rows.ci,
-      detail: s.rows.ciDetail,
-      status: (
-        <a href={ciWorkflow}>
-          {s.ciLink} <span aria-hidden="true">→</span>
-        </a>
-      ),
-      latency: dash,
-      uptime: dash,
-    },
-    {
-      name: s.rows.cd,
-      detail: s.rows.cdDetail,
-      status: (
-        <a href={cdWorkflow}>
-          {s.ciLink} <span aria-hidden="true">→</span>
-        </a>
-      ),
-      latency: dash,
-      uptime: dash,
-    },
-    {
-      name: s.rows.probe,
-      detail: s.rows.probeDetail,
-      status: <Planned />,
-      latency: dash,
-      uptime: dash,
     },
   ];
 
   return (
-    <section aria-labelledby="components-h" className="py-6">
-      <h2 id="components-h" className={`mb-4 ${h2}`}>
-        {s.components}
-      </h2>
-      <div className="hidden overflow-x-auto rounded-[10px] border border-line bg-surface md:block">
-        <table className="w-full min-w-[620px] border-collapse text-sm">
-          <thead>
-            <tr className="border-b border-line">
-              <th scope="col" className={`${th} w-[40%]`}>
-                {s.columns.component}
-              </th>
-              <th scope="col" className={th}>
-                {s.columns.status}
-              </th>
-              <th scope="col" className={th}>
-                {s.columns.latency}
-              </th>
-              <th scope="col" className={th}>
-                {s.columns.uptime}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.name} className="border-b border-line last:border-0">
-                <th scope="row" className={`${td} text-left font-normal`}>
-                  <span className="block text-[15px] font-medium">
-                    {r.name}
-                  </span>
-                  <span className="mt-0.5 block font-mono text-xs text-muted">
-                    {r.detail}
-                  </span>
-                </th>
-                <td className={td}>{r.status}</td>
-                <td className={td}>{r.latency}</td>
-                <td className={td}>{r.uptime}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <ul className="m-0 list-none rounded-[10px] border border-line bg-surface p-0 md:hidden">
+    <StatusSection id="deployment-h" title={s.deployment}>
+      <dl className="m-0 grid gap-x-8 gap-y-2 text-[15px] sm:grid-cols-[9rem_minmax(0,1fr)]">
         {rows.map((r) => (
-          <li
-            key={r.name}
-            className="border-b border-line px-5 py-4 last:border-0"
-          >
-            <p className="m-0 text-[15px] font-medium">{r.name}</p>
-            <p className="m-0 mt-0.5 font-mono text-xs text-muted">
-              {r.detail}
-            </p>
-            <dl className="m-0 mt-3 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 text-sm">
-              {[
-                [s.columns.status, r.status],
-                [s.columns.latency, r.latency],
-                [s.columns.uptime, r.uptime],
-              ].map(([label, value], i) => (
-                <div key={i} className="contents">
-                  <dt className="font-mono text-[11px] tracking-[0.04em] text-muted uppercase">
-                    {label}
-                  </dt>
-                  <dd className="m-0">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-function History() {
-  const { t } = useLocale();
-  const s = t.status;
-
-  return (
-    <section aria-labelledby="history-h" className="py-6">
-      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
-        <h2 id="history-h" className={h2}>
-          {s.history}
-        </h2>
-        <p className="m-0 text-[13px] text-muted">{s.noData}</p>
-      </div>
-      <div
-        role="img"
-        aria-label={s.historyLabel}
-        className="flex h-9 gap-[2px] sm:gap-[3px]"
-      >
-        {Array.from({ length: 60 }, (_, i) => (
-          <div key={i} className="flex-1 rounded-sm bg-line" />
-        ))}
-      </div>
-      <div className="mt-1.5 flex justify-between font-mono text-[11px] text-muted">
-        <span>{s.daysAgo}</span>
-        <span>{s.today}</span>
-      </div>
-    </section>
-  );
-}
-
-function Deploy() {
-  const { t } = useLocale();
-  const s = t.status;
-
-  return (
-    <section className="grid grid-cols-1 gap-4 py-6 md:grid-cols-2">
-      <div className={card}>
-        <h2 className="m-0 mb-3.5 text-base font-semibold">{s.lastDeploy}</h2>
-        {build.sha ? (
-          <>
-            <p className="m-0 font-mono text-[13px]">
-              <a href={`${repo}/commit/${build.sha}`}>{build.sha}</a>
-              {build.ref && ` · ${build.ref}`}
-            </p>
-            {build.message && (
-              <p className="m-0 mt-1.5 text-sm break-words text-muted">
-                {build.message.split('\n')[0]}
-              </p>
-            )}
-          </>
-        ) : (
-          <p className="m-0 font-mono text-[13px]">
-            local
-            <span className="ml-2 font-sans text-sm text-muted">
-              {s.localBuild}
-            </span>
-          </p>
-        )}
-        <p className="m-0 mt-3.5 font-mono text-xs text-muted">
-          {build.sha ? 'Vercel · ' : ''}
-          {s.builtAt} <time dateTime={build.builtAt}>{builtAt} UTC</time>
-        </p>
-      </div>
-      <div className={card}>
-        <h2 className="m-0 mb-3.5 text-base font-semibold">{s.ciTitle}</h2>
-        <ul className="m-0 flex list-none flex-col items-start gap-2 p-0">
-          {[
-            { href: ciWorkflow, alt: s.ciBadgeAlt },
-            { href: cdWorkflow, alt: s.cdBadgeAlt },
-          ].map((b) => (
-            <li key={b.href}>
-              <a href={b.href} className="inline-flex">
-                <img
-                  src={`${b.href}/badge.svg?branch=main`}
-                  alt={b.alt}
-                  height={20}
-                  className="h-5"
-                />
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p className="m-0 mt-3.5 font-mono text-xs text-muted">{s.pipeline}</p>
-        <p className="m-0 mt-1.5 font-mono text-xs">
-          <a href={`${repo}/actions`} className="text-muted">
-            {s.ciLink} <span aria-hidden="true">→</span>
-          </a>
-        </p>
-      </div>
-    </section>
-  );
-}
-
-function Checks() {
-  const { t } = useLocale();
-  const s = t.status;
-  const items = [
-    { value: s.planned, label: s.tls, planned: true },
-    { value: s.planned, label: s.probeFrequency, planned: true },
-    { value: s.staticValue, label: s.staticDetail, planned: false },
-  ];
-
-  return (
-    <section aria-labelledby="checks-h" className="py-6">
-      <h2 id="checks-h" className={`mb-4 ${h2}`}>
-        {s.checks}
-      </h2>
-      <dl className="m-0 grid grid-cols-1 gap-4 md:grid-cols-3">
-        {items.map((item) => (
-          <div
-            key={item.label}
-            className="flex flex-col-reverse border-t-2 border-fg px-5 py-[18px]"
-          >
-            <dt className="mt-1 text-[13px] text-muted">{item.label}</dt>
-            <dd
-              className={`m-0 text-[22px] font-semibold ${item.planned ? 'text-muted' : ''}`}
-            >
-              {item.value}
-            </dd>
+          <div key={r.label} className="contents">
+            <dt className="text-text-muted">{r.label}</dt>
+            <dd className="m-0 mb-2 break-words sm:mb-0">{r.value}</dd>
           </div>
         ))}
       </dl>
-    </section>
+    </StatusSection>
   );
 }
 
-function HowItRuns() {
-  const { t } = useLocale();
-  const s = t.status;
-  const links = [
-    { label: s.architecture, href: buildDocUrl('ARCHITECTURE.md') },
-    { label: s.runbookDown, href: buildDocUrl('docs/runbooks/site-down.md') },
-    {
-      label: s.runbookRollback,
-      href: buildDocUrl('docs/runbooks/rollback.md'),
-    },
-    {
-      label: s.runbookDomain,
-      href: buildDocUrl('docs/runbooks/domain-tls.md'),
-    },
+function Pipeline() {
+  const s = useLocale().t.status;
+  const badges = [
+    { href: ciWorkflow, alt: s.ciBadgeAlt },
+    { href: cdWorkflow, alt: s.cdBadgeAlt },
   ];
 
   return (
-    <section aria-labelledby="runs-h" className="py-6">
-      <h2 id="runs-h" className={`mb-4 ${h2}`}>
-        {s.howItRuns}
-      </h2>
-      <ul className="m-0 flex list-none flex-wrap gap-2.5 p-0 text-sm">
-        {links.map((l) => (
-          <li key={l.href}>
-            <a
-              href={l.href}
-              className="inline-flex min-h-11 items-center rounded-lg border border-line-strong px-4 no-underline"
-            >
-              {l.label} <span aria-hidden="true">&nbsp;→</span>
+    <StatusSection id="pipeline-h" title={s.pipelineTitle}>
+      <p className="m-0">{s.pipeline}</p>
+      <h3 className="m-0 mt-6 mb-3 text-[15px] font-semibold">{s.badges}</h3>
+      {/* GitHub renders each badge from the latest run; if one fails to load, its alt text shows. */}
+      <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
+        {badges.map((b) => (
+          <li key={b.href}>
+            <a href={b.href} className="inline-flex">
+              <img
+                src={`${b.href}/badge.svg?branch=main`}
+                alt={b.alt}
+                height={20}
+                className="h-5"
+              />
             </a>
           </li>
         ))}
       </ul>
-    </section>
+      <p className="m-0 mt-4 text-[15px]">
+        <a href={`${repo}/actions`}>
+          {s.allRuns}
+          <span aria-hidden="true"> ↗</span>
+        </a>
+      </p>
+    </StatusSection>
+  );
+}
+
+function Documentation() {
+  const s = useLocale().t.status;
+  const docs = [
+    { label: s.architecture, path: 'ARCHITECTURE.md' },
+    { label: s.runbookPipeline, path: 'docs/runbooks/deploy-pipeline.md' },
+    { label: s.cdRecord, path: 'docs/runbooks/cd-status.md' },
+    { label: s.runbookDown, path: 'docs/runbooks/site-down.md' },
+    { label: s.runbookRollback, path: 'docs/runbooks/rollback.md' },
+    { label: s.runbookDomain, path: 'docs/runbooks/domain-tls.md' },
+  ];
+
+  return (
+    <StatusSection id="docs-h" title={s.docs}>
+      <ul className="m-0 list-none space-y-2 p-0 text-[15px]">
+        {docs.map((d) => (
+          <li key={d.path}>
+            <a href={buildDocUrl(d.path)}>
+              {d.label}
+              <span aria-hidden="true"> ↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </StatusSection>
   );
 }
 
 export default function StatusPage() {
-  const { t } = useLocale();
-  const s = t.status;
+  const s = useLocale().t.status;
 
   return (
     <Container>
       <SiteHeader onHome={false} />
-      <main id="main" className="pb-20">
-        <section className="pt-14 pb-8">
-          <h1 className="m-0 text-[40px] font-semibold tracking-[-0.02em]">
+      <main id="main" className="max-w-[45rem]">
+        <section className="pt-10 pb-10 md:pt-16">
+          <h1 className="m-0 text-[clamp(2rem,1.6rem+1.6vw,2.75rem)] leading-tight font-semibold">
             {s.title}
           </h1>
-          <p className="m-0 mt-2 font-mono text-xs text-muted">
-            {s.liveMetrics}
-          </p>
-          <div className="mt-7 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-ok/40 bg-ok/10 px-6 py-5">
-            <p className="m-0 flex items-center gap-2.5 text-[17px] font-semibold text-ok">
-              <Dot tone="ok" />
-              {s.banner}
-            </p>
-            <p className="m-0 font-mono text-xs text-soft">
-              {s.builtAt} <time dateTime={build.builtAt}>{builtAt} UTC</time>
-            </p>
-          </div>
+          <p className="m-0 mt-4 text-text-muted">{s.intro}</p>
         </section>
-        <Components />
-        <History />
-        <Deploy />
-        <Checks />
-        <HowItRuns />
+        <Deployment />
+        <Pipeline />
+        <Documentation />
       </main>
+      <SiteFooter onStatus />
     </Container>
   );
 }

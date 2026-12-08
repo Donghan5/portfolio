@@ -3,63 +3,48 @@ import { profile } from '../content';
 import { toLocalePath } from '../i18n';
 import { useLocale } from '../i18n/context';
 import LanguageToggle from './LanguageToggle';
-import { homeSections } from './sections';
+import ThemeToggle from './ThemeToggle';
+import { navSections } from './sections';
 
-const build = __BUILD_INFO__;
+const navLink =
+  'inline-flex min-h-8 items-center text-text-muted no-underline hover:text-text';
 
 export default function SiteHeader({ onHome }: { onHome: boolean }) {
   const { locale, t } = useLocale();
   const home = toLocalePath(locale, '/');
-  const navLink = 'text-muted no-underline whitespace-nowrap';
 
   return (
-    <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-b border-line py-5 font-mono text-[13px]">
-      <div className="flex flex-wrap items-center gap-3">
-        <Link to={home} className="font-semibold no-underline">
-          <span aria-hidden="true" className="text-accent">
-            ❯{' '}
-          </span>
-          donghank<span className="text-muted">:~$</span>
-        </Link>
-        {build.sha ? (
-          <a
-            href={`${profile.siteRepoUrl}/commit/${build.sha}`}
-            className="rounded border border-line px-2 py-0.5 text-[11px] text-muted no-underline"
-          >
-            build <span className="text-ok">{build.sha}</span>
-          </a>
-        ) : (
-          <span className="rounded border border-line px-2 py-0.5 text-[11px] text-muted">
-            build <span className="text-soft">local</span>
-          </span>
-        )}
-      </div>
-      <nav
-        aria-label={t.nav.label}
-        className="flex flex-wrap items-center gap-x-5 gap-y-3"
+    <header className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-6">
+      <Link
+        to={home}
+        aria-current={onHome ? 'page' : undefined}
+        className="inline-flex min-h-8 items-center font-semibold text-text no-underline"
       >
-        {homeSections.map((s) =>
-          onHome ? (
-            <a key={s.id} href={`#${s.id}`} className={navLink}>
-              <span aria-hidden="true">&gt;_ </span>
-              {s.label}
-            </a>
-          ) : (
-            <Link key={s.id} to={`${home}#${s.id}`} className={navLink}>
-              <span aria-hidden="true">&gt;_ </span>
-              {s.label}
-            </Link>
-          ),
-        )}
-        <Link
-          to={toLocalePath(locale, '/status')}
-          aria-current={onHome ? undefined : 'page'}
-          className={`${navLink} aria-[current=page]:text-accent`}
-        >
-          /status
-        </Link>
-        <LanguageToggle />
-      </nav>
+        {profile.name}
+      </Link>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px]">
+        <nav aria-label={t.nav.label}>
+          <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-1 p-0">
+            {navSections.map((id) => (
+              <li key={id}>
+                {onHome ? (
+                  <a href={`#${id}`} className={navLink}>
+                    {t.nav[id]}
+                  </a>
+                ) : (
+                  <Link to={`${home}#${id}`} className={navLink}>
+                    {t.nav[id]}
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="flex items-center gap-3">
+          <LanguageToggle />
+          <ThemeToggle />
+        </div>
+      </div>
     </header>
   );
 }

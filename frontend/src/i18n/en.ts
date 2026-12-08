@@ -1,8 +1,7 @@
-// UI strings. Command labels (`$ ls projects/`), nav path names, and
-// project status stamps (`done`, `in progress`) are not translated.
+// UI strings. Proper nouns and technical terms (GitHub, CI/CD, smoke test) stay in English.
 export const en = {
   meta: {
-    homeTitle: 'Donghan Kim — Backend / Infrastructure / DevOps intern',
+    homeTitle: 'Donghan Kim — Software Engineer, Systems & Infrastructure',
     statusTitle: 'Status — donghank.website',
     description:
       'Donghan Kim, 42 Paris student, seeking a backend, infrastructure, or DevOps internship in Paris or Seoul from July 2027, 6 months or longer.',
@@ -12,64 +11,36 @@ export const en = {
     label: 'Main',
     language: 'Language',
     languageNames: { en: 'English', fr: 'Français', ko: '한국어' },
-  },
-  sections: {
-    rail: 'Sections',
-    names: {
-      top: 'Top',
-      man: 'Introduction',
-      toolchain: 'Toolchain',
-      projects: 'Projects',
-      notes: 'Notes',
-      career: 'Career',
-      contact: 'Contact',
+    theme: {
+      toDark: 'Switch to dark mode',
+      toLight: 'Switch to light mode',
     },
-  },
-  man: {
-    header: 'Systems Engineering Reference',
-    name: 'student at 42 Paris, from packets to platforms',
-  },
-  toolchain: {
-    intro:
-      'Grouped by stack layer. Each tool links to the projects that use it.',
-    evidence: 'evidence',
-    layers: {
-      network: {
-        title: 'Network',
-        blurb: 'Packets, routing, and the protocols between machines.',
-      },
-      systems: {
-        title: 'Systems',
-        blurb: 'Memory, processes, and the C underneath.',
-      },
-      services: {
-        title: 'Services',
-        blurb: 'Servers and APIs that answer requests.',
-      },
-      platform: {
-        title: 'Platform',
-        blurb: 'Clusters, provisioning, and delivery.',
-      },
-    },
-  },
-  contact: {
-    open: 'Open',
+    projects: 'Projects',
+    about: 'About',
+    contact: 'Contact',
   },
   hero: {
-    contact: 'Get in touch',
+    viewProjects: 'View projects',
   },
   projects: {
-    code: 'repo',
-    evidence: 'verification',
-    spotlight: 'spotlight',
-    more: 'more projects',
+    title: 'Selected projects',
+    more: 'Other projects',
+    source: 'Source',
+    verification: 'Verification',
+    inProgress: 'In progress',
   },
-  notes: {
-    all: 'All notes on Medium',
-    published: 'read',
+  skills: {
+    title: 'Technical skills',
+    groups: {
+      systems: 'Systems',
+      networking: 'Networking',
+      infrastructure: 'Infrastructure',
+      development: 'Development',
+    },
   },
-  career: {
-    now: 'Looking for a backend / infra / DevOps internship',
+  about: {
+    title: 'About',
+    background: 'Background',
   },
   availability: {
     role: 'Looking for',
@@ -77,61 +48,52 @@ export const en = {
     where: 'Where',
     languages: 'Languages',
   },
+  notes: {
+    title: 'Writing',
+    all: 'All notes on Medium',
+  },
+  contact: {
+    title: 'Contact',
+    lead: 'Hiring an intern? Email is the fastest way to reach me.',
+    labels: {
+      email: 'Email',
+      linkedin: 'LinkedIn',
+      github: 'GitHub',
+      medium: 'Medium',
+    },
+  },
+  footer: {
+    status: 'Status',
+    source: 'Site source',
+  },
   notFound: {
     title: 'Page not found',
     body: 'There is nothing at this address. It may have moved, or the link has a typo.',
     home: 'Go to the home page',
-    status: 'System status',
-  },
-  footer: {
-    cta: 'Hiring an intern? Let’s talk.',
+    status: 'Site status',
   },
   status: {
-    liveMetrics: 'Live metrics: planned',
-    title: 'System status',
-    banner: 'Website operational',
-    builtAt: 'built',
-    components: 'Components',
-    columns: {
-      component: 'Component',
-      status: 'Status',
-      latency: 'Latency p50',
-      uptime: 'Uptime 30d',
-    },
-    rows: {
-      website: 'Website',
-      websiteDetail: 'vercel · static build',
-      domain: 'Domain & TLS',
-      domainDetail: 'donghank.website · https',
-      ci: 'CI pipeline',
-      ciDetail: 'github actions',
-      cd: 'CD pipeline',
-      cdDetail: 'github actions → vercel',
-      probe: 'Uptime probe',
-      probeDetail: 'scheduled check',
-    },
-    operational: 'Operational',
-    notMonitored: 'Not monitored',
-    planned: 'planned',
-    history: 'Website · last 60 days',
-    noData: 'No data yet',
-    historyLabel: 'Daily uptime bars, no data collected yet',
-    daysAgo: '60 days ago',
-    today: 'today',
-    lastDeploy: 'Last deploy',
-    localBuild: 'local build, not deployed',
-    ciTitle: 'CI / CD on main',
+    title: 'Status',
+    intro:
+      'How this site is built and deployed. No uptime or latency monitoring is set up yet, so this page shows build metadata and links to the pipeline, not live measurements.',
+    deployment: 'Deployment',
+    platform: 'Platform',
+    platformValue: 'Vercel · static build, no server, database, or secrets',
+    commit: 'Commit',
+    branch: 'Branch',
+    builtAt: 'Built',
+    localBuild: 'Local build, not deployed',
+    pipelineTitle: 'CI/CD',
+    pipeline:
+      'A push to main runs CI. Once CI passes, the CD workflow deploys to Vercel, promotes the deployment, runs a smoke test against the live domain, and rolls back automatically if that test fails.',
+    badges: 'Latest workflow runs on main',
     ciBadgeAlt: 'GitHub Actions CI status for main',
     cdBadgeAlt: 'GitHub Actions CD status for main',
-    pipeline: 'push → CI → vercel deploy → smoke test → rollback on failure',
-    ciLink: 'GitHub Actions',
-    checks: 'Checks',
-    tls: 'TLS certificate expires',
-    probeFrequency: 'uptime probe frequency',
-    staticValue: 'Static',
-    staticDetail: 'no server, no database, no secrets at runtime',
-    howItRuns: 'How it runs',
+    allRuns: 'All runs on GitHub Actions',
+    docs: 'Documentation',
     architecture: 'Architecture',
+    runbookPipeline: 'Runbook: deploy pipeline',
+    cdRecord: 'CD verification record',
     runbookDown: 'Runbook: site is down',
     runbookRollback: 'Runbook: roll back a deploy',
     runbookDomain: 'Runbook: domain & TLS renewal',
