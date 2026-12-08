@@ -7,25 +7,35 @@ export const profile: Profile = {
   name: 'Donghan Kim',
   siteUrl: 'https://www.donghank.website',
   siteRepoUrl: 'https://github.com/Donghan5/portfolio',
+  role: {
+    en: 'Software Engineer — Systems & Infrastructure',
+    fr: 'Ingénieur logiciel — Systèmes et infrastructure',
+    ko: '소프트웨어 엔지니어 — 시스템 & 인프라',
+  },
+  statement: {
+    en: 'I build software with a focus on systems programming, networking, and infrastructure.',
+    fr: 'Je conçois des logiciels en me concentrant sur la programmation système, le réseau et l’infrastructure.',
+    ko: '시스템 프로그래밍, 네트워크, 인프라를 중심으로 소프트웨어를 만듭니다.',
+  },
+  education: {
+    en: '42 Paris · RNCP Level 7 Track',
+    fr: '42 Paris · Parcours RNCP niveau 7',
+    ko: '42 Paris · RNCP Level 7 과정',
+  },
+  heroStack: {
+    en: ['C', 'Linux', 'Networking', 'Docker', 'Kubernetes'],
+    fr: ['C', 'Linux', 'Réseau', 'Docker', 'Kubernetes'],
+    ko: ['C', 'Linux', '네트워크', 'Docker', 'Kubernetes'],
+  },
   seeking: {
-    en: 'Seeking an internship · Backend / Infrastructure / DevOps · from July 2027, 6+ months',
-    fr: 'Recherche un stage · Backend / Infrastructure / DevOps · à partir de juillet 2027, 6 mois ou plus',
-    ko: '인턴십 구직 중 · Backend / Infrastructure / DevOps · 2027년 7월부터, 6개월 이상',
-  },
-  headline: {
-    en: ['Student at 42 Paris (RNCP 7),', 'from packets to platforms.'],
-    fr: ['Étudiant à 42 Paris (RNCP 7),', 'des paquets aux plateformes.'],
-    ko: ['42 Paris(RNCP 7) 재학생,', '패킷에서 플랫폼까지.'],
-  },
-  pitch: {
-    en: 'I want to work on backend services and the infrastructure under them. My evidence is systems and network code I wrote from scratch: an HTTP server on epoll, a memory allocator on mmap, a BGP EVPN lab (in progress), and the CI-gated pipeline that deploys this site.',
-    fr: 'Je veux travailler sur des services backend et l’infrastructure qui les porte. Mes preuves : du code système et réseau écrit de zéro, avec un serveur HTTP sur epoll, un allocateur mémoire sur mmap, un labo BGP EVPN (en cours) et le pipeline, conditionné par la CI, qui déploie ce site.',
-    ko: '백엔드 서비스와 그 아래 인프라를 다루는 일을 하고 싶습니다. 근거는 처음부터 직접 작성한 시스템·네트워크 코드입니다. epoll 기반 HTTP 서버, mmap 기반 메모리 할당기, BGP EVPN 실습망(진행 중), 그리고 CI를 통과한 커밋만 이 사이트에 배포하는 파이프라인입니다.',
+    en: 'Seeking a backend, infrastructure, or DevOps internship from July 2027, for 6 months or longer, in Paris or Seoul.',
+    fr: 'Je recherche un stage backend, infrastructure ou DevOps à partir de juillet 2027, de 6 mois ou plus, à Paris ou à Séoul.',
+    ko: '2027년 7월부터 6개월 이상, 파리 또는 서울에서 backend, infrastructure, DevOps 인턴십을 찾고 있습니다.',
   },
   intro: {
-    en: 'I’m Donghan, a 42 Paris student (RNCP 7) looking for an internship of 6 months or longer, starting July 2027, in Paris or Seoul. I learn by building each layer myself: routing, memory, servers, and the clusters they run on.',
-    fr: 'Je suis Donghan, étudiant à 42 Paris (RNCP 7), à la recherche d’un stage de 6 mois ou plus à partir de juillet 2027, à Paris ou à Séoul. J’apprends en construisant chaque couche moi-même : le routage, la mémoire, les serveurs et les clusters sur lesquels ils tournent.',
-    ko: '42 Paris(RNCP 7)에서 공부하는 김동한입니다. 2027년 7월부터 파리 또는 서울에서 6개월 이상 인턴십을 찾고 있습니다. 라우팅, 메모리, 서버, 그리고 그 서버가 돌아가는 클러스터까지 각 계층을 직접 만들며 배웁니다.',
+    en: 'I study at 42 Paris on the RNCP Level 7 track, a project-based program where most of my work has been in systems and networking: a memory allocator, an HTTP server, a data center network lab, and Kubernetes deployments. I want to start on a backend or infrastructure team, working on the services and platforms other engineers rely on. Alongside that, I am developing machine learning skills through smaller projects.',
+    fr: 'J’étudie à 42 Paris dans le parcours RNCP niveau 7, un cursus fondé sur des projets où j’ai surtout travaillé sur les systèmes et le réseau : un allocateur mémoire, un serveur HTTP, un labo de réseau de centre de données et des déploiements Kubernetes. Je souhaite commencer dans une équipe backend ou infrastructure, sur les services et les plateformes dont dépendent les autres ingénieurs. En parallèle, je développe des compétences en machine learning à travers des projets plus modestes.',
+    ko: '42 Paris의 RNCP Level 7 과정에서 프로젝트 중심으로 공부하며 주로 시스템과 네트워크를 다뤘습니다. 메모리 할당기, HTTP 서버, 데이터센터 네트워크 실습망, Kubernetes 배포가 그 예입니다. 다른 엔지니어가 기대는 서비스와 플랫폼을 만드는 백엔드·인프라 팀에서 일을 시작하고 싶습니다. 머신러닝은 작은 프로젝트를 통해 따로 익히고 있습니다.',
   },
   links: {
     email: { label: 'email', handle: email, href: `mailto:${email}` },

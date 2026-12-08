@@ -3,7 +3,7 @@ import type { Dictionary } from './en';
 
 export const fr: Dictionary = {
   meta: {
-    homeTitle: 'Donghan Kim — Stagiaire Backend / Infrastructure / DevOps',
+    homeTitle: 'Donghan Kim — Ingénieur logiciel, systèmes et infrastructure',
     statusTitle: 'Statut — donghank.website',
     description:
       'Donghan Kim, étudiant à 42 Paris, recherche un stage backend, infrastructure ou DevOps à Paris ou à Séoul à partir de juillet 2027, pour 6 mois ou plus.',
@@ -13,64 +13,36 @@ export const fr: Dictionary = {
     label: 'Principal',
     language: 'Langue',
     languageNames: { en: 'English', fr: 'Français', ko: '한국어' },
-  },
-  sections: {
-    rail: 'Sections',
-    names: {
-      top: 'Haut de page',
-      man: 'Présentation',
-      toolchain: 'Outils',
-      projects: 'Projets',
-      notes: 'Notes',
-      career: 'Parcours',
-      contact: 'Contact',
+    theme: {
+      toDark: 'Passer en mode sombre',
+      toLight: 'Passer en mode clair',
     },
-  },
-  man: {
-    header: 'Référence d’ingénierie système',
-    name: 'étudiant à 42 Paris, des paquets aux plateformes',
-  },
-  toolchain: {
-    intro:
-      'Classés par couche. Chaque outil renvoie aux projets qui l’utilisent.',
-    evidence: 'preuves',
-    layers: {
-      network: {
-        title: 'Réseau',
-        blurb: 'Paquets, routage et protocoles entre machines.',
-      },
-      systems: {
-        title: 'Systèmes',
-        blurb: 'Mémoire, processus et le C en dessous.',
-      },
-      services: {
-        title: 'Services',
-        blurb: 'Serveurs et API qui répondent aux requêtes.',
-      },
-      platform: {
-        title: 'Plateforme',
-        blurb: 'Clusters, provisionnement et livraison.',
-      },
-    },
-  },
-  contact: {
-    open: 'Ouvrir',
+    projects: 'Projets',
+    about: 'À propos',
+    contact: 'Contact',
   },
   hero: {
-    contact: 'Me contacter',
+    viewProjects: 'Voir les projets',
   },
   projects: {
-    code: 'repo',
-    evidence: 'vérification',
-    spotlight: 'à la une',
-    more: 'autres projets',
+    title: 'Projets choisis',
+    more: 'Autres projets',
+    source: 'Code source',
+    verification: 'Vérification',
+    inProgress: 'En cours',
   },
-  notes: {
-    all: 'Tous les articles sur Medium',
-    published: 'lire',
+  skills: {
+    title: 'Compétences techniques',
+    groups: {
+      systems: 'Systèmes',
+      networking: 'Réseau',
+      infrastructure: 'Infrastructure',
+      development: 'Développement',
+    },
   },
-  career: {
-    now: 'À la recherche d’un stage backend / infra / DevOps',
+  about: {
+    title: 'À propos',
+    background: 'Parcours',
   },
   availability: {
     role: 'Je cherche',
@@ -78,64 +50,53 @@ export const fr: Dictionary = {
     where: 'Où',
     languages: 'Langues',
   },
+  notes: {
+    title: 'Articles',
+    all: 'Tous les articles sur Medium',
+  },
+  contact: {
+    title: 'Contact',
+    lead: 'Vous recrutez un stagiaire ? L’e-mail est le moyen le plus rapide de me joindre.',
+    labels: {
+      email: 'E-mail',
+      linkedin: 'LinkedIn',
+      github: 'GitHub',
+      medium: 'Medium',
+    },
+  },
+  footer: {
+    status: 'Statut',
+    source: 'Code du site',
+  },
   notFound: {
     title: 'Page introuvable',
     body: 'Il n’y a rien à cette adresse. La page a peut-être été déplacée, ou le lien contient une faute.',
     home: 'Aller à l’accueil',
-    status: 'État du système',
-  },
-  footer: {
-    cta: 'Vous recrutez un stagiaire ? Parlons-en.',
+    status: 'Statut du site',
   },
   status: {
-    liveMetrics: 'Métriques en direct : prévues',
-    title: 'État du système',
-    banner: 'Site opérationnel',
-    builtAt: 'build',
-    components: 'Composants',
-    columns: {
-      component: 'Composant',
-      status: 'État',
-      latency: 'Latence p50',
-      uptime: 'Disponibilité 30 j',
-    },
-    rows: {
-      website: 'Site web',
-      websiteDetail: 'vercel · static build',
-      domain: 'Domaine et TLS',
-      domainDetail: 'donghank.website · https',
-      ci: 'Pipeline CI',
-      ciDetail: 'github actions',
-      cd: 'Pipeline CD',
-      cdDetail: 'github actions → vercel',
-      probe: 'Sonde de disponibilité',
-      probeDetail: 'vérification planifiée',
-    },
-    operational: 'Opérationnel',
-    notMonitored: 'Non surveillé',
-    planned: 'prévu',
-    history: 'Site web · 60 derniers jours',
-    noData: 'Pas encore de données',
-    historyLabel:
-      'Barres de disponibilité quotidienne, aucune donnée collectée pour l’instant',
-    daysAgo: 'il y a 60 jours',
-    today: 'aujourd’hui',
-    lastDeploy: 'Dernier déploiement',
-    localBuild: 'build local, non déployé',
-    ciTitle: 'CI / CD sur main',
+    title: 'Statut',
+    intro:
+      'Comment ce site est construit et déployé. Aucune surveillance de disponibilité ni de latence n’est encore en place : cette page montre les métadonnées du build et les liens vers le pipeline, pas des mesures en direct.',
+    deployment: 'Déploiement',
+    platform: 'Plateforme',
+    platformValue:
+      'Vercel · build statique, sans serveur, base de données ni secrets',
+    commit: 'Commit',
+    branch: 'Branche',
+    builtAt: 'Build',
+    localBuild: 'Build local, non déployé',
+    pipelineTitle: 'CI/CD',
+    pipeline:
+      'Un push sur main lance la CI. Une fois la CI réussie, le workflow CD déploie sur Vercel, promeut le déploiement, lance un smoke test sur le domaine en production et revient automatiquement en arrière si ce test échoue.',
+    badges: 'Dernières exécutions des workflows sur main',
     ciBadgeAlt: 'État de la CI GitHub Actions sur main',
     cdBadgeAlt: 'État du déploiement GitHub Actions sur main',
-    pipeline:
-      'push → CI → déploiement vercel → smoke test → rollback en cas d’échec',
-    ciLink: 'GitHub Actions',
-    checks: 'Vérifications',
-    tls: 'Expiration du certificat TLS',
-    probeFrequency: 'fréquence de la sonde',
-    staticValue: 'Statique',
-    staticDetail:
-      'pas de serveur, pas de base de données, aucun secret à l’exécution',
-    howItRuns: 'Fonctionnement',
+    allRuns: 'Toutes les exécutions sur GitHub Actions',
+    docs: 'Documentation',
     architecture: 'Architecture',
+    runbookPipeline: 'Runbook : pipeline de déploiement',
+    cdRecord: 'Journal de vérification du CD',
     runbookDown: 'Runbook : le site est en panne',
     runbookRollback: 'Runbook : annuler un déploiement',
     runbookDomain: 'Runbook : renouvellement du domaine et TLS',

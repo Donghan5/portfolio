@@ -10,36 +10,34 @@ export default function LanguageToggle() {
   const { rest } = splitPath(pathname);
 
   return (
-    <div
-      role="group"
+    <ul
       aria-label={t.nav.language}
-      className="flex overflow-hidden rounded border border-line font-mono text-xs"
+      className="m-0 flex list-none gap-1 p-0 font-mono text-[13px]"
     >
-      {locales.map((l, i) => {
+      {locales.map((l) => {
         const current = l === locale;
         return (
-          <Link
-            key={l}
-            to={toLocalePath(l, rest) + hash}
-            hrefLang={l}
-            aria-current={current ? 'true' : undefined}
-            onClick={() => storeLocale(l)}
-            className={[
-              'inline-flex min-h-8 items-center px-2.5 no-underline',
-              i > 0 ? 'border-l border-line' : '',
-              current
-                ? 'bg-fg font-semibold text-bg hover:text-bg'
-                : 'font-medium text-muted',
-            ].join(' ')}
-          >
-            {l.toUpperCase()}
-            <span className="sr-only" lang={l}>
-              {' '}
-              · {t.nav.languageNames[l]}
-            </span>
-          </Link>
+          <li key={l}>
+            <Link
+              to={toLocalePath(l, rest) + hash}
+              hrefLang={l}
+              aria-current={current ? 'true' : undefined}
+              onClick={() => storeLocale(l)}
+              className={`inline-flex min-h-8 min-w-8 items-center justify-center px-1 ${
+                current
+                  ? 'font-semibold text-text underline decoration-2 underline-offset-[6px]'
+                  : 'text-text-muted no-underline hover:text-text'
+              }`}
+            >
+              {l.toUpperCase()}
+              <span className="sr-only" lang={l}>
+                {' '}
+                · {t.nav.languageNames[l]}
+              </span>
+            </Link>
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 }

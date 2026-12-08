@@ -5,6 +5,11 @@ export const projects: Project[] = [
   {
     slug: 'ft_transcendence',
     title: 'ft_transcendence',
+    displayTitle: {
+      en: 'Real-Time Multiplayer Game',
+      fr: 'Jeu multijoueur en temps réel',
+      ko: '실시간 멀티플레이어 게임',
+    },
     layer: 'services',
     status: 'done',
     language: 'TypeScript',
@@ -20,6 +25,11 @@ export const projects: Project[] = [
   {
     slug: 'webserv',
     title: 'webserv',
+    displayTitle: {
+      en: 'HTTP Server',
+      fr: 'Serveur HTTP',
+      ko: 'HTTP 서버',
+    },
     layer: 'services',
     status: 'done',
     language: 'C++',
@@ -37,6 +47,11 @@ export const projects: Project[] = [
   {
     slug: 'inception-of-things',
     title: 'Inception of Things',
+    displayTitle: {
+      en: 'Kubernetes & GitOps',
+      fr: 'Kubernetes et GitOps',
+      ko: 'Kubernetes & GitOps',
+    },
     layer: 'platform',
     status: 'done',
     language: 'Shell',
@@ -52,6 +67,11 @@ export const projects: Project[] = [
   {
     slug: 'cloud-1',
     title: 'cloud-1',
+    displayTitle: {
+      en: 'Automated WordPress Deployment',
+      fr: 'Déploiement automatisé de WordPress',
+      ko: 'WordPress 자동 배포',
+    },
     layer: 'platform',
     status: 'done',
     language: 'YAML',
@@ -67,6 +87,11 @@ export const projects: Project[] = [
   {
     slug: 'malloc',
     title: 'malloc',
+    displayTitle: {
+      en: 'Memory Allocator',
+      fr: 'Allocateur mémoire',
+      ko: '메모리 할당기',
+    },
     layer: 'systems',
     status: 'done',
     language: 'C',
@@ -82,8 +107,53 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: 'lem-ipc',
+    title: 'lem-ipc',
+    displayTitle: {
+      en: 'UNIX Interprocess Communication',
+      fr: 'Communication interprocessus UNIX',
+      ko: 'UNIX 프로세스 간 통신',
+    },
+    layer: 'systems',
+    status: 'done',
+    language: 'C',
+    summary: {
+      en: 'A board game in C where every player is a separate process: players share the board through System V shared memory, take turns under a semaphore, and send teammates target coordinates over a message queue. Integration tests check that the IPC objects are removed after SIGINT or SIGKILL.',
+      fr: 'Un jeu de plateau en C où chaque joueur est un processus distinct : les joueurs partagent le plateau via la mémoire partagée System V, jouent à tour de rôle sous un sémaphore et envoient des coordonnées cibles à leurs coéquipiers par une file de messages. Les tests d’intégration vérifient que les objets IPC sont supprimés après SIGINT ou SIGKILL.',
+      ko: '플레이어마다 별도 프로세스로 실행되는 C 보드 게임입니다. System V 공유 메모리로 보드를 공유하고, 세마포어로 차례를 조율하며, 메시지 큐로 팀원에게 목표 좌표를 보냅니다. 통합 테스트로 SIGINT나 SIGKILL 이후 IPC 객체가 정리되는지 확인합니다.',
+    },
+    stack: ['c', 'system v ipc', 'shared memory', 'semaphore', 'message queue'],
+    repoUrl: 'https://github.com/Donghan5/lem-ipc',
+    featured: true,
+  },
+  {
+    slug: 'nm',
+    title: 'nm',
+    displayTitle: {
+      en: 'ELF Symbol Inspector',
+      fr: 'Inspecteur de symboles ELF',
+      ko: 'ELF 심볼 분석기',
+    },
+    layer: 'systems',
+    status: 'done',
+    language: 'C',
+    summary: {
+      en: 'A reimplementation of nm in C that maps ELF32 and ELF64 files with mmap, checks every header, table, and string range before reading it, and prints each symbol with its type. Test suites compare its output with GNU nm.',
+      fr: 'Une réimplémentation de nm en C qui projette les fichiers ELF32 et ELF64 avec mmap, vérifie chaque en-tête, table et plage de chaînes avant de la lire, et affiche chaque symbole avec son type. Les suites de tests comparent sa sortie à celle de GNU nm.',
+      ko: 'ELF32·ELF64 파일을 mmap으로 매핑하고, 헤더와 테이블, 문자열 범위를 읽기 전에 모두 검증한 뒤 심볼과 그 타입을 출력하는 C 기반 nm 재구현입니다. 테스트 스위트로 GNU nm의 출력과 비교합니다.',
+    },
+    stack: ['c', 'elf', 'mmap', 'symbol tables'],
+    repoUrl: 'https://github.com/Donghan5/nm',
+    featured: true,
+  },
+  {
     slug: 'badass',
     title: 'BADASS',
+    displayTitle: {
+      en: 'Data Center Networking',
+      fr: 'Réseau de centre de données',
+      ko: '데이터센터 네트워킹',
+    },
     layer: 'network',
     status: 'in-progress',
     language: 'Shell',
@@ -99,6 +169,11 @@ export const projects: Project[] = [
   {
     slug: 'total-perspective-vortex',
     title: 'Total Perspective Vortex',
+    displayTitle: {
+      en: 'EEG Classification Pipeline',
+      fr: 'Pipeline de classification EEG',
+      ko: 'EEG 분류 파이프라인',
+    },
     layer: 'machine learning',
     status: 'done',
     language: 'Python',
@@ -114,6 +189,11 @@ export const projects: Project[] = [
   {
     slug: 'multilayer_perceptron',
     title: 'Multilayer Perceptron',
+    displayTitle: {
+      en: 'Neural Network from Scratch',
+      fr: 'Réseau de neurones écrit de zéro',
+      ko: '직접 구현한 신경망',
+    },
     layer: 'machine learning',
     status: 'done',
     language: 'Python',
@@ -130,6 +210,11 @@ export const projects: Project[] = [
     // TODO(donghan): 자동 롤백은 운영에서 한 번 검증한 뒤에 이 문구를 확정한다 (docs/runbooks/deploy-pipeline.md).
     slug: 'portfolio',
     title: 'Portfolio Website',
+    displayTitle: {
+      en: 'Portfolio Website',
+      fr: 'Site portfolio',
+      ko: '포트폴리오 웹사이트',
+    },
     layer: 'platform',
     status: 'done',
     language: 'TypeScript',
@@ -144,5 +229,13 @@ export const projects: Project[] = [
   },
 ];
 
-// Shown first on the home page, in this order. Every slug must be featured.
-export const spotlight = ['webserv', 'malloc', 'portfolio'];
+// Selected Projects on the home page, in this order (4–6, see DESIGN.md §5.1).
+// Every slug must be featured. Other featured projects follow as a short list.
+export const selected = [
+  'webserv',
+  'malloc',
+  'badass',
+  'inception-of-things',
+  'lem-ipc',
+  'nm',
+];

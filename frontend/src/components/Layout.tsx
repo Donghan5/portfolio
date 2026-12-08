@@ -58,7 +58,7 @@ export default function Layout({ locale, page, children }: LayoutProps) {
       />
       <a
         href="#main"
-        className="sr-only z-10 rounded-md bg-accent px-4 py-2 font-semibold text-bg focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+        className="sr-only z-10 rounded-[4px] bg-accent px-4 py-2 font-semibold text-on-accent focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
       >
         {t.skip}
       </a>

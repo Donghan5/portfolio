@@ -11,7 +11,7 @@ import NotFoundPage from './pages/NotFoundPage';
 export { locales };
 export { routes } from './routes';
 export { defaultLocale } from './i18n';
-export { projects, spotlight, toolchain } from './content';
+export { projects, selected, skills } from './content';
 
 export function render(url: string): string {
   return renderToString(

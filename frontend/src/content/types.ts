@@ -14,10 +14,12 @@ export interface Profile {
   name: string;
   siteUrl: string; // canonical origin, used for hreflang links
   siteRepoUrl: string; // this site's repository: runbooks, CI, commits
-  seeking: Localized; // badge above the headline
-  headline: Localized<string[]>; // one entry per line
-  pitch: Localized; // hero sentence: target role and the evidence behind it
-  intro: Localized;
+  role: Localized; // professional headline under the name
+  statement: Localized; // one hero sentence: what kind of software
+  education: Localized; // hero metadata, e.g. '42 Paris · RNCP Level 7 Track'
+  heroStack: Localized<string[]>; // the five representative technologies, in order
+  seeking: Localized; // confirmed availability, one plain line in the hero
+  intro: Localized; // About: background and direction
   links: {
     email: Link;
     linkedin: Link;
@@ -31,7 +33,8 @@ export type ProjectStatus = 'done' | 'in-progress';
 
 export interface Project {
   slug: string;
-  title: string;
+  title: string; // original assignment name, shown as metadata
+  displayTitle: Localized; // descriptive title a reader understands without knowing 42
   layer: Layer | 'machine learning';
   status: ProjectStatus;
   summary: Localized; // one sentence: what it is and how it works
@@ -39,7 +42,7 @@ export interface Project {
   stack: string[]; // lowercase technical terms, not translated
   repoUrl: string;
   evidenceUrl?: string; // verification record: method, results, reproduction commands
-  featured: boolean; // shown in the home grid
+  featured: boolean; // shown on the home page
 }
 
 export interface Experience {
@@ -62,14 +65,16 @@ export interface Availability {
   languages: Localized;
 }
 
-// One tool or technique in `~/toolchain`, backed by the projects that use it.
-export interface Tool {
+export type SkillGroupId =
+  'systems' | 'networking' | 'infrastructure' | 'development';
+
+// One skill in the Technical Skills list, backed by the projects that use it.
+export interface Skill {
   name: string; // e.g. 'epoll', 'Kubernetes'; not translated
-  detail: string; // short lowercase hint, e.g. 'event loop · non-blocking i/o'; not translated
-  evidence: string[]; // Project slugs that show this tool in use. Every slug must exist in projects.ts.
+  evidence: string[]; // Project slugs that show this skill in use. Every slug must exist in projects.ts.
 }
 
-export interface ToolGroup {
-  layer: Layer;
-  tools: Tool[];
+export interface SkillGroup {
+  group: SkillGroupId;
+  skills: Skill[];
 }

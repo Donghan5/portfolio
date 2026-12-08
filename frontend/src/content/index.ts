@@ -9,12 +9,13 @@ export type {
   Profile,
   Project,
   ProjectStatus,
-  Tool,
-  ToolGroup,
+  Skill,
+  SkillGroup,
+  SkillGroupId,
 } from './types';
 export { locales } from './types';
 export { availability, profile } from './profile';
-export { projects, spotlight } from './projects';
+export { projects, selected } from './projects';
 export { experience } from './experience';
 export { notes } from './notes';
-export { toolchain } from './toolchain';
+export { skills } from './skills';
