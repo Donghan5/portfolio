@@ -1,3 +1,5 @@
 .vercel
 .env
 *Zone.Identifier
+.claude
+agent-workflow.md.bak
