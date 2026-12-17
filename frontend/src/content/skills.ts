@@ -12,6 +12,7 @@ export const skills: SkillGroup[] = [
       { name: 'pthread', evidence: ['malloc'] },
       { name: 'System V IPC', evidence: ['lem-ipc'] },
       { name: 'ELF', evidence: ['nm'] },
+      { name: 'WebAssembly (WASI)', evidence: ['ft_lgtm'] },
     ],
   },
   {
@@ -28,19 +29,28 @@ export const skills: SkillGroup[] = [
     group: 'infrastructure',
     skills: [
       { name: 'Docker', evidence: ['badass', 'cloud-1'] },
-      { name: 'Kubernetes (K3s, k3d)', evidence: ['inception-of-things'] },
+      {
+        name: 'Kubernetes (K3s, k3d)',
+        evidence: ['inception-of-things', 'ft_lgtm'],
+      },
       { name: 'Argo CD', evidence: ['inception-of-things'] },
       { name: 'Vagrant', evidence: ['inception-of-things'] },
       { name: 'Ansible', evidence: ['cloud-1'] },
       { name: 'Nginx', evidence: ['cloud-1'] },
       { name: 'GitHub Actions', evidence: ['portfolio'] },
+      { name: 'OpenTelemetry', evidence: ['ft_lgtm'] },
+      { name: 'Grafana (Loki, Tempo, Mimir)', evidence: ['ft_lgtm'] },
     ],
   },
   {
     group: 'development',
     skills: [
       { name: 'C++98', evidence: ['webserv'] },
-      { name: 'TypeScript', evidence: ['ft_transcendence', 'portfolio'] },
+      { name: 'Go', evidence: ['ft_lgtm'] },
+      {
+        name: 'TypeScript',
+        evidence: ['ft_transcendence', 'portfolio', 'ft_lgtm'],
+      },
       {
         name: 'Python',
         evidence: ['total-perspective-vortex', 'multilayer_perceptron'],

@@ -65,6 +65,34 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: 'ft_lgtm',
+    title: 'ft_lgtm',
+    displayTitle: {
+      en: 'Observable Code Execution Platform',
+      fr: 'Plateforme d’exécution de code observable',
+      ko: '관측 가능한 코드 실행 플랫폼',
+    },
+    layer: 'platform',
+    status: 'in-progress',
+    language: 'Go',
+    summary: {
+      en: 'A code playground on k3s: a Go backend compiles C, Rust, Go, or AssemblyScript to WebAssembly, runs it in a WASI sandbox with time, memory, and output limits, and publishes the source and output to IPFS. Every run is traced with OpenTelemetry into Loki, Grafana, Tempo, and Mimir.',
+      fr: 'Un bac à sable de code sur k3s : un backend Go compile du C, du Rust, du Go ou de l’AssemblyScript en WebAssembly, l’exécute dans un bac à sable WASI avec des limites de temps, de mémoire et de sortie, puis publie le code source et la sortie sur IPFS. Chaque exécution est tracée avec OpenTelemetry vers Loki, Grafana, Tempo et Mimir.',
+      ko: 'k3s 위의 코드 실행 플랫폼입니다. Go 백엔드가 C, Rust, Go, AssemblyScript 코드를 WebAssembly로 컴파일해 시간·메모리·출력 제한이 걸린 WASI 샌드박스에서 실행하고, 소스와 출력을 IPFS에 게시합니다. 모든 실행은 OpenTelemetry로 계측해 Loki, Grafana, Tempo, Mimir로 보냅니다.',
+    },
+    stack: [
+      'go',
+      'webassembly',
+      'wasi',
+      'k3s',
+      'opentelemetry',
+      'grafana lgtm',
+      'ipfs',
+    ],
+    repoUrl: 'https://github.com/Donghan5/ft_lgtm',
+    featured: true,
+  },
+  {
     slug: 'cloud-1',
     title: 'cloud-1',
     displayTitle: {
@@ -233,9 +261,9 @@ export const projects: Project[] = [
 // Every slug must be featured. Other featured projects follow as a short list.
 export const selected = [
   'webserv',
+  'ft_lgtm',
   'malloc',
   'badass',
   'inception-of-things',
   'lem-ipc',
-  'nm',
 ];
