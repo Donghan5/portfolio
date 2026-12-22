@@ -22,8 +22,12 @@ export default function SiteHeader({ onHome }: { onHome: boolean }) {
       >
         {profile.name}
       </Link>
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px]">
-        <nav aria-label={t.nav.label}>
+      {/* Below sm, `contents` lets the toggles share the first row with the name. */}
+      <div className="contents text-[15px] sm:flex sm:items-center sm:gap-x-6">
+        <nav
+          aria-label={t.nav.label}
+          className="order-last w-full sm:order-none sm:w-auto"
+        >
           <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-1 p-0">
             {navSections.map((id) => (
               <li key={id}>
@@ -40,7 +44,7 @@ export default function SiteHeader({ onHome }: { onHome: boolean }) {
             ))}
           </ul>
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="-mr-2 flex items-center gap-3">
           <LanguageToggle />
           <ThemeToggle />
         </div>

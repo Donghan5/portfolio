@@ -1,4 +1,4 @@
-// TODO(donghan): 번역 검토 — fr / ko 문구는 초안이다.
+// TODO(donghan): review translation — the fr / ko text is a draft.
 import type { Experience } from './types';
 
 // Newest first.
@@ -10,9 +10,9 @@ export const experience: Experience[] = [
       ko: '2024 — 현재',
     },
     line: {
-      en: '42 Paris · RNCP Level 7 · systems, networking, infrastructure',
-      fr: '42 Paris · RNCP niveau 7 · systèmes, réseau, infrastructure',
-      ko: '42 Paris · RNCP Level 7 · 시스템, 네트워크, 인프라',
+      en: '42 Paris · RNCP Level 7 Track · systems, networking, infrastructure',
+      fr: '42 Paris · Parcours RNCP niveau 7 · systèmes, réseau, infrastructure',
+      ko: '42 Paris · RNCP Level 7 과정 · 시스템, 네트워크, 인프라',
     },
   },
   {

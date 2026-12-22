@@ -1,4 +1,4 @@
-// TODO(donghan): 번역 검토
+// TODO(donghan): review translation
 import type { Dictionary } from './en';
 
 export const fr: Dictionary = {

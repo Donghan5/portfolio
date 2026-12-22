@@ -1,4 +1,4 @@
-// TODO(donghan): 번역 검토 — fr / ko 문구는 초안이다.
+// TODO(donghan): review translation — the fr / ko text is a draft.
 import type { Project } from './types';
 
 export const projects: Project[] = [
@@ -105,8 +105,8 @@ export const projects: Project[] = [
     language: 'YAML',
     summary: {
       en: 'Ansible and Docker Compose deploy WordPress to an Ubuntu host, with Nginx terminating TLS.',
-      fr: 'Ansible et Docker Compose déploient WordPress sur un hôte Ubuntu où Nginx termine les connexions TLS.',
-      ko: 'Ansible과 Docker Compose로 Ubuntu 호스트에 WordPress를 배포하고 Nginx에서 TLS 연결을 종료합니다.',
+      fr: 'Ansible et Docker Compose déploient WordPress sur un hôte Ubuntu où Nginx assure la terminaison TLS.',
+      ko: 'Ansible과 Docker Compose로 Ubuntu 호스트에 WordPress를 배포하고 Nginx가 TLS 종단(termination)을 처리합니다.',
     },
     stack: ['ansible', 'docker compose', 'nginx', 'wordpress'],
     repoUrl: 'https://github.com/Donghan5/cloud-1',
@@ -235,7 +235,7 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    // TODO(donghan): 자동 롤백은 운영에서 한 번 검증한 뒤에 이 문구를 확정한다 (docs/runbooks/deploy-pipeline.md).
+    // TODO(donghan): finalize this wording once automatic rollback has been verified in production (docs/runbooks/deploy-pipeline.md).
     slug: 'portfolio',
     title: 'Portfolio Website',
     displayTitle: {

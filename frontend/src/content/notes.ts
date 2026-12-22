@@ -1,4 +1,4 @@
-// TODO(donghan): 번역 검토 — fr / ko 제목은 초안이다.
+// TODO(donghan): review translation — the fr / ko titles are drafts.
 import type { Note } from './types';
 
 // Medium write-ups. Add `url` and set status to 'published' when a post goes live.

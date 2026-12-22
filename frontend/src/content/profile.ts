@@ -1,4 +1,4 @@
-// TODO(donghan): 번역 검토 — fr / ko 문구는 초안이다.
+// TODO(donghan): review translation — the fr / ko text is a draft.
 import type { Availability, Profile } from './types';
 
 const email = 'donghank@student.42.fr';

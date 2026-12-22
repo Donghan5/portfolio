@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import {
   availability,
   experience,
@@ -27,13 +27,26 @@ const { links } = profile;
 const meta = 'font-mono text-[13px] text-text-muted';
 
 // Plain-text list: each item stays on one line, the list wraps between items.
+// Every item carries its separator in front; the one that starts a line falls in
+// the clipped negative margin, so no line begins or ends with a dot.
 function DotList({ items }: { items: string[] }) {
-  return items.map((item, i) => (
-    <Fragment key={item}>
-      {i > 0 && ' · '}
-      <span className="whitespace-nowrap">{item}</span>
-    </Fragment>
-  ));
+  return (
+    <span className="block overflow-x-clip">
+      <span className="-ml-[1.25em] flex flex-wrap">
+        {items.map((item) => (
+          <span key={item} className="whitespace-nowrap">
+            <span
+              aria-hidden="true"
+              className="inline-block w-[1.25em] text-center"
+            >
+              ·
+            </span>
+            {item}{' '}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
 }
 
 function ExternalLink({
@@ -104,12 +117,11 @@ function Hero() {
         >
           {t.hero.viewProjects}
         </a>
+        <a href={links.email.href}>{t.contact.labels.email}</a>
         <ExternalLink href={links.github.href}>GitHub</ExternalLink>
         <ExternalLink href={links.linkedin.href}>LinkedIn</ExternalLink>
       </p>
-      <p className="m-0 mt-8 max-w-[40rem] text-sm text-text-muted">
-        {profile.seeking[locale]}
-      </p>
+      <p className="m-0 mt-8 max-w-[40rem]">{profile.seeking[locale]}</p>
     </section>
   );
 }
@@ -178,7 +190,9 @@ function OtherProjects({ items }: { items: Project[] }) {
             <ExternalLink href={p.repoUrl}>
               {p.displayTitle[locale]}
             </ExternalLink>
-            <span className={meta}> · {p.title}</span>
+            {p.title !== p.displayTitle.en && (
+              <span className={meta}> · {p.title}</span>
+            )}
             <p className="m-0 mt-1 text-[15px] text-text-muted">
               {p.summary[locale]}
             </p>

@@ -25,16 +25,19 @@ export default function SiteFooter({ onStatus }: { onStatus: boolean }) {
         <li>
           <a href={links.github.href} className={footerLink}>
             GitHub
+            <span aria-hidden="true"> ↗</span>
           </a>
         </li>
         <li>
           <a href={links.linkedin.href} className={footerLink}>
             LinkedIn
+            <span aria-hidden="true"> ↗</span>
           </a>
         </li>
         <li>
           <a href={profile.siteRepoUrl} className={footerLink}>
             {t.footer.source}
+            <span aria-hidden="true"> ↗</span>
           </a>
         </li>
       </ul>
