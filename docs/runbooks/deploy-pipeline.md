@@ -16,7 +16,7 @@ Checked 2026-12-01 with `vercel project inspect portfolio-rag`:
 - Root Directory is `frontend`.
 - The dashboard still has old overrides (build `cd frontend && npm install && npm run build`, output `frontend/dist`). `frontend/vercel.json` takes precedence, so they are inert; clear them in Project Settings → Build and Deployment so `vercel.json` is the only source.
 - Node.js was 24.x on Vercel and 22 in CI; `engines.node` in `frontend/package.json` pins 22.x for both.
-- A second project, `frontend` (last deployed 2026-05-26), is unrelated to the domain. TODO(donghan): 쓰지 않으면 삭제.
+- A second project, `frontend` (last deployed 2026-05-26), is unrelated to the domain. TODO(donghan): delete it if it is not used.
 
 ## Prove it works (once after setup)
 

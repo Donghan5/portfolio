@@ -3,12 +3,12 @@
 ## Domain
 
 - Domain: `donghank.website` (site served at `www.donghank.website`).
-- Registrar: TODO(donghan): 등록 업체와 계정.
-- Renewal date: TODO(donghan): 만료일. Turn on auto-renew at the registrar and keep a payment method that will still be valid on that date.
+- Registrar: TODO(donghan): registrar and account.
+- Renewal date: TODO(donghan): expiry date. Turn on auto-renew at the registrar and keep a payment method that will still be valid on that date.
 
 ## DNS
 
-- Records live at: TODO(donghan): DNS를 관리하는 곳(등록 업체 또는 Vercel DNS).
+- Records live at: TODO(donghan): where DNS is managed (the registrar or Vercel DNS).
 - Vercel → project → **Settings → Domains** lists the exact records it expects (an `A` record for the apex and a `CNAME` for `www`). If a domain there shows "Invalid Configuration", make the DNS records match what that page says.
 
 ## TLS

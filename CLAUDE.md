@@ -10,7 +10,6 @@ Static portfolio site for Donghan Kim (42 Paris), aimed at backend / infrastruct
   - `src/components/`, `src/pages/` — rendering and UI copy.
   - `src/index.css` — Tailwind entry and theme tokens.
 - `DESIGN.md` — design contract for every presentation change; overrides the design decisions in the task docs.
-- `docs/design/` — earlier design references (`home.dc.html`, `status.dc.html`), superseded by `DESIGN.md`.
 - `docs/CONTENT.md` — how to add projects, experience, and notes.
 - `docs/runbooks/` — site down, rollback, domain & TLS.
 

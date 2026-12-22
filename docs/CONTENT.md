@@ -36,7 +36,7 @@ Notes link to Medium (https://medium.com/@donghan.kim02). Until a post is publis
 
 ## Three languages
 
-The site supports English (default), French, and Korean. Every text you add or change must be updated in all three locales: content text in `src/content/`, UI strings in `src/i18n/{en,fr,ko}.ts`. Do not translate proper nouns or technical terms. If you cannot write a translation with confidence, write a draft and mark it `TODO(donghan): 번역 검토`.
+The site supports English (default), French, and Korean. Every text you add or change must be updated in all three locales: content text in `src/content/`, UI strings in `src/i18n/{en,fr,ko}.ts`. Do not translate proper nouns or technical terms. If you cannot write a translation with confidence, write a draft and mark it `TODO(donghan): review translation`.
 
 ## Check and ship
 
