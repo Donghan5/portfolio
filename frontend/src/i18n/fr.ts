@@ -4,13 +4,13 @@ import type { Dictionary } from './en';
 export const fr: Dictionary = {
   meta: {
     homeTitle: 'Donghan Kim — Ingénieur logiciel, systèmes et infrastructure',
-    statusTitle: 'Statut — donghank.website',
+    statusTitle: 'État — donghank.website',
     description:
-      'Donghan Kim, étudiant à 42 Paris, recherche un stage backend, infrastructure ou DevOps à Paris ou à Séoul à partir de juillet 2027, pour 6 mois ou plus.',
+      'Donghan Kim, étudiant à 42 Paris, recherche un stage backend, infrastructure ou DevOps de 6 mois minimum, à Paris ou à Séoul, à partir de juillet 2027.',
   },
   skip: 'Aller au contenu',
   nav: {
-    label: 'Principal',
+    label: 'Navigation principale',
     language: 'Langue',
     languageNames: { en: 'English', fr: 'Français', ko: '한국어' },
     theme: {
@@ -25,7 +25,7 @@ export const fr: Dictionary = {
     viewProjects: 'Voir les projets',
   },
   projects: {
-    title: 'Projets choisis',
+    title: 'Sélection de projets',
     more: 'Autres projets',
     source: 'Code source',
     verification: 'Vérification',
@@ -45,7 +45,7 @@ export const fr: Dictionary = {
     background: 'Parcours',
   },
   availability: {
-    role: 'Je cherche',
+    role: 'Recherche',
     when: 'Quand',
     where: 'Où',
     languages: 'Langues',
@@ -65,40 +65,40 @@ export const fr: Dictionary = {
     },
   },
   footer: {
-    status: 'Statut',
-    source: 'Code du site',
+    status: 'État',
+    source: 'Code source du site',
   },
   notFound: {
     title: 'Page introuvable',
-    body: 'Il n’y a rien à cette adresse. La page a peut-être été déplacée, ou le lien contient une faute.',
+    body: 'Il n’y a rien à cette adresse. La page a peut-être été déplacée ou le lien contient une faute de frappe.',
     home: 'Aller à l’accueil',
-    status: 'Statut du site',
+    status: 'État du site',
   },
   status: {
-    title: 'Statut',
+    title: 'État',
     intro:
-      'Comment ce site est construit et déployé. Aucune surveillance de disponibilité ni de latence n’est encore en place : cette page montre les métadonnées du build et les liens vers le pipeline, pas des mesures en direct.',
+      'Voici comment ce site est généré et déployé. La disponibilité et la latence ne sont pas encore surveillées. Cette page présente donc les métadonnées du build et les liens vers le pipeline, sans mesures en temps réel.',
     deployment: 'Déploiement',
     platform: 'Plateforme',
     platformValue:
       'Vercel · build statique, sans serveur, base de données ni secrets',
     commit: 'Commit',
     branch: 'Branche',
-    builtAt: 'Build',
+    builtAt: 'Date du build',
     localBuild: 'Build local, non déployé',
     pipelineTitle: 'CI/CD',
     pipeline:
-      'Un push sur main lance la CI. Une fois la CI réussie, le workflow CD déploie sur Vercel, promeut le déploiement, lance un smoke test sur le domaine en production et revient automatiquement en arrière si ce test échoue.',
+      'Un push sur main lance la CI. Une fois la CI validée, le workflow CD déploie le site sur Vercel, le promeut en production, lance un smoke test sur le domaine de production et déclenche automatiquement un rollback en cas d’échec.',
     badges: 'Dernières exécutions des workflows sur main',
     ciBadgeAlt: 'État de la CI GitHub Actions sur main',
-    cdBadgeAlt: 'État du déploiement GitHub Actions sur main',
+    cdBadgeAlt: 'État du CD GitHub Actions sur main',
     allRuns: 'Toutes les exécutions sur GitHub Actions',
     docs: 'Documentation',
     architecture: 'Architecture',
     runbookPipeline: 'Runbook : pipeline de déploiement',
     cdRecord: 'Journal de vérification du CD',
-    runbookDown: 'Runbook : le site est en panne',
-    runbookRollback: 'Runbook : annuler un déploiement',
-    runbookDomain: 'Runbook : renouvellement du domaine et TLS',
+    runbookDown: 'Runbook : site indisponible',
+    runbookRollback: 'Runbook : rollback d’un déploiement',
+    runbookDomain: 'Runbook : renouvellement du domaine et du certificat TLS',
   },
 };

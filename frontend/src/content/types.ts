@@ -39,9 +39,11 @@ export interface Project {
   status: ProjectStatus;
   summary: Localized; // one sentence: what it is and how it works
   language: string; // main implementation language, e.g. 'C', 'C++', 'Shell'
-  stack: string[]; // lowercase technical terms, not translated
+  stack: string[]; // technical terms in their usual casing, not translated
   repoUrl: string;
   evidenceUrl?: string; // verification record: method, results, reproduction commands
+  contribution?: Localized; // team projects: team size and own part, a few words
+  highlight?: Localized; // makes a selected project a lead entry: its one key result
   featured: boolean; // shown on the home page
 }
 

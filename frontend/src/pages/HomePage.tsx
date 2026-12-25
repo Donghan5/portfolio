@@ -64,6 +64,32 @@ function ExternalLink({
   );
 }
 
+interface DefListProps {
+  rows: { label: string; value: ReactNode }[];
+  className?: string;
+  labelClass?: string;
+}
+
+// Label above its value on small screens, two aligned columns from sm up.
+function DefList({
+  rows,
+  className = 'text-[15px]',
+  labelClass = 'text-text-muted',
+}: DefListProps) {
+  return (
+    <dl
+      className={`m-0 grid gap-x-8 gap-y-4 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-y-2 ${className}`}
+    >
+      {rows.map((r) => (
+        <div key={r.label} className="sm:contents">
+          <dt className={labelClass}>{r.label}</dt>
+          <dd className="m-0">{r.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 interface HomeSectionProps {
   id: string;
   title: string;
@@ -85,6 +111,7 @@ function HomeSection({ id, title, children }: HomeSectionProps) {
 
 function Hero() {
   const { locale, t } = useLocale();
+  const [role, focus] = profile.role[locale].split(' — ');
 
   return (
     <section
@@ -99,7 +126,8 @@ function Hero() {
         {profile.name}
       </h1>
       <p className="m-0 mt-4 text-[clamp(1.375rem,1.05rem+1.4vw,2.125rem)] leading-snug">
-        {profile.role[locale]}
+        {/* Break after the dash before breaking inside either half. */}
+        {role} — <span className="inline-block">{focus}</span>
       </p>
       <p className="m-0 mt-6 max-w-[34rem] text-lg leading-relaxed">
         {profile.statement[locale]}
@@ -121,7 +149,9 @@ function Hero() {
         <ExternalLink href={links.github.href}>GitHub</ExternalLink>
         <ExternalLink href={links.linkedin.href}>LinkedIn</ExternalLink>
       </p>
-      <p className="m-0 mt-8 max-w-[40rem]">{profile.seeking[locale]}</p>
+      <p className="m-0 mt-8 max-w-[40rem] text-balance">
+        {profile.seeking[locale]}
+      </p>
     </section>
   );
 }
@@ -147,29 +177,48 @@ function ProjectLinks({ project }: { project: Project }) {
 }
 
 function ProjectMeta({ project }: { project: Project }) {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
   const parts = [
     project.title !== project.displayTitle.en ? project.title : null,
     project.status === 'in-progress' ? t.projects.inProgress : null,
+    project.contribution?.[locale] ?? null,
   ].filter((p) => p !== null);
 
   if (parts.length === 0) return null;
   return <p className={`m-0 mt-1 ${meta}`}>{parts.join(' · ')}</p>;
 }
 
-function ProjectRow({ project }: { project: Project }) {
+function LeadProject({ project }: { project: Project }) {
   const { locale } = useLocale();
 
   return (
-    <li className="border-t border-border py-8 first:border-0 first:pt-0 last:pb-0">
-      <h3 className="m-0 text-[clamp(1.25rem,1.1rem+0.4vw,1.375rem)] leading-snug font-semibold">
+    <li className="border-t border-border py-10 first:border-0 first:pt-0">
+      <h3 className="m-0 text-[clamp(1.375rem,1.25rem+0.4vw,1.5rem)] leading-snug font-semibold">
         {project.displayTitle[locale]}
       </h3>
       <ProjectMeta project={project} />
       <p className="m-0 mt-3 max-w-[42rem]">{project.summary[locale]}</p>
-      <p className={`m-0 mt-3 ${meta}`}>
-        <DotList items={project.stack} />
+      <p className="m-0 mt-3 max-w-[42rem] font-semibold">
+        {project.highlight?.[locale]}
       </p>
+      <div className={`mt-3 ${meta}`}>
+        <DotList items={project.stack} />
+      </div>
+      <ProjectLinks project={project} />
+    </li>
+  );
+}
+
+function CompactProject({ project }: { project: Project }) {
+  const { locale } = useLocale();
+
+  return (
+    <li className="border-t border-border py-6 last:pb-0">
+      <h3 className="m-0 text-xl leading-snug font-semibold">
+        {project.displayTitle[locale]}
+      </h3>
+      <ProjectMeta project={project} />
+      <p className="m-0 mt-2 max-w-[42rem]">{project.summary[locale]}</p>
       <ProjectLinks project={project} />
     </li>
   );
@@ -184,18 +233,17 @@ function OtherProjects({ items }: { items: Project[] }) {
       <h3 className="m-0 mt-14 mb-4 text-base font-semibold">
         {t.projects.more}
       </h3>
-      <ul className="m-0 list-none space-y-4 p-0">
+      <ul className="m-0 list-none space-y-2 p-0">
         {items.map((p) => (
           <li key={p.slug} className="max-w-[42rem]">
-            <ExternalLink href={p.repoUrl}>
-              {p.displayTitle[locale]}
-            </ExternalLink>
-            {p.title !== p.displayTitle.en && (
-              <span className={meta}> · {p.title}</span>
-            )}
-            <p className="m-0 mt-1 text-[15px] text-text-muted">
-              {p.summary[locale]}
-            </p>
+            <div className="flex flex-wrap items-baseline gap-x-3">
+              <ExternalLink href={p.repoUrl}>
+                {p.displayTitle[locale]}
+              </ExternalLink>
+              {p.title !== p.displayTitle.en && (
+                <span className={meta}>{p.title}</span>
+              )}
+            </div>
           </li>
         ))}
       </ul>
@@ -219,9 +267,13 @@ function Projects() {
   return (
     <HomeSection id="projects" title={t.projects.title}>
       <ul className="m-0 list-none p-0">
-        {picked.map((p) => (
-          <ProjectRow key={p.slug} project={p} />
-        ))}
+        {picked.map((p) =>
+          p.highlight ? (
+            <LeadProject key={p.slug} project={p} />
+          ) : (
+            <CompactProject key={p.slug} project={p} />
+          ),
+        )}
       </ul>
       <OtherProjects items={others} />
     </HomeSection>
@@ -233,58 +285,39 @@ function Skills() {
 
   return (
     <HomeSection id="skills" title={t.skills.title}>
-      <dl className="m-0 grid gap-x-8 gap-y-3 sm:grid-cols-[10rem_minmax(0,1fr)]">
-        {skills.map((g) => (
-          <div key={g.group} className="contents">
-            <dt className="font-semibold">{t.skills.groups[g.group]}</dt>
-            <dd className="m-0 mb-3 sm:mb-0">
-              <DotList items={g.skills.map((s) => s.name)} />
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <DefList
+        className="sm:gap-y-3"
+        labelClass="font-semibold"
+        rows={skills.map((g) => ({
+          label: t.skills.groups[g.group],
+          value: <DotList items={g.skills.map((s) => s.name)} />,
+        }))}
+      />
     </HomeSection>
   );
 }
 
 function About() {
   const { locale, t } = useLocale();
-  const rows = [
-    { label: t.availability.role, value: availability.role[locale] },
-    {
-      label: t.availability.when,
-      value: `${availability.start[locale]} · ${availability.duration[locale]}`,
-    },
-    { label: t.availability.where, value: availability.location[locale] },
-    { label: t.availability.languages, value: availability.languages[locale] },
-  ];
-  const dl =
-    'm-0 grid gap-x-8 gap-y-2 text-[15px] sm:grid-cols-[10rem_minmax(0,1fr)]';
 
   return (
     <HomeSection id="about" title={t.about.title}>
       <p className="m-0 max-w-[42rem]">{profile.intro[locale]}</p>
-      <dl className={`mt-8 ${dl}`}>
-        {rows.map((r) => (
-          <div key={r.label} className="contents">
-            <dt className="text-text-muted">{r.label}</dt>
-            <dd className="m-0 mb-2 sm:mb-0">{r.value}</dd>
-          </div>
-        ))}
-      </dl>
       <h3 className="m-0 mt-10 mb-3 text-base font-semibold">
         {t.about.background}
       </h3>
-      <dl className={dl}>
-        {experience.map((e) => (
-          <div key={e.period.en} className="contents">
-            <dt className="font-mono text-sm text-text-muted">
-              {e.period[locale]}
-            </dt>
-            <dd className="m-0 mb-2 sm:mb-0">{e.line[locale]}</dd>
-          </div>
-        ))}
-      </dl>
+      <DefList
+        rows={[
+          ...experience.map((e) => ({
+            label: e.period[locale],
+            value: e.line[locale],
+          })),
+          {
+            label: t.availability.languages,
+            value: availability.languages[locale],
+          },
+        ]}
+      />
     </HomeSection>
   );
 }
@@ -313,28 +346,29 @@ function Notes() {
 }
 
 function Contact() {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
+  const seeking = [
+    { label: t.availability.role, value: availability.role[locale] },
+    {
+      label: t.availability.when,
+      value: `${availability.start[locale]} · ${availability.duration[locale]}`,
+    },
+    { label: t.availability.where, value: availability.location[locale] },
+  ];
   const others = (['linkedin', 'github', 'medium'] as const).map((key) => ({
-    key,
-    link: links[key],
+    label: t.contact.labels[key],
+    value: (
+      <ExternalLink href={links[key].href}>{links[key].handle}</ExternalLink>
+    ),
   }));
 
   return (
     <HomeSection id="contact" title={t.contact.title}>
       <p className="m-0 max-w-[42rem]">{t.contact.lead}</p>
-      <p className="m-0 mt-4 text-[clamp(1.25rem,1.1rem+0.6vw,1.5rem)] font-semibold break-all">
+      <p className="m-0 mt-4 mb-8 text-[clamp(1.25rem,1.1rem+0.6vw,1.5rem)] font-semibold break-all">
         <a href={links.email.href}>{links.email.handle}</a>
       </p>
-      <dl className="m-0 mt-8 grid gap-x-8 gap-y-2 text-[15px] sm:grid-cols-[10rem_minmax(0,1fr)]">
-        {others.map(({ key, link }) => (
-          <div key={key} className="contents">
-            <dt className="text-text-muted">{t.contact.labels[key]}</dt>
-            <dd className="m-0 mb-2 sm:mb-0">
-              <ExternalLink href={link.href}>{link.handle}</ExternalLink>
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <DefList rows={[...seeking, ...others]} />
     </HomeSection>
   );
 }

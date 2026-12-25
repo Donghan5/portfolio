@@ -19,7 +19,7 @@ export const experience: Experience[] = [
     period: { en: '2020 — 2022', fr: '2020 — 2022', ko: '2020 — 2022' },
     line: {
       en: 'Republic of Korea Army · Sergeant',
-      fr: 'Armée de la République de Corée · Sergent',
+      fr: 'Armée de terre de la République de Corée · Sergent',
       ko: '대한민국 육군 · 병장',
     },
   },

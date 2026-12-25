@@ -18,7 +18,7 @@ Text that readers see is `Localized`: an object with `en`, `fr`, and `ko`. TypeS
 1. Add an object to `projects.ts` that matches `Project` in `types.ts`. `title` is the original assignment name (shown as metadata); `displayTitle` is a descriptive title a reader understands without knowing 42.
 2. Pick a `layer`: `network` (L1), `systems` (L2), `services` (L3), `platform` (L4), or `machine learning` (ML). Set `status` to `done` or `in-progress`.
 3. Write `summary` in all three locales: one sentence on what it is and how it works. No measured result → no numbers.
-4. `stack` holds lowercase technical terms; they are not translated.
+4. `stack` holds technical terms in their usual casing (`C++98`, `BGP EVPN`, `epoll`); they are not translated.
 5. Set `featured: true` only for projects that belong on the home page.
 6. `selected` (bottom of `projects.ts`) lists the 4–6 slugs shown under Selected projects, in order of relevance. The other featured projects follow as a short list. The build fails if `selected` has fewer than 4 or more than 6 entries.
 
