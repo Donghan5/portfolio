@@ -1,37 +1,31 @@
 # strace -f -c -e trace=mmap,munmap,brk,mremap,madvise; columns: syscall, calls (whole process)
 ## allocator=glibc bench --workload pairs --size large --ops 100000
-mmap 42
-munmap 4
-brk 7
+mmap 10
+munmap 3
+brk 3
 madvise 3
-total 56
 ## allocator=glibc bench --workload random --size mixed --live 1000 --ops 100000
-mmap 42
 madvise 32
-munmap 4
-brk 7
-total 85
+munmap 3
+mmap 10
+brk 3
 ## allocator=glibc bench --workload realloc --size large --ops 100000
-mmap 42
-munmap 4
-brk 7
+munmap 3
+mmap 10
+brk 3
 madvise 2
-total 55
 ## allocator=ft_malloc-O2.so bench --workload pairs --size large --ops 100000
-munmap 100002
-mmap 100050
-brk 5
+munmap 100001
+mmap 100018
 madvise 2
-total 200059
+brk 1
 ## allocator=ft_malloc-O2.so bench --workload random --size mixed --live 1000 --ops 100000
-munmap 1002
-mmap 1050
+munmap 1001
+mmap 1018
+brk 1
 madvise 2
-brk 5
-total 2059
 ## allocator=ft_malloc-O2.so bench --workload realloc --size large --ops 100000
-munmap 100802
-mmap 100850
-brk 5
+munmap 100801
+mmap 100818
 madvise 2
-total 201659
+brk 1

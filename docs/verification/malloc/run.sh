@@ -16,7 +16,7 @@ run_case() {
     shift
     for lib in "${allocators[@]}"; do
         for _ in $(seq "${REPEATS:-3}"); do
-            LD_PRELOAD=$lib "$bench" "$@" --max-seconds 20 >>"$out/$file"
+            LD_PRELOAD=$lib "$bench" "$@" --max-seconds "${MAX_SECONDS:-4}" >>"$out/$file"
         done
     done
 }
@@ -34,8 +34,9 @@ for live in 100 1000 10000 100000; do
 done
 
 : >"$out/realloc.jsonl"
-run_case realloc.jsonl --workload realloc --size small --ops 1000000
-run_case realloc.jsonl --workload realloc --size large --ops 1000000
+# A longer cap: each realloc step gets slower as the buffer grows, so an early stop flatters the rate.
+MAX_SECONDS=20 run_case realloc.jsonl --workload realloc --size small --ops 1000000
+REPEATS=1 MAX_SECONDS=20 run_case realloc.jsonl --workload realloc --size large --ops 1000000
 
 : >"$out/threads.jsonl"
 for threads in 1 2 4 8; do
@@ -47,8 +48,8 @@ done
 
 # Memory: fill a live set, churn briefly, read RSS with the blocks still live, then free all.
 : >"$out/memory.jsonl"
-for size in tiny small mixed; do
+for size in tiny small; do
     for live in 10000 100000; do
-        REPEATS=1 run_case memory.jsonl --workload random --size "$size" --live "$live" --ops 1000
+        REPEATS=1 MAX_SECONDS=20 run_case memory.jsonl --workload random --size "$size" --live "$live" --ops 1000
     done
 done

@@ -1,0 +1,9 @@
+{"preload":"./O0.so","probe":"fork_trace","other_threads":1,"rounds":50,"ok":10,"hung":40,"hung_on_g_malloc_mutex":40}
+{"preload":"./O0.so","probe":"fork_trace","other_threads":1,"rounds":50,"ok":10,"hung":40,"hung_on_g_malloc_mutex":40}
+{"preload":"./O2.so","probe":"fork_trace","other_threads":1,"rounds":50,"ok":15,"hung":35,"hung_on_g_malloc_mutex":35}
+{"preload":"./O2.so","probe":"fork_trace","other_threads":1,"rounds":50,"ok":19,"hung":31,"hung_on_g_malloc_mutex":31}
+{"preload":"glibc","probe":"fork_trace","other_threads":1,"rounds":100,"ok":100,"hung":0,"hung_on_g_malloc_mutex":0}
+{"preload":"./O0.so","probe":"fork_trace","other_threads":0,"rounds":100,"ok":100,"hung":0,"hung_on_g_malloc_mutex":0}
+{"preload":"./O0.so ./atfork.so","probe":"fork_trace","other_threads":1,"rounds":100,"ok":100,"hung":0,"hung_on_g_malloc_mutex":0}
+{"preload":"./O2.so","probe":"fork_trace","other_threads":0,"rounds":100,"ok":100,"hung":0,"hung_on_g_malloc_mutex":0}
+{"preload":"./O2.so ./atfork.so","probe":"fork_trace","other_threads":1,"rounds":100,"ok":100,"hung":0,"hung_on_g_malloc_mutex":0}

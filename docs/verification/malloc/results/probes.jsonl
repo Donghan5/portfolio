@@ -3,7 +3,9 @@
 {"allocator":"glibc","probe":"fork_while_threaded","rounds":100,"ok":100,"hung":0}
 {"allocator":"ft_malloc-O0.so","probe":"malloc_zero","returns_null":true}
 {"allocator":"ft_malloc-O0.so","probe":"foreign_pointer","posix_memalign_rc":0,"realloc_of_aligned_alloc_ok":false}
-{"allocator":"ft_malloc-O0.so","probe":"fork_while_threaded","rounds":100,"ok":22,"hung":78}
 {"allocator":"ft_malloc-O2.so","probe":"malloc_zero","returns_null":true}
 {"allocator":"ft_malloc-O2.so","probe":"foreign_pointer","posix_memalign_rc":0,"realloc_of_aligned_alloc_ok":false}
-{"allocator":"ft_malloc-O2.so","probe":"fork_while_threaded","rounds":100,"ok":32,"hung":68}
+{"allocator":"ft_malloc-O0.so","probe":"fork_while_threaded","rounds":50,"ok":13,"hung":37}
+{"allocator":"ft_malloc-O0.so","probe":"fork_while_threaded","rounds":50,"ok":7,"hung":43}
+{"allocator":"ft_malloc-O2.so","probe":"fork_while_threaded","rounds":50,"ok":10,"hung":40}
+{"allocator":"ft_malloc-O2.so","probe":"fork_while_threaded","rounds":50,"ok":13,"hung":37}

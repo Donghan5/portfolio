@@ -153,9 +153,9 @@ export const projects: Project[] = [
     evidenceUrl:
       'https://github.com/Donghan5/portfolio/blob/main/docs/verification/malloc/README.md',
     highlight: {
-      en: 'At most 2.5× slower than glibc for short-lived small blocks. Slows further as live blocks grow, because every free walks one list.',
-      fr: 'Jusqu’à 2,5 fois plus lent que la glibc pour les petits blocs à courte durée de vie. Le ralentissement s’accentue avec le nombre de blocs actifs, car chaque appel à free parcourt une liste.',
-      ko: '수명이 짧은 작은 블록에서는 glibc보다 최대 2.5배 느립니다. free를 호출할 때마다 리스트 하나를 순회하므로, 해제되지 않은 블록이 많을수록 더 느려집니다.',
+      en: 'Built with -O2, about 2.5× slower than glibc for short-lived small blocks. Slows further as live blocks grow, because every free walks one list.',
+      fr: 'Compilé avec -O2, environ 2,5 fois plus lent que la glibc pour les petits blocs à courte durée de vie. Le ralentissement s’accentue avec le nombre de blocs actifs, car chaque appel à free parcourt une liste.',
+      ko: '-O2로 빌드하면 수명이 짧은 작은 블록에서 glibc보다 약 2.5배 느립니다. free를 호출할 때마다 리스트 하나를 순회하므로, 해제되지 않은 블록이 많을수록 더 느려집니다.',
     },
     featured: true,
   },
