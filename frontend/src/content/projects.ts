@@ -217,6 +217,11 @@ export const projects: Project[] = [
     },
     stack: ['GNS3', 'FRRouting', 'OSPF', 'BGP EVPN', 'VXLAN'],
     repoUrl: 'https://github.com/Donghan5/badass',
+    contribution: {
+      en: 'two-person team',
+      fr: 'en binôme',
+      ko: '2인 팀',
+    },
     featured: true,
   },
   {
