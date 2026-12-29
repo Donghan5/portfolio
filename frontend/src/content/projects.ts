@@ -48,9 +48,9 @@ export const projects: Project[] = [
       ko: '2인 팀, 백엔드 위주',
     },
     highlight: {
-      en: 'Holds about 1,700 req/s from 10 to 500 clients, with no failed requests.',
-      fr: 'Maintient environ 1 700 req/s avec 10 à 500 clients, sans requête en échec.',
-      ko: '클라이언트 수가 10~500개일 때 요청 실패 없이 약 1,700 req/s를 유지했습니다.',
+      en: 'Holds about 9,000 req/s from 10 to 500 clients, with no failed requests.',
+      fr: 'Maintient environ 9 000 req/s avec 10 à 500 clients, sans requête en échec.',
+      ko: '클라이언트 수가 10~500개일 때 요청 실패 없이 약 9,000 req/s를 유지했습니다.',
     },
     featured: true,
   },

@@ -52,7 +52,10 @@ def probe(args: argparse.Namespace) -> tuple[float, str]:
 
 
 def count_closed_by_server(sockets: list[socket.socket]) -> int:
-    """A socket the server closed reads EOF (or errors) without blocking."""
+    """A socket the server closed reads EOF (or errors) without blocking.
+
+    A socket with an unread answer (408) counts as open; idle_timeout.py tells them apart.
+    """
     closed = 0
     for sock in sockets:
         sock.setblocking(False)

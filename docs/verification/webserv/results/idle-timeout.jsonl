@@ -1,0 +1,2 @@
+{"connections": 50, "trickle_s": 0.0, "hold_s": 75.0, "status": ["408"], "answered": 50, "first_answer_s": [59.2, 59.2], "closed_by_server": 50, "closed_s": [64.3, 64.3]}
+{"connections": 50, "trickle_s": 10.0, "hold_s": 75.0, "status": [], "answered": 0, "first_answer_s": null, "closed_by_server": 0, "closed_s": null}
